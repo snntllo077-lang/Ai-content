@@ -1,11 +1,12 @@
 import React from 'react';
 import { AbsoluteFill } from 'remotion';
 import { Nox } from '../components/Nox';
+import { blendPose, NoxDrawn, POSE_FINGER, POSE_OPEN } from '../components/NoxDrawn';
 import { addCam, drift, HtmlLayer, Layer, Stage } from '../components/Stage';
 import { Dunes, Pyramid, Torch } from '../components/World';
 import { C } from '../lib/brand';
-import { clamp, F } from '../lib/motion';
-import { beat, cue } from '../lib/timeline';
+import { clamp, F, springAt } from '../lib/motion';
+import { beat, cue, META } from '../lib/timeline';
 import { Stars } from './common';
 
 const GROUND = 905;
@@ -17,7 +18,8 @@ const NIGHT_SAND = '#2A2C52';
 export const introTiming = () => {
   const b = beat('intro');
   const tK = cue('intro', 'как', 0.85);
-  const diveStart = Math.min(tK, b.t1 - 0.7, b.t0 + 7.0);
+  // NOX asks «Как?» and raises a finger first; the camera dives 0.22 s later (one hero move at a time)
+  const diveStart = Math.min(tK + 0.22, b.t1 - 0.7, b.t0 + 7.0);
   return { b, tK, diveStart, diveEnd: b.t1 };
 };
 
@@ -30,7 +32,18 @@ export const Intro: React.FC<{ t: number }> = ({ t }) => {
   const cam = addCam({ x: 0, y: 0, zoom: dive, ox: FLAME.x, oy: FLAME.y }, dp > 0 ? { x: 0, y: 0, zoom: 1 } : drift(lt, 1));
   const fill = clamp((dp - 0.72) / 0.28); // land the match cut on solid F7B25E
   const noxPose = t >= tK - F(6) ? 'finger_up' : 'arms_open';
-  const showNox = t < 8.0 && dp < 0.55;
+  const showNox = t < 8.0; // the dive carries NOX out of frame; never on screen after 8 s
+  const useCutouts = META.noxPoses.length > 0; // exact poses from ref/nox_sheet.png win
+
+  // drawn NOX: talks on the narration syllables, blinks, raises a finger on «Как?»
+  const word = b.words.find((w) => t >= w.t0 && t < w.t1);
+  const syl = word ? Math.max(1, (word.w.match(/[аеёиоуыэюя]/gi) || []).length) : 1;
+  const mouth = word ? Math.abs(Math.sin(Math.PI * ((t - word.t0) / (word.t1 - word.t0)) * syl)) * 0.85 : 0;
+  const blinks = [1.4, 4.2, 6.1];
+  const blink = blinks.some((tb) => lt >= tb && lt < tb + F(5)) ? 1 : 0;
+  const pp = springAt(t, tK - F(8));
+  const talk = Math.sin(lt * 2.6) * 6 * (1 - Math.min(1, pp));
+  const pose = blendPose({ ...POSE_OPEN, armL: [POSE_OPEN.armL[0], POSE_OPEN.armL[1] + talk], armR: [POSE_OPEN.armR[0], POSE_OPEN.armR[1] - talk] }, POSE_FINGER, pp);
 
   return (
     <Stage cam={cam} bg={C.night}>
@@ -50,8 +63,11 @@ export const Intro: React.FC<{ t: number }> = ({ t }) => {
         <ellipse cx={TORCH_X} cy={GROUND + 10} rx={520} ry={90} fill={C.duskLow} opacity={0.16} />
         <ellipse cx={TORCH_X} cy={GROUND + 10} rx={260} ry={46} fill={C.duskLow} opacity={0.14} />
         <Torch x={TORCH_X} y={BOWL_Y} gy={GROUND} t={t} />
+        {showNox && !useCutouts && (
+          <NoxDrawn x={790} y={GROUND} h={600} pose={pose} mouth={mouth} blink={blink} brow={springAt(t, tK - F(4))} breathe={Math.sin((lt * 2 * Math.PI) / 3)} sway={1.1 * Math.sin(lt * 0.8)} lookX={0.25} />
+        )}
       </Layer>
-      {showNox && (
+      {showNox && useCutouts && (
         <HtmlLayer depth={1}>
           <Nox pose={noxPose} x={790} y={GROUND} h={600} breathe={Math.sin(lt * Math.PI)} />
         </HtmlLayer>

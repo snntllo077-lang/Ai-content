@@ -5,8 +5,8 @@ import { META } from '../lib/timeline';
 
 /**
  * NOX host: ONLY the cut-out poses from ref/nox_sheet.png (public/nox/poses/<pose>.png,
- * made by scripts/cut_nox.py). Never redrawn. If the cut-outs are missing, a neutral
- * dashed slot marks where NOX stands so the layout can still be reviewed.
+ * made by scripts/cut_nox.py). Never redrawn. The intro uses these cut-outs when they
+ * exist; otherwise it draws the vector stand-in from NoxDrawn.tsx (BRAND description).
  *
  * (x, y) = feet on the ground, h = on-screen height.
  */
