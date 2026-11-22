@@ -106,9 +106,9 @@ export const villageCamX = (t: number) => {
   const bc = beat('crews');
   const keys: [number, number][] = [
     [bv.t0, camFor(AT.bakery + 240)],
-    [Math.max(bv.t0 + 1.2, cue('village', 'пекарн', 0.3)), camFor(AT.bakery)],
-    [Math.max(bv.t0 + 2.0, cue('village', 'склад', 0.38)), camFor(AT.silos)],
-    [Math.max(bv.t0 + 2.8, cue('village', 'барак', 0.46)), camFor(AT.barracks)],
+    [Math.max(bv.t0 + 1.2, cue('village', 'пекарн', 0.3, 'end')), camFor(AT.bakery)],
+    [Math.max(bv.t0 + 2.0, cue('village', 'зерн', 0.38, 'end')), camFor(AT.silos)],
+    [Math.max(bv.t0 + 2.8, cue('village', 'барак', 0.46, 'end')), camFor(AT.barracks)],
     [bv.t1, camFor(AT.barracks - 260)],
     [Math.max(bt.t0 + 0.8, cue('tombs', 'гробниц', 0.35)), camFor(AT.tombs)],
     [bt.t1, camFor(AT.tombs - 120)],
