@@ -2,7 +2,7 @@ import React from 'react';
 import { Egyptian, pullPose } from '../components/Egyptian';
 import { addCam, drift, Layer, Stage } from '../components/Stage';
 import { C, INK_W } from '../lib/brand';
-import { clamp, ease, lerp, prog } from '../lib/motion';
+import { clamp, ease, F, lerp, prog, springAt } from '../lib/motion';
 import { beat, cue } from '../lib/timeline';
 import { iso, ptsStr } from './common';
 
@@ -17,16 +17,19 @@ const Q = (x: number, y: number, z: number): [number, number] => [960 + DEBATE_X
 
 const pulse = (t: number, t0: number) => (t < t0 ? 1 : 1 + 0.08 * Math.max(0, Math.sin(((t - t0) * 2 * Math.PI) / 0.5)));
 
-const Post: React.FC<{ at: [number, number] }> = ({ at }) => (
-  <g>
+const Post: React.FC<{ at: [number, number]; s?: number }> = ({ at, s = 1 }) => (
+  <g transform={`translate(${at[0]} ${at[1]}) scale(1 ${Math.max(0, s)}) translate(${-at[0]} ${-at[1]})`}>
     <line x1={at[0]} y1={at[1]} x2={at[0]} y2={at[1] - 62} stroke={C.ink} strokeWidth={17} strokeLinecap="round" />
     <line x1={at[0]} y1={at[1]} x2={at[0]} y2={at[1] - 62} stroke={C.wood} strokeWidth={10} strokeLinecap="round" />
   </g>
 );
 
-const Stairs: React.FC<{ x0: number; w: number }> = ({ x0, w }) => {
+const Stairs: React.FC<{ x0: number; w: number; t: number; t0: number }> = ({ x0, w, t, t0 }) => {
   const n = Math.floor(L / STEP);
-  const zk = (k: number) => k * STEP * SLOPE;
+  // each step rises out of the quarry floor, bottom to top, 1 frame apart (ease-out-back)
+  const grow = (k: number) => ease.outBack(Math.min(1, Math.max(0, (t - (t0 + k * F(1.2))) / F(14))));
+  const zk = (k: number) => (k === 0 ? 0 : k * STEP * SLOPE * grow(k - 1));
+  if (t < t0) return null;
   const steps: React.ReactNode[] = [];
   for (let k = n - 1; k >= 0; k--) {
     const y0 = -k * STEP;
@@ -59,17 +62,28 @@ export const Ramp: React.FC<{ t: number }> = ({ t }) => {
   const br = beat('ramp');
   const bd = beat('debate');
   const lt = t - br.t0;
-  const ropes = prog(t, cue('ramp', 'канат', 0.62) - 0.2, 1.0, ease.outQuint);
+  const tStairs = cue('ramp', 'лестниц', 0.45) - 0.15;
+  const tPosts = Math.max(tStairs + 0.6, cue('ramp', 'столб', 0.56) - 0.1);
+  const tRopes = Math.max(tPosts + 0.5, cue('ramp', 'канат', 0.62) - 0.2);
+  const ropes = prog(t, tRopes, 1.0, ease.outQuint);
+  const postS = springAt(t, tPosts);
+  const crew = springAt(t, tRopes + 0.3);
   const arrowsOn = cue('ramp', 'помогали', 0.8);
-  const sledF = lerp(0.2, 0.36, prog(t, br.t0 + 1.0, br.t1 - br.t0, ease.inOutSine));
+  // the ramp rises out of the quarry floor on «рампу»
+  const tRamp = cue('ramp', 'рамп', 0.35) - 0.1;
+  const rr = ease.outBack(clamp((t - tRamp) / F(26)));
+  const SR = SLOPE * rr;
+  const rampOn = t >= tRamp;
+  // the block only climbs once the crews are pulling the ropes (cause -> effect)
+  const sledF = lerp(0.2, 0.33, prog(t, tRopes + 0.9, Math.max(1.5, bd.t0 - tRopes), ease.inOutSine));
   const ys = -L * sledF;
-  const zs = -ys * SLOPE;
+  const zs = -ys * SR;
   const yPost = ys - 230;
   const zPost = -yPost * SLOPE;
-  const phase = lt * 3;
+  const phase = Math.max(0, t - (tRopes + 0.3)) * 3;
 
   // ramp surface + wedge side
-  const surf = [P(0, 0, 0), P(WR, 0, 0), P(WR, -L, L * SLOPE), P(0, -L, L * SLOPE)];
+  const surf = [P(0, 0, 0), P(WR, 0, 0), P(WR, -L, L * SR), P(0, -L, L * SR)];
   const block = (() => {
     const x = 26;
     const w = WR - 52;
@@ -78,11 +92,11 @@ export const Ramp: React.FC<{ t: number }> = ({ t }) => {
     const y0 = ys;
     const y1 = ys - d;
     const zb = zs + 14;
-    const z1 = -y1 * SLOPE + 14;
+    const z1 = -y1 * SR + 14;
     const top = [P(x, y1, z1 + h), P(x + w, y1, z1 + h), P(x + w, y0, zb + h), P(x, y0, zb + h)];
     const front = [P(x, y0, zb), P(x + w, y0, zb), P(x + w, y0, zb + h), P(x, y0, zb + h)];
     const side = [P(x + w, y1, z1), P(x + w, y0, zb), P(x + w, y0, zb + h), P(x + w, y1, z1 + h)];
-    const sled = [P(x - 8, y0 + 6, zs), P(x + w + 8, y0 + 6, zs), P(x + w + 8, y1 - 6, -(y1 - 6) * SLOPE), P(x - 8, y1 - 6, -(y1 - 6) * SLOPE)];
+    const sled = [P(x - 8, y0 + 6, zs), P(x + w + 8, y0 + 6, zs), P(x + w + 8, y1 - 6, -(y1 - 6) * SR), P(x - 8, y1 - 6, -(y1 - 6) * SR)];
     return (
       <g stroke={C.ink} strokeWidth={INK_W} strokeLinejoin="round">
         <polygon points={ptsStr(sled)} fill={C.wood} />
@@ -92,7 +106,7 @@ export const Ramp: React.FC<{ t: number }> = ({ t }) => {
       </g>
     );
   })();
-  const sledFront = P(WR / 2, ys - 110, -(ys - 110) * SLOPE + 50);
+  const sledFront = P(WR / 2, ys - 110, -(ys - 110) * SR + 50);
   const postL = P(-40, yPost, zPost);
   const postR = P(WR + 40, yPost, zPost);
   const yW = yPost + 300;
@@ -105,8 +119,8 @@ export const Ramp: React.FC<{ t: number }> = ({ t }) => {
 
   const arrowUp = (() => {
     const yA = ys - 300;
-    const pts = [P(WR / 2 - 22, yA, -yA * SLOPE + 4), P(WR / 2 + 22, yA, -yA * SLOPE + 4), P(WR / 2 + 22, yA - 90, -(yA - 90) * SLOPE + 4), P(WR / 2 + 46, yA - 90, -(yA - 90) * SLOPE + 4), P(WR / 2, yA - 150, -(yA - 150) * SLOPE + 4), P(WR / 2 - 46, yA - 90, -(yA - 90) * SLOPE + 4), P(WR / 2 - 22, yA - 90, -(yA - 90) * SLOPE + 4)];
-    const c = P(WR / 2, yA - 75, -(yA - 75) * SLOPE);
+    const pts = [P(WR / 2 - 22, yA, -yA * SR + 4), P(WR / 2 + 22, yA, -yA * SR + 4), P(WR / 2 + 22, yA - 90, -(yA - 90) * SR + 4), P(WR / 2 + 46, yA - 90, -(yA - 90) * SR + 4), P(WR / 2, yA - 150, -(yA - 150) * SR + 4), P(WR / 2 - 46, yA - 90, -(yA - 90) * SR + 4), P(WR / 2 - 22, yA - 90, -(yA - 90) * SR + 4)];
+    const c = P(WR / 2, yA - 75, -(yA - 75) * SR);
     return { pts, c };
   })();
 
@@ -156,7 +170,9 @@ export const Ramp: React.FC<{ t: number }> = ({ t }) => {
   const inPts = inRuns[0];
 
   const pan = prog(t, bd.t0 - 0.1, 1.0, ease.inOutQuart);
-  const cam = addCam({ x: pan * DEBATE_X, y: 0, zoom: 1 }, drift(lt, 12));
+  // open high and wide on the empty quarry, crane down as the ramp appears
+  const crane = prog(t, br.t0, Math.max(1, tRamp - br.t0 + 0.6), ease.inOutSine);
+  const cam = addCam({ x: pan * DEBATE_X, y: lerp(-110, 0, crane), zoom: lerp(0.84, 1, crane) }, drift(lt, 12));
   return (
     <Stage cam={cam} bg={C.sand}>
       <Layer depth={0.2}>
@@ -171,19 +187,20 @@ export const Ramp: React.FC<{ t: number }> = ({ t }) => {
         ))}
         <polygon points={ptsStr([P(-420, 200, 0), P(WR + 420, 200, 0), P(WR + 420, -L - 300, 0), P(-420, -L - 300, 0)])} fill={C.sand} stroke={C.ink} strokeWidth={INK_W} />
         {/* left stairs, ramp, block, right stairs (back to front) */}
-        <Stairs x0={-80} w={70} />
-        <polygon points={ptsStr([P(WR, 0, 0), P(WR, -L, 0), P(WR, -L, L * SLOPE)])} fill={C.limestoneShade} stroke={C.ink} strokeWidth={INK_W} strokeLinejoin="round" />
-        <polygon points={ptsStr(surf)} fill="#EADBB6" stroke={C.ink} strokeWidth={INK_W} strokeLinejoin="round" />
-        {Array.from({ length: 12 }, (_, i) => (
-          <line key={i} x1={P(0, -i * 70, i * 70 * SLOPE)[0]} y1={P(0, -i * 70, i * 70 * SLOPE)[1]} x2={P(WR, -i * 70, i * 70 * SLOPE)[0]} y2={P(WR, -i * 70, i * 70 * SLOPE)[1]} stroke={C.ink} strokeWidth={2} opacity={0.2} />
-        ))}
-        <Post at={postL} />
-        {block}
+        <Stairs x0={-80} w={70} t={t} t0={tStairs} />
+        {rampOn && <polygon points={ptsStr([P(WR, 0, 0), P(WR, -L, 0), P(WR, -L, L * SR)])} fill={C.limestoneShade} stroke={C.ink} strokeWidth={INK_W} strokeLinejoin="round" />}
+        {rampOn && <polygon points={ptsStr(surf)} fill="#EADBB6" stroke={C.ink} strokeWidth={INK_W} strokeLinejoin="round" />}
+        {rampOn &&
+          Array.from({ length: 12 }, (_, i) => (
+            <line key={i} x1={P(0, -i * 70, i * 70 * SR)[0]} y1={P(0, -i * 70, i * 70 * SR)[1]} x2={P(WR, -i * 70, i * 70 * SR)[0]} y2={P(WR, -i * 70, i * 70 * SR)[1]} stroke={C.ink} strokeWidth={2} opacity={0.2} />
+          ))}
+        <Post at={postL} s={postS} />
+        {rampOn && block}
         <g transform={`translate(${arrowUp.c[0]} ${arrowUp.c[1]}) scale(${pulse(t, arrowsOn)}) translate(${-arrowUp.c[0]} ${-arrowUp.c[1]})`} opacity={prog(t, arrowsOn - 0.3, 0.3, ease.outQuint)}>
           <polygon points={ptsStr(arrowUp.pts)} fill={C.casing} stroke={C.ink} strokeWidth={INK_W} strokeLinejoin="round" />
         </g>
-        <Stairs x0={WR + 10} w={70} />
-        <Post at={postR} />
+        <Stairs x0={WR + 10} w={70} t={t} t0={tStairs + 0.12} />
+        <Post at={postR} s={postS} />
         {[
           [postL, workerL],
           [postR, workerR],
@@ -192,8 +209,16 @@ export const Ramp: React.FC<{ t: number }> = ({ t }) => {
         ))}
         {[workerL, workerR].map((w, i) => (
           <g key={i}>
-            <Egyptian x={w[0]} y={w[1]} s={0.42} dir={-1} kind="worker" sash={[C.nile, C.duskMid][i]} pose={pullPose(phase + i)} />
-            <Egyptian x={worker2[i][0]} y={worker2[i][1]} s={0.42} dir={-1} kind="worker" sash={[C.duskMid, C.nile][i]} pose={pullPose(phase + i + 1.4)} />
+            {crew > 0.001 && (
+              <>
+                <g transform={`translate(${w[0]} ${w[1]}) scale(${crew}) translate(${-w[0]} ${-w[1]})`}>
+                  <Egyptian x={w[0]} y={w[1]} s={0.42} dir={-1} kind="worker" sash={[C.nile, C.duskMid][i]} pose={pullPose(phase + i)} />
+                </g>
+                <g transform={`translate(${worker2[i][0]} ${worker2[i][1]}) scale(${crew}) translate(${-worker2[i][0]} ${-worker2[i][1]})`}>
+                  <Egyptian x={worker2[i][0]} y={worker2[i][1]} s={0.42} dir={-1} kind="worker" sash={[C.duskMid, C.nile][i]} pose={pullPose(phase + i + 1.4)} />
+                </g>
+              </>
+            )}
             <g transform={`translate(${w[0] - 40} ${w[1] - 150}) scale(${pulse(t, arrowsOn + 0.25)})`} opacity={prog(t, arrowsOn - 0.05, 0.3, ease.outQuint)}>
               <path d="M18 -16 L-14 12 M-14 -6 L-14 12 L4 12" fill="none" stroke={C.ink} strokeWidth={13} strokeLinecap="round" strokeLinejoin="round" />
               <path d="M18 -16 L-14 12 M-14 -6 L-14 12 L4 12" fill="none" stroke={C.casing} strokeWidth={6} strokeLinecap="round" strokeLinejoin="round" />

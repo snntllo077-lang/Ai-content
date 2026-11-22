@@ -6,7 +6,7 @@ import { ChapterCard } from './components/Hud';
 import { Subtitles } from './components/Subtitles';
 import { C, FPS, TEXT } from './lib/brand';
 import { clamp, ease } from './lib/motion';
-import { beat, hasBeat, META, TOTAL_SECONDS } from './lib/timeline';
+import { ALL_WORDS, beat, hasBeat, META, TOTAL_SECONDS } from './lib/timeline';
 import { TRANSITIONS, TransKind } from './transitions/Transitions';
 import { SEGMENTS } from './scenes';
 
@@ -56,8 +56,38 @@ export const Main: React.FC = () => {
       {Object.entries(TEXT.chapters).map(([id, lines]) => (hasBeat(id) ? <ChapterCard key={id} t={t} t0={beat(id).t0} lines={lines} /> : null))}
       <Subtitles t={t} />
       {META.hasAudio && <Audio src={staticFile('narration.wav')} />}
+      {META.hasScore && <Audio src={staticFile('audio/music.wav')} volume={(f) => duckAt(f, 0.32)} />}
+      {META.hasScore && <Audio src={staticFile('audio/sfx.wav')} volume={(f) => duckAt(f, 0.6)} />}
     </AbsoluteFill>
   );
 };
 
 export const durationInFrames = Math.ceil(TOTAL_SECONDS * FPS);
+
+// Ducking under the narration (only when narration.wav exists): 0.12 s attack before
+// each word, 0.35 s release after it. Precomputed once per frame -> pure function of frame.
+const VOICE: Float32Array = (() => {
+  const a = new Float32Array(durationInFrames + 1);
+  if (!META.hasAudio) return a;
+  for (const w of ALL_WORDS) {
+    const f0 = Math.max(0, Math.floor((w.t0 - 0.12) * FPS));
+    const f1 = Math.min(durationInFrames, Math.ceil((w.t1 + 0.35) * FPS));
+    for (let f = f0; f <= f1; f++) a[f] = 1;
+  }
+  // smooth 8 frames so the duck glides
+  const out = new Float32Array(a.length);
+  for (let f = 0; f < a.length; f++) {
+    let s = 0;
+    let n = 0;
+    for (let k = -8; k <= 8; k++) {
+      const v = a[f + k];
+      if (v !== undefined) {
+        s += v;
+        n++;
+      }
+    }
+    out[f] = s / n;
+  }
+  return out;
+})();
+const duckAt = (f: number, depth: number) => 1 - (1 - depth) * (VOICE[Math.min(VOICE.length - 1, Math.max(0, f))] ?? 0);

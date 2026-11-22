@@ -3,3 +3,5 @@ out/
 .remotion/
 public/narration.wav
 *.log
+public/audio/
+out/review/

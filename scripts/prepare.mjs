@@ -68,9 +68,11 @@ if (fs.existsSync(wavSrc)) {
 const posesDir = path.join(ROOT, 'public/nox/poses');
 const noxPoses = fs.existsSync(posesDir) ? fs.readdirSync(posesDir).filter((f) => f.endsWith('.png') && !f.startsWith('_')).map((f) => f.replace(/\.png$/, '')).sort() : [];
 
+const hasScore = ['music', 'sfx'].every((k) => fs.existsSync(path.join(ROOT, `public/audio/${k}.wav`)));
 const meta = {
   provisional: Boolean(raw.provisional),
   hasAudio,
+  hasScore,
   narrationSeconds: +narrationSeconds.toFixed(4),
   endScreenSeconds: 15,
   noxPoses,

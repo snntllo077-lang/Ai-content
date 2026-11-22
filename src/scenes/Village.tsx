@@ -99,13 +99,11 @@ const Bread: React.FC<{ s?: number }> = ({ s = 1 }) => (
   </g>
 );
 
-/** Camera trucks left along bakeries, silos, barracks and the tombs; the crowd fills the frame in waves. */
-export const Village: React.FC<{ t: number }> = ({ t }) => {
+/** Camera path (truck left): bakery -> silos -> barracks -> tombs, monotone through cue-timed keys. */
+export const villageCamX = (t: number) => {
   const bv = beat('village');
   const bt = beat('tombs');
   const bc = beat('crews');
-  const lt = t - bv.t0;
-
   const keys: [number, number][] = [
     [bv.t0, camFor(AT.bakery + 240)],
     [Math.max(bv.t0 + 1.2, cue('village', 'пекарн', 0.3)), camFor(AT.bakery)],
@@ -117,7 +115,19 @@ export const Village: React.FC<{ t: number }> = ({ t }) => {
     [bc.t1 + 0.3, camFor(AT.tombs - 200)],
   ];
   for (let i = 1; i < keys.length; i++) keys[i][0] = Math.max(keys[i][0], keys[i - 1][0] + 0.6);
-  const camX = monotone(keys)(t);
+  return monotone(keys)(t);
+};
+/** x of each foreground prop (jars / bread); they pop in as they enter the frame. */
+export const VILLAGE_PROPS = Array.from({ length: 26 }, (_, i) => 1700 - i * 330 + rnd(`vp${i}`) * 80).filter((fx) => fx >= -3400);
+
+/** Camera trucks left along bakeries, silos, barracks and the tombs; the crowd fills the frame in waves. */
+export const Village: React.FC<{ t: number }> = ({ t }) => {
+  const bv = beat('village');
+  const bt = beat('tombs');
+  const bc = beat('crews');
+  const lt = t - bv.t0;
+
+  const camX = villageCamX(t);
 
   // foreground props: jars and bread pop in as they enter the frame
   const props: React.ReactNode[] = [];
@@ -125,8 +135,9 @@ export const Village: React.FC<{ t: number }> = ({ t }) => {
     const fx = 1700 - i * 330 + rnd(`vp${i}`) * 80;
     if (fx < -3400) break; // keep the crowd's ground clear (no character/prop overlaps)
     const screenX = fx - camX;
-    if (screenX < -200 || screenX > 2150) continue;
-    const pop = ease.outBack(clamp((1880 - screenX) / 260));
+    if (screenX < 0 || screenX > 2150) continue;
+    // the camera trucks left, so props enter from the LEFT edge: pop as they come in
+    const pop = ease.outBack(clamp((screenX - 40) / 260));
     const kind = i % 3;
     props.push(
       <g key={i} transform={`translate(${fx} ${FG_GY}) scale(${pop})`}>
@@ -183,7 +194,24 @@ export const Village: React.FC<{ t: number }> = ({ t }) => {
     });
   });
 
-  const cam = addCam({ x: camX, y: 0, zoom: 1 + 0.03 * clamp((t - bc.t0) / 4) }, drift(lt, 7));
+  // tombs: offerings appear at each door on «с хлебом и пивом»; slow push toward the slope
+  const tOffer = cue('tombs', ['хлеб'], 0.72);
+  const TOMB_DOORS: [number, number][] = [[380, -40], [120, -105], [-180, -170], [-480, -215]];
+  const offerings = TOMB_DOORS.map(([ox, oy], i) => {
+    const p = springAt(t, tOffer + i * F(5));
+    if (p <= 0.001) return null;
+    const x = AT.tombs + ox + 36;
+    const y = MID_GY + oy;
+    return (
+      <g key={i} transform={`translate(${x} ${y}) scale(${p * 0.8})`}>
+        <Shadow x={0} y={2} rx={46} ry={8} o={0.22} />
+        <g transform="translate(-22 0)"><Jar /></g>
+        <g transform="translate(30 0) scale(0.8)"><Bread /></g>
+      </g>
+    );
+  });
+  const push = 0.05 * ease.inOutSine(clamp((t - bt.t0) / Math.max(0.5, bt.t1 - bt.t0)));
+  const cam = addCam({ x: camX, y: 0, zoom: 1 + push + 0.03 * clamp((t - bc.t0) / 4), oy: 600 }, drift(lt, 7));
   return (
     <Stage cam={cam} bg={C.haze}>
       <Layer depth={0.2}>
@@ -196,6 +224,7 @@ export const Village: React.FC<{ t: number }> = ({ t }) => {
       <Layer depth={0.5}>
         <rect x={-4000} y={700} width={9000} height={800} fill={C.sand} />
         <Tombs x={AT.tombs} />
+        {offerings}
         <Barracks x={AT.barracks} />
         <Silos x={AT.silos} />
         <Bakery x={AT.bakery} />

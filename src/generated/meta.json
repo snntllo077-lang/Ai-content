@@ -1,6 +1,7 @@
 {
  "provisional": true,
  "hasAudio": false,
+ "hasScore": true,
  "narrationSeconds": 198.17,
  "endScreenSeconds": 15,
  "noxPoses": []

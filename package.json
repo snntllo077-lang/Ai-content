@@ -6,14 +6,15 @@
   "scripts": {
     "prepare-assets": "node scripts/prepare.mjs",
     "studio": "node scripts/prepare.mjs && remotion studio src/index.ts",
-    "render": "node scripts/prepare.mjs && remotion render src/index.ts Giza out/giza.mp4 --codec=h264 --crf=16 --pixel-format=yuv420p --concurrency=4",
+    "render": "npm run sound && remotion render src/index.ts Giza out/giza.mp4 --codec=h264 --crf=16 --pixel-format=yuv420p --concurrency=4",
     "contact-sheet": "node scripts/prepare.mjs && node scripts/contact-sheet.mjs",
     "check": "node scripts/prepare.mjs && tsx scripts/check.ts",
     "flash-check": "node scripts/flash-check.mjs out/giza.mp4",
     "timeline:provisional": "node scripts/make-timeline.mjs",
     "typecheck": "tsc --noEmit",
     "nox:cut": "python3 scripts/cut_nox.py",
-    "timeline:elevenlabs": "node scripts/elevenlabs-to-timeline.mjs"
+    "timeline:elevenlabs": "node scripts/elevenlabs-to-timeline.mjs",
+    "sound": "node scripts/prepare.mjs && tsx scripts/events.ts && python3 scripts/make_score.py && node scripts/prepare.mjs"
   },
   "dependencies": {
     "@remotion/bundler": "4.0.545",

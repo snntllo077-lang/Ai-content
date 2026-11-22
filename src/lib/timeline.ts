@@ -7,6 +7,7 @@ export type Beat = { id: string; t0: number; t1: number; words: Word[] };
 export const META = meta as {
   provisional: boolean;
   hasAudio: boolean;
+  hasScore?: boolean;
   narrationSeconds: number;
   endScreenSeconds: number;
   noxPoses: string[];
