@@ -2,7 +2,7 @@ import React from 'react';
 import { addCam, drift, Layer, Stage } from '../components/Stage';
 import { DAY, Dunes, Ground, pyrGeom, Sky, Sun } from '../components/World';
 import { C, INK_W } from '../lib/brand';
-import { clamp, F, prog, ease, rnd } from '../lib/motion';
+import { clamp, F, prog, ease, lerp, rnd } from '../lib/motion';
 import { beat, cue } from '../lib/timeline';
 import { ptsStr } from './common';
 
@@ -51,7 +51,7 @@ export const White: React.FC<{ t: number }> = ({ t }) => {
   const g = pyrGeom(P.cx, GY, P.half);
   const tWave = Math.max(b.t0 + 1.0, cue('white', 'облицевал', 0.45) - 0.2);
   const tSweep = Math.max(tWave + WAVE + 0.2, cue('white', 'сияла', 0.85) - 0.1);
-  const sweep = prog(t, tSweep, 1.0, ease.inOutQuart);
+  const sweep = lerp(0.12, 0.95, prog(t, tSweep, 1.5, ease.inOutSine)) * (t < tSweep || t > tSweep + 1.5 ? 0 : 1); // one slow pass across the faces
   const pyrPoly = ptsStr([g.L as [number, number], g.F as [number, number], g.R as [number, number], g.A as [number, number]]);
 
   const cam = addCam({ x: 0, y: 0, zoom: 1 + 0.03 * prog(t, b.t0, b.t1 - b.t0, ease.inOutSine), ox: 960, oy: 560 }, drift(lt, 13));
@@ -77,7 +77,7 @@ export const White: React.FC<{ t: number }> = ({ t }) => {
           const sy = Math.abs(Math.cos(Math.PI * p));
           const white = p >= 0.5;
           const weathered = rnd(tile.seed) > 0.5;
-          const fill = white ? (tile.face ? C.casingShade : C.casing) : tile.face ? (weathered ? C.limestoneShade : '#CDB68A') : weathered ? C.limestone : '#E9D3A6';
+          const fill = white ? (tile.face ? '#DCD2BE' : '#F3EBDA') : tile.face ? (weathered ? C.limestoneShade : '#CDB68A') : weathered ? C.limestone : '#E9D3A6';
           return (
             <polygon
               key={tile.seed}
@@ -92,7 +92,8 @@ export const White: React.FC<{ t: number }> = ({ t }) => {
         })}
         {sweep > 0 && sweep < 1 && (
           <g clipPath="url(#pyrClip)">
-            <polygon points={`${-400 + 2600 * sweep},0 ${-240 + 2600 * sweep},0 ${-560 + 2600 * sweep},1000 ${-720 + 2600 * sweep},1000`} fill="#FFFFFF" opacity={0.55} />
+            <polygon points={`${-400 + 2600 * sweep},0 ${-180 + 2600 * sweep},0 ${-500 + 2600 * sweep},1000 ${-720 + 2600 * sweep},1000`} fill="#FFFFFF" opacity={0.6} />
+            <polygon points={`${-330 + 2600 * sweep},0 ${-250 + 2600 * sweep},0 ${-570 + 2600 * sweep},1000 ${-650 + 2600 * sweep},1000`} fill="#FFFFFF" opacity={0.9} />
           </g>
         )}
         <polygon points={pyrPoly} fill="none" stroke={C.ink} strokeWidth={INK_W} strokeLinejoin="round" />

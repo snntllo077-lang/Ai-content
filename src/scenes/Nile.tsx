@@ -46,7 +46,8 @@ const MapView: React.FC<{ t: number }> = ({ t }) => {
   const tCanal = cue('nile', 'канал', 0.45);
   const canal = prog(t, tCanal, 0.8, ease.outQuint);
   const nb = nileBoat();
-  const zoomIn = prog(t, tCanal - 0.6, 0.8, ease.inOutQuart) * (1 - prog(t, nb.from - 0.9, 0.8, ease.inOutQuart));
+  const zoomOutAt = Math.max(tCanal + 0.9, nb.from - 0.25); // hold on the canals while they are named
+  const zoomIn = prog(t, tCanal - 0.55, 0.75, ease.inOutQuart) * (1 - prog(t, zoomOutAt, 0.7, ease.inOutQuart));
   const boatF = ease.inOutQuart(clamp((t - nb.from) / (nb.to - nb.from)));
   const along = polyAt(NILE, boatF);
   const showBoat = t >= nb.from - 0.3;
@@ -90,7 +91,7 @@ const MapView: React.FC<{ t: number }> = ({ t }) => {
           <rect x={-18} y={-14} width={36} height={22} fill={C.granite} stroke={C.ink} strokeWidth={3} />
         </g>
         {showBoat && (
-          <g transform={`translate(${along.p[0]} ${along.p[1]}) rotate(${(along.ang * 180) / Math.PI + 180}) scale(${clamp((t - (nb.from - 0.3)) / 0.3)})`}>
+          <g transform={`translate(${along.p[0]} ${along.p[1]}) rotate(${(along.ang * 180) / Math.PI + 180}) scale(${1.9 * clamp((t - (nb.from - 0.3)) / 0.3)})`}>
             <path d="M-26 0 Q0 16 26 0 L20 -6 L-20 -6 Z" fill={C.wood} stroke={C.ink} strokeWidth={3} strokeLinejoin="round" />
             <rect x={-14} y={-16} width={22} height={10} fill={C.granite} stroke={C.ink} strokeWidth={2.5} />
           </g>
