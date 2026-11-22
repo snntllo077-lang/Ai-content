@@ -1,0 +1,34 @@
+{
+  "name": "giza-pyramid-remotion",
+  "version": "1.0.0",
+  "private": true,
+  "description": "NOX documentary: how the Great Pyramid of Giza was built. Remotion, 1920x1080, 60 fps.",
+  "scripts": {
+    "prepare-assets": "node scripts/prepare.mjs",
+    "studio": "node scripts/prepare.mjs && remotion studio src/index.ts",
+    "render": "node scripts/prepare.mjs && remotion render src/index.ts Giza out/giza.mp4 --codec=h264 --crf=16 --pixel-format=yuv420p --concurrency=4",
+    "contact-sheet": "node scripts/prepare.mjs && node scripts/contact-sheet.mjs",
+    "check": "node scripts/prepare.mjs && tsx scripts/check.ts",
+    "flash-check": "node scripts/flash-check.mjs out/giza.mp4",
+    "timeline:provisional": "node scripts/make-timeline.mjs",
+    "typecheck": "tsc --noEmit",
+    "nox:cut": "python3 scripts/cut_nox.py",
+    "timeline:elevenlabs": "node scripts/elevenlabs-to-timeline.mjs"
+  },
+  "dependencies": {
+    "@remotion/bundler": "4.0.545",
+    "@remotion/cli": "4.0.545",
+    "@remotion/fonts": "4.0.545",
+    "@remotion/renderer": "4.0.545",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.545"
+  },
+  "devDependencies": {
+    "@fontsource/montserrat": "5.1.0",
+    "@types/react": "18.3.12",
+    "opentype.js": "^1.3.4",
+    "tsx": "^4.19.2",
+    "typescript": "5.6.3"
+  }
+}
