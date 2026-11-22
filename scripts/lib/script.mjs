@@ -51,4 +51,4 @@ export function parseScript(file) {
   return beats.map((b) => ({ ...b, tokens: tokenize(b.text) }));
 }
 
-export const stripPunct = (s) => s.replace(/[«»"“”„.,:;!?…()—–]/g, '').replace(/ /g, ' ').trim();
+export const stripPunct = (s) => s.replace(/\u0301/g, '').replace(/[«»"“”„.,:;!?…()—–]/g, '').replace(/ /g, ' ').trim();
