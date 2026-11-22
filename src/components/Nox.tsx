@@ -10,23 +10,31 @@ import { META } from '../lib/timeline';
  *
  * (x, y) = feet on the ground, h = on-screen height.
  */
-export const Nox: React.FC<{ pose: string; x: number; y: number; h: number; flip?: boolean; breathe?: number }> = ({ pose, x, y, h, flip = false, breathe = 0 }) => {
+export const Nox: React.FC<{ pose: string; x: number; y: number; h: number; flip?: boolean; breathe?: number; pop?: number; refPose?: string }> = ({ pose, x, y, h, flip = false, breathe = 0, pop = 0, refPose = 'arms_open' }) => {
   const have = META.noxPoses;
   const file = have.includes(pose) ? pose : have[0];
-  const sy = 1 + 0.012 * breathe;
+  const man = META.noxManifest ?? {};
   if (file) {
+    // one scale for every pose (h = on-screen height of the reference pose), anchored at the feet
+    const ref = man[refPose] ?? man[file];
+    const m = man[file];
+    const k = ref && m ? h / ref.h : 1;
+    const hh = m ? m.h * k : h;
+    const footX = m ? m.footX * k : hh * 0.25;
+    const sy = 1 + 0.008 * breathe + 0.035 * pop;
+    const sx = 1 - 0.02 * pop;
     return (
       <div
         style={{
           position: 'absolute',
-          left: x,
-          top: y,
-          height: h,
-          transform: `translate(-50%, -100%) scale(${flip ? -1 : 1}, ${sy})`,
-          transformOrigin: '50% 100%',
+          left: x - footX,
+          top: y - hh,
+          height: hh,
+          transform: `scale(${(flip ? -1 : 1) * sx}, ${sy})`,
+          transformOrigin: `${footX}px 100%`,
         }}
       >
-        <Img src={staticFile(`nox/poses/${file}.png`)} style={{ height: h, width: 'auto', display: 'block' }} />
+        <Img src={staticFile(`nox/poses/${file}.png`)} style={{ height: hh, width: 'auto', display: 'block' }} />
       </div>
     );
   }

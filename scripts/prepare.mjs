@@ -66,6 +66,8 @@ if (fs.existsSync(wavSrc)) {
 
 // ---------- NOX cut-outs ----------
 const posesDir = path.join(ROOT, 'public/nox/poses');
+const manifestPath = path.join(posesDir, 'manifest.json');
+const noxManifest = fs.existsSync(manifestPath) ? JSON.parse(fs.readFileSync(manifestPath, 'utf8')) : {};
 const noxPoses = fs.existsSync(posesDir) ? fs.readdirSync(posesDir).filter((f) => f.endsWith('.png') && !f.startsWith('_')).map((f) => f.replace(/\.png$/, '')).sort() : [];
 
 const hasScore = ['music', 'sfx'].every((k) => fs.existsSync(path.join(ROOT, `public/audio/${k}.wav`)));
@@ -76,6 +78,7 @@ const meta = {
   narrationSeconds: +narrationSeconds.toFixed(4),
   endScreenSeconds: 15,
   noxPoses,
+  noxManifest,
 };
 fs.writeFileSync(path.join(GEN, 'timeline.json'), JSON.stringify({ beats }, null, 0));
 fs.writeFileSync(path.join(GEN, 'meta.json'), JSON.stringify(meta, null, 1));

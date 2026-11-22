@@ -31,7 +31,10 @@ export const Intro: React.FC<{ t: number }> = ({ t }) => {
   const dive = Math.exp(Math.log(46) * Math.pow(dp, 2.2)); // accelerating dive, zoom 1 -> 46
   const cam = addCam({ x: 0, y: 0, zoom: dive, ox: FLAME.x, oy: FLAME.y }, dp > 0 ? { x: 0, y: 0, zoom: 1 } : drift(lt, 1));
   const fill = clamp((dp - 0.72) / 0.28); // land the match cut on solid F7B25E
-  const noxPose = t >= tK - F(6) ? 'finger_up' : 'arms_open';
+  const tSwap = tK - F(8); // pose change lands on «Как?»
+  const noxPose = t >= tSwap ? 'finger_up' : 'arms_open';
+  // hide the swap inside a quick squash-pop (spring, damping 0.6)
+  const swapPop = t >= tSwap ? (1 - springAt(t, tSwap)) * 1.4 : t > tSwap - F(4) ? -0.5 * ((t - (tSwap - F(4))) / F(4)) : 0;
   const showNox = t < 8.0; // the dive carries NOX out of frame; never on screen after 8 s
   const useCutouts = META.noxPoses.length > 0; // exact poses from ref/nox_sheet.png win
 
@@ -63,13 +66,14 @@ export const Intro: React.FC<{ t: number }> = ({ t }) => {
         <ellipse cx={TORCH_X} cy={GROUND + 10} rx={520} ry={90} fill={C.duskLow} opacity={0.16} />
         <ellipse cx={TORCH_X} cy={GROUND + 10} rx={260} ry={46} fill={C.duskLow} opacity={0.14} />
         <Torch x={TORCH_X} y={BOWL_Y} gy={GROUND} t={t} />
+        {showNox && useCutouts && <ellipse cx={790} cy={GROUND + 4} rx={150} ry={16} fill={C.ink} opacity={0.4} />}
         {showNox && !useCutouts && (
           <NoxDrawn x={790} y={GROUND} h={600} pose={pose} mouth={mouth} blink={blink} brow={springAt(t, tK - F(4))} breathe={Math.sin((lt * 2 * Math.PI) / 3)} sway={1.1 * Math.sin(lt * 0.8)} lookX={0.25} />
         )}
       </Layer>
       {showNox && useCutouts && (
         <HtmlLayer depth={1}>
-          <Nox pose={noxPose} x={790} y={GROUND} h={600} breathe={Math.sin(lt * Math.PI)} />
+          <Nox pose={noxPose} x={790} y={GROUND} h={600} breathe={Math.sin((lt * 2 * Math.PI) / 3)} pop={swapPop} />
         </HtmlLayer>
       )}
       {fill > 0 && <AbsoluteFill style={{ background: C.duskLow, opacity: fill }} />}

@@ -1,11 +1,9 @@
 # ref/
 
-Положите сюда **nox_sheet.png** — референс-лист NOX (кепка с оранжевой эмблемой, тёмная куртка с оранжевыми молниями, наушник).
-
-Затем:
+`nox_sheet.png` — референс-лист NOX. Позы режутся без перерисовки:
 
 ```bash
-npm run nox:cut -- --names arms_open,finger_up,front,pointing,hands_pockets
+npm run nox:cut
 ```
 
-Позы вырезаются пиксель в пиксель (только фон удаляется) в `public/nox/poses/`. Проверьте `public/nox/poses/_preview.png`. NOX никогда не перерисовывается.
+Области поз заданы в `nox_regions.json` (box в пикселях листа и точка на торсе). Результат: `public/nox/poses/*.png` + `manifest.json`, проверка — `public/nox/poses/_preview.png` на ночном фоне фильма.

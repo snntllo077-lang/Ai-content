@@ -6,14 +6,14 @@
 
 | Файл | Что это | Статус |
 |---|---|---|
-| `ref/nox_sheet.png` | лист персонажа NOX | **нет** → в интро NOX нарисован по описанию из BRAND (`src/components/NoxDrawn.tsx`); как только появятся вырезки из листа, они встанут вместо него автоматически |
+| `ref/nox_sheet.png` | лист персонажа NOX | **есть** → позы вырезаны пиксель в пиксель (`npm run nox:cut`, области в `ref/nox_regions.json`) в `public/nox/poses/` |
 | `narration.wav` | готовая озвучка | **нет** → ролик рендерится без звука |
 | `timeline.json` | биты (`id`, `t0`, `t1`) и тайминги слов | **предварительный**: тайминги посчитаны по слогам из `narration/script.ru.txt` |
 
 Когда файлы появятся:
 
 ```bash
-npm run nox:cut -- --names arms_open,finger_up   # позы NOX из листа, 1:1
+npm run nox:cut                                  # позы NOX из листа, 1:1
 cp ~/narration.wav .                             # своя озвучка
 cp ~/timeline.json .                             # свой таймлайн
 # или озвучка из ElevenLabs (with-timestamps) → timeline.json + narration.wav:

@@ -12,7 +12,7 @@
     "flash-check": "node scripts/flash-check.mjs out/giza.mp4",
     "timeline:provisional": "node scripts/make-timeline.mjs",
     "typecheck": "tsc --noEmit",
-    "nox:cut": "python3 scripts/cut_nox.py",
+    "nox:cut": "python3 scripts/cut_nox_regions.py",
     "timeline:elevenlabs": "node scripts/elevenlabs-to-timeline.mjs",
     "sound": "node scripts/prepare.mjs && tsx scripts/events.ts && python3 scripts/make_score.py && node scripts/prepare.mjs"
   },

@@ -11,6 +11,7 @@ export const META = meta as {
   narrationSeconds: number;
   endScreenSeconds: number;
   noxPoses: string[];
+  noxManifest?: Record<string, { w: number; h: number; footX: number }>;
 };
 
 export const BEATS: Beat[] = (tl as { beats: Beat[] }).beats;
