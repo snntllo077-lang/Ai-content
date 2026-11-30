@@ -5,3 +5,4 @@ public/narration.wav
 *.log
 public/audio/
 out/review/
+claude-video/out/
