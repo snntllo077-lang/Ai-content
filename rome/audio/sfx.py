@@ -600,7 +600,40 @@ def main():
 
     for c in range(2):
         amb[c] = band(amb[c], 90, 16000, 0.4)
-    mix = amb * 0.6 + sfx * 0.9 + mus * 0.42 + wet
+    # ---------- dublyaj: satrlar + ducking
+    import wave as _w
+    vox = np.zeros((2, N), np.float32)
+    vsend = np.zeros((2, N), np.float32)
+    vdir = os.path.join(OUT, "voice")
+    seg_loc = {s["id"]: s.get("loc") for s in TL["segs"]}
+    for L in TL["lines"]:
+        if not L.get("vo"):
+            continue
+        w = _w.open(os.path.join(vdir, L["vo"] + ".wav"))
+        x = np.frombuffer(w.readframes(w.getnframes()), "<i2").astype(np.float32) / 32768
+        x = band(x, 90, 12000, 0.3)
+        i = int(L["t0"] * SR)
+        x = x[: N - i]
+        pan = -0.12 if L["who"] == "kai" else 0.12  # kadrdagi joylashuvga mos
+        vox[0, i:i + len(x)] += x * np.sqrt(0.5 * (1 - pan)) * 1.414
+        vox[1, i:i + len(x)] += x * np.sqrt(0.5 * (1 + pan)) * 1.414
+        room = {"home": 0.05, "dawn": 0.05, "milan": 0.22, "ravenna": 0.25, "rome410": 0.1}.get(seg_loc.get(L["seg"]), 0.08)
+        vsend[:, i:i + len(x)] += x * room
+    # ducking konverti: nutq bor joyda musiqa -9 dB, fon -6 dB, effektlar -2 dB
+    hop = 480
+    nb = N // hop
+    act = (np.abs(vox[0, : nb * hop]).reshape(nb, hop).max(1) > 0.01).astype(np.float32)
+    duck = np.zeros(nb, np.float32)
+    for k in range(nb):  # attack 60 ms, release 450 ms
+        prev = duck[k - 1] if k else 0.0
+        duck[k] = prev + (act[k] - prev) * (0.33 if act[k] > prev else 0.022)
+    duck = np.repeat(duck, hop)
+    duck = np.pad(duck, (0, N - len(duck)))
+    g = lambda db: 1 - duck * (1 - 10 ** (db / 20))
+    vwet = np.zeros_like(vsend)
+    for c in range(2):
+        vwet[c] = np.fft.irfft(np.fft.rfft(vsend[c], nfft) * np.fft.rfft(ir[c], nfft), nfft)[:N] * 0.5
+    mix = amb * 0.6 * g(-6) + sfx * 0.9 * g(-2) + mus * 0.42 * g(-9) + wet * g(-4) + vox * 1.25 + vwet
     # past chastotani kesish
     for c in range(2):
         mix[c] = band(mix[c], 28, 18000, 0.15)
@@ -611,7 +644,7 @@ def main():
     mix[:, end - fo:end] *= np.linspace(1, 0, fo)
     mix[:, end:] = 0
     # yumshoq limiter
-    mix = np.tanh(mix / np.abs(mix).max() * 2.2) * 0.9
+    mix = np.tanh(mix / np.abs(mix).max() * 1.6) * 0.9
     mix = mix[:, : end + int(0.2 * SR)]
     raw = os.path.join(OUT, "mix_raw.wav")
     write_wav(raw, mix)

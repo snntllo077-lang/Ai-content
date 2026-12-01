@@ -21,7 +21,7 @@ const arg = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] :
 
 function loadTimeline() {
   const ctx = {}; vm.createContext(ctx);
-  for (const f of ['js/timeline.js', 'js/cues.js']) vm.runInContext(fs.readFileSync(path.join(ROOT, f), 'utf8'), ctx);
+  for (const f of ['js/voice.js', 'js/timeline.js', 'js/cues.js'].filter((f) => fs.existsSync(path.join(ROOT, f)))) vm.runInContext(fs.readFileSync(path.join(ROOT, f), 'utf8'), ctx);
   return { TL: ctx.TL, CUES: ctx.CUES };
 }
 

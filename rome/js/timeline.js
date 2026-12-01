@@ -3,7 +3,10 @@
 (function (G) {
   const FPS = 60;
   const CPS = 15.5; // subtitr o'qish tezligi (belgi/sek)
-  const lineDur = (s) => Math.max(2.3, 0.9 + s.length / CPS);
+  // Ovoz bor bo'lsa (js/voice.js), satr davomiyligi = audio uzunligi; aks holda o'qish tezligidan.
+  const VO = G.VOICE || {};
+  const voKey = (who, s) => who + '|' + s;
+  const lineDur = (s, who) => { const v = VO[voKey(who, s)]; return v ? v.dur + 0.25 : Math.max(2.3, 0.9 + s.length / CPS); };
 
   // seg: { id, kind, loc, year, place, lines:[[who, text, opts]], pre, post, cues }
   // opts: { pose, insert, gap }
@@ -111,11 +114,12 @@
       s.lines.forEach(([who, text, o], i) => {
         o = o || {};
         lt += o.gap || 0;
-        const d = lineDur(text);
-        const L = { who, text, pose: o.pose || 'gesture', insert: o.insert || null, t0: t + lt, t1: t + lt + d, rel0: lt, rel1: lt + d, seg: s.id, idx: lines.length };
+        const d = lineDur(text, who);
+        const vo = VO[voKey(who, text)] || null;
+        const L = { who, text, vo: vo ? vo.file : null, pose: o.pose || 'gesture', insert: o.insert || null, t0: t + lt, t1: t + lt + d, rel0: lt, rel1: lt + d, seg: s.id, idx: lines.length };
         seg.lineList.push(L);
         lines.push(L);
-        lt += d + 0.35;
+        lt += d + (vo ? 0.3 : 0.35);
       });
       seg.dur = lt + (s.post || 0);
     }

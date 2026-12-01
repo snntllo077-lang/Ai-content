@@ -1,6 +1,6 @@
 # Rim imperiyasining qulashi — Kai va Leo
 
-2D multfilm, HTML/Canvas sahnalarda qurilgan va kadrma-kadr MP4 ga render qilinadi: **1920×1080 (16:9), 60 fps, H.264 + AAC 48 kHz**. Davomiyligi ≈ 4:38.
+2D multfilm, HTML/Canvas sahnalarda qurilgan va kadrma-kadr MP4 ga render qilinadi: **1920×1080 (16:9), 60 fps, H.264 + AAC 48 kHz**. Davomiyligi ≈ 4:22. O‘zbekcha dublyaj (Kai va Leo), lablar ovozga sinxron.
 
 **Format:** Kai uyda savol beradi → Leo cho‘ntak soatini ochadi → portal ularni javob bo‘lgan joy va vaqtga olib boradi → Leo javob beradi → uyga qaytishadi. Har bir savolning o‘z joyi va o‘z yili bor.
 
@@ -17,6 +17,7 @@
 ## Ishga tushirish
 
 ```bash
+python3 rome/audio/voice.py              # dublyaj: rome/voice/*.mp3 (kesh) + rome/js/voice.js (davomiylik, og‘iz konverti)
 node rome/render.mjs --timeline          # rome/out/timeline.json (ssenariy + hodisalar)
 python3 rome/audio/sfx.py                # rome/out/mix.wav — SFX, ambient, musiqa (-15 LUFS)
 node rome/render.mjs                     # rome/out/rim-qulashi.mp4 (mix.wav avtomatik qo‘shiladi)
@@ -27,7 +28,7 @@ node rome/render.mjs --from 30 --to 45   # qisqa parcha -> rome/out/preview.mp4
 
 Brauzerda ko‘rish: `rome/` papkasini istalgan statik server bilan oching (`npx serve rome`), keyin `index.html?play` (real vaqtda) yoki `index.html?t=42.5` (bitta kadr).
 
-Talablar: Node 18+, Playwright Chromium, ffmpeg, Python 3 + numpy.
+Talablar: Node 18+, Playwright Chromium, ffmpeg, Python 3 + numpy, `pip install edge-tts` (faqat yangi satrlarni ovozlash uchun).
 
 ## Tuzilishi
 
@@ -46,8 +47,12 @@ Hamma kadr vaqtning sof funksiyasi, tasodif seed'li — render har safar bir xil
 
 Raqamlar ehtiyotkor diapazonda berilgan: 117-yilda ≈5 mln km² va 60 mln dan ortiq aholi (baholar 50–70+ mln); 235–284-yillarda «20 dan ortiq» imperator; 270-yillarda antoninian tangasida kumush 5 % dan kam; 410-yilgacha Rim oxirgi marta miloddan avvalgi 390-yil atrofida gallar qo‘liga o‘tgan («sakkiz yuz yil»). Xaritalar soddalashtirilgan.
 
-## Ovoz (dublyaj) qo‘shish
+## Dublyaj
 
-Hozir dialog subtitr + qahramonlar lab harakati bilan beriladi. Kai va Leo ovozini qo‘shish uchun har bir satrni alohida yozib/generatsiya qilib, `timeline.js` dagi satr davomiyligini audio uzunligiga tenglashtirish kifoya — qolgan hamma narsa (kamera, SFX, musiqa) o‘zi siljiydi.
+- Ovozlar: Microsoft Edge neyron TTS — **Leo** `uz-UZ-SardorNeural` (−4% tezlik), **Kai** `uz-UZ-MadinaNeural` (+28 Hz, +6% — bola ovozi, ~247 Hz). Sozlamalar `audio/voice.py` dagi `VOICES` da.
+- Raqamlar TTS uchun so‘z bilan yoziladi (`NUM` jadvali: «117-yil» → «bir yuz o‘n yettinchi yil»), imlo rasmiy `oʻ gʻ ʼ` belgilariga o‘tkaziladi.
+- Har bir satr davomiyligi = audio uzunligi; og‘iz 60 fps ovoz konverti bo‘yicha ochiladi; nutq paytida musiqa −9 dB, fon −6 dB pasayadi (ducking); joyga mos xona reverbi (Ravenna, Mediolanum — ko‘proq).
+- Matnni o‘zgartirsangiz: `voice.py` faqat o‘zgargan satrlarni qayta generatsiya qiladi, keyin `sfx.py` va `render.mjs`.
+- Boshqa ovoz (masalan, ElevenLabs yoki o‘z yozuvingiz): `rome/voice/NN_kai_*.mp3` fayllarini almashtirib, `voice.py` ni qayta ishga tushiring — davomiylik va lab-sinxron o‘zi yangilanadi.
 
 Shriftlar: Cinzel va Nunito (SIL Open Font License).

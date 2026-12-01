@@ -205,7 +205,7 @@
     // yonoqlar
     if (who === 'kai') { ctx.fillStyle = rgba('#ff7a6a', 0.25); ell(ctx, fx - R * 0.5, hy + R * 0.38, R * 0.15, R * 0.09); ctx.fill(); ell(ctx, fx + R * 0.55, hy + R * 0.38, R * 0.15, R * 0.09); ctx.fill(); }
     // og'iz
-    const talkOpen = st.talk ? st.talk * (0.35 + 0.65 * Math.abs(Math.sin(t * 13 + Math.sin(t * 5.3) * 2))) * (0.6 + 0.4 * (noise1(t * 6, P.seed) * 0.5 + 0.5)) : 0;
+    const talkOpen = st.lip ? st.talk : st.talk ? st.talk * (0.35 + 0.65 * Math.abs(Math.sin(t * 13 + Math.sin(t * 5.3) * 2))) * (0.6 + 0.4 * (noise1(t * 6, P.seed) * 0.5 + 0.5)) : 0;
     const my = hy + R * 0.55, mw = R * (who === 'kai' ? 0.3 : 0.26);
     ctx.strokeStyle = INK; ctx.lineWidth = 4;
     if (st.expr === 'awe' && !st.talk) {
@@ -263,7 +263,7 @@
   // Sahnadagi qahramon holatini timeline'dan hisoblash
   function stateFor(who, seg, t) {
     const rel = t - seg.t0;
-    let talk = 0, pose = 'rest', prevPose = 'rest', poseK = 1, expr = null;
+    let talk = 0, pose = 'rest', prevPose = 'rest', poseK = 1, expr = null, lip = false;
     const list = seg.lineList || [];
     let lastMine = null, prevMine = null;
     for (const L of list) {
@@ -276,7 +276,13 @@
       prevPose = prevMine ? prevMine.pose : 'rest';
       if (active) poseK = (t - (lastMine.t0 - 0.25)) / 0.45;
       else { prevPose = lastMine.pose; poseK = (t - lastMine.t1 - 1.2) / 0.45; }
-      if (t >= lastMine.t0 && t <= lastMine.t1) {
+      const v = G.VOICE && G.VOICE[lastMine.who + '|' + lastMine.text];
+      if (v && t >= lastMine.t0 && t <= lastMine.t1) {
+        // haqiqiy ovoz konverti (60 fps) bo'yicha og'iz
+        const i = Math.floor((t - lastMine.t0) * 60);
+        talk = i < v.env.length ? clamp(v.env[i] / 100 * 1.25) : 0;
+        lip = true;
+      } else if (t >= lastMine.t0 && t <= lastMine.t1) {
         const k = Math.min((t - lastMine.t0) / 0.15, (lastMine.t1 - 0.25 - t) / 0.15);
         talk = clamp(k);
       }
@@ -288,7 +294,7 @@
     // kim gapiryapti — o'sha tomonga qarash
     let speaker = null;
     for (const L of list) if (t >= L.t0 - 0.2 && t <= L.t1 + 0.3) speaker = L.who;
-    return { talk, pose, prevPose, poseK, expr, speaker };
+    return { talk, pose, prevPose, poseK, expr, speaker, lip };
   }
 
   // Ikkinchi darajali odamlar: siluet/flat figura
