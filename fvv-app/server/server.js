@@ -22,7 +22,7 @@ const DOWNLOADS = path.join(BASE, 'downloads');
 fs.mkdirSync(DATA_DIR, { recursive: true });
 fs.mkdirSync(DOWNLOADS, { recursive: true });
 
-const PORT = Number(process.env.PORT || 3000);
+let PORT = Number(process.env.PORT || 3000);
 const HTTPS_PORT = Number(process.env.HTTPS_PORT || 3443);
 
 // ---------- Ma'lumotlar bazasi (JSON fayl) ----------
@@ -435,7 +435,9 @@ io.on('connection', (socket) => {
 });
 
 // ---------- Ishga tushirish ----------
-server.listen(PORT, '0.0.0.0', () => {
+let portTries = 0;
+function startHttp() { server.listen(PORT, '0.0.0.0'); }
+server.on('listening', () => {
   const ips = lanIps();
   console.log('\n  ███ FVV Favqulodda signal serveri ishga tushdi ███\n');
   console.log(`  Kompyuterda:      http://localhost:${PORT}`);
@@ -449,9 +451,19 @@ server.listen(PORT, '0.0.0.0', () => {
   }
 });
 server.on('error', (e) => {
-  if (e.code === 'EADDRINUSE') console.log(`\n  XATO: ${PORT}-port band. FVV server allaqachon ochiq bo'lishi mumkin.\n`);
-  else console.log('Server xatosi:', e.message);
+  if (e.code === 'EADDRINUSE' && portTries++ < 10) {
+    console.log(`  ${PORT}-port band, ${PORT + 1}-portni sinab ko'ramiz...`);
+    PORT += 1; setTimeout(startHttp, 200); return;
+  }
+  fatal('Serverni ishga tushirib bo\'lmadi: ' + e.message);
 });
+startHttp();
+
+// Xato bo'lsa oyna darhol yopilib ketmasin
+function fatal(msg) {
+  console.log('\n  XATO: ' + msg + '\n  Oynani yopish uchun Enter bosing...');
+  try { process.stdin.resume(); process.stdin.once('data', () => process.exit(1)); } catch { setTimeout(() => process.exit(1), 60000); }
+}
 
 // Telefon brauzerida joylashuv ishlashi uchun HTTPS (o'z-o'zidan imzolangan sertifikat)
 try {
@@ -464,6 +476,7 @@ try {
   }
   const sserver = https.createServer({ key: pems.private, cert: pems.cert }, app);
   io.attach(sserver);
+  sserver.on('error', (e) => console.log('  HTTPS ishga tushmadi (muhim emas):', e.code || e.message));
   sserver.listen(HTTPS_PORT, '0.0.0.0', () => {
     lanIps().forEach((ip) => console.log(`  Telefon brauzeri (HTTPS): https://${ip}:${HTTPS_PORT}  (ogohlantirishda "Davom etish"ni bosing)`));
   });
