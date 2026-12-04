@@ -1,0 +1,18 @@
+{
+"admin_alert": 21.333333,
+"admin_broadcast": 7.966667,
+"admin_login": 6.933333,
+"admin_settings": 6.833333,
+"admin_tabs": 9.066667,
+"ambulance_receive": 7.366667,
+"ambulance_send": 9.066667,
+"broadcast_receive": 11.066667,
+"fire_receive": 18.800000,
+"fire_send": 16.466667,
+"layers": 7.966667,
+"login": 9.266667,
+"menu": 7.833333,
+"police_receive": 7.166667,
+"police_send": 8.733333,
+"resolve": 10.133333
+}

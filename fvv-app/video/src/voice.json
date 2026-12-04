@@ -1,0 +1,297 @@
+[
+ {
+  "id": "intro",
+  "file": "voice/00_intro.mp3",
+  "dur": 13.272,
+  "text": "Assalomu alaykum! Sizlarga Fe Ve Ve favqulodda signal tizimini taqdim etamiz. Bu ilova yong'in, jinoyat yoki tibbiy favqulodda vaziyatda bitta tugma bilan atrofdagi odamlarni yordamga chaqiradi.",
+  "subs": [
+   {
+    "t0": 0.1,
+    "t1": 1.9860577,
+    "text": "Assalomu alaykum!"
+   },
+   {
+    "t0": 1.9360577,
+    "t1": 6.1067309,
+    "text": "Sizlarga Fe Ve Ve favqulodda signal tizimini taqdim etamiz."
+   },
+   {
+    "t0": 6.1067309,
+    "t1": 13.2461542,
+    "text": "Bu ilova yong'in, jinoyat yoki tibbiy favqulodda vaziyatda bitta tugma bilan atrofdagi odamlarni yordamga chaqiradi."
+   }
+  ]
+ },
+ {
+  "id": "problem",
+  "file": "voice/01_problem.mp3",
+  "dur": 12.432,
+  "text": "Favqulodda vaziyatda har bir daqiqa qimmat. Qutqaruvchilar yetib kelguncha eng yaqin yordam — qo'shnilar va atrofdagi odamlardir. Ammo ular ko'pincha yaqin joyda nima bo'layotganini bilmaydi.",
+  "subs": [
+   {
+    "t0": 0.1,
+    "t1": 3.3322116,
+    "text": "Favqulodda vaziyatda har bir daqiqa qimmat."
+   },
+   {
+    "t0": 3.2822116,
+    "t1": 8.5581733,
+    "text": "Qutqaruvchilar yetib kelguncha eng yaqin yordam — qo'shnilar va atrofdagi odamlardir."
+   },
+   {
+    "t0": 8.5581733,
+    "t1": 12.3927888,
+    "text": "Ammo ular ko'pincha yaqin joyda nima bo'layotganini bilmaydi."
+   }
+  ]
+ },
+ {
+  "id": "solution",
+  "file": "voice/02_solution.mp3",
+  "dur": 11.4,
+  "text": "Bizning yechimimiz oddiy. Foydalanuvchi tugmani bosadi, tizim uning joylashuvini avtomatik aniqlaydi va to'rt kilometr radiusdagi barcha foydalanuvchilarga darhol signal yuboradi.",
+  "subs": [
+   {
+    "t0": 0.1,
+    "t1": 2.3826923,
+    "text": "Bizning yechimimiz oddiy."
+   },
+   {
+    "t0": 2.3326923,
+    "t1": 11.3711541,
+    "text": "Foydalanuvchi tugmani bosadi, tizim uning joylashuvini avtomatik aniqlaydi va to'rt kilometr radiusdagi barcha foydalanuvchilarga darhol signal yuboradi."
+   }
+  ]
+ },
+ {
+  "id": "login",
+  "file": "voice/03_login.mp3",
+  "dur": 11.688,
+  "text": "Ilovaga kirish juda oson: Google hisobi orqali yoki ism va telefon raqam bilan. Kirgandan so'ng ilova joylashuvga ruxsat so'raydi, xaritada joyingizni va aniq manzilingizni ko'rsatadi.",
+  "subs": [
+   {
+    "t0": 0.1,
+    "t1": 5.4230771,
+    "text": "Ilovaga kirish juda oson: Google hisobi orqali yoki ism va telefon raqam bilan."
+   },
+   {
+    "t0": 5.3730771,
+    "t1": 11.6596157,
+    "text": "Kirgandan so'ng ilova joylashuvga ruxsat so'raydi, xaritada joyingizni va aniq manzilingizni ko'rsatadi."
+   }
+  ]
+ },
+ {
+  "id": "buttons",
+  "file": "voice/04_buttons.mp3",
+  "dur": 14.16,
+  "text": "Asosiy ekranda uchta tugma bor: yuz bir — yong'in, yuz ikki — politsiya, yuz uch — tez yordam. Tasodifan bosilib ketmasligi uchun tugmani ikki soniya bosib turish kerak. Halqa to'lib boradi va telefon tebranadi.",
+  "subs": [
+   {
+    "t0": 0.1,
+    "t1": 6.6855771,
+    "text": "Asosiy ekranda uchta tugma bor: yuz bir — yong'in, yuz ikki — politsiya, yuz uch — tez yordam."
+   },
+   {
+    "t0": 6.6355771,
+    "t1": 11.2269234,
+    "text": "Tasodifan bosilib ketmasligi uchun tugmani ikki soniya bosib turish kerak."
+   },
+   {
+    "t0": 11.2269234,
+    "t1": 14.1360581,
+    "text": "Halqa to'lib boradi va telefon tebranadi."
+   }
+  ]
+ },
+ {
+  "id": "active",
+  "file": "voice/05_active.mp3",
+  "dur": 13.2,
+  "text": "Signal yuborilgach, faol signal kartasi chiqadi. Unda nechta odam xabardor qilingani, nechtasi yordamga kelayotgani va ularning masofasi ko'rinadi. Shu yerning o'zidan yuz birga qo'ng'iroq qilish ham mumkin.",
+  "subs": [
+   {
+    "t0": 0.1,
+    "t1": 3.560577,
+    "text": "Signal yuborilgach, faol signal kartasi chiqadi."
+   },
+   {
+    "t0": 3.510577,
+    "t1": 9.5201926,
+    "text": "Unda nechta odam xabardor qilingani, nechtasi yordamga kelayotgani va ularning masofasi ko'rinadi."
+   },
+   {
+    "t0": 9.5201926,
+    "t1": 13.1740388,
+    "text": "Shu yerning o'zidan yuz birga qo'ng'iroq qilish ham mumkin."
+   }
+  ]
+ },
+ {
+  "id": "receive",
+  "file": "voice/06_receive.mp3",
+  "dur": 15.456,
+  "text": "Yaqin atrofdagi foydalanuvchining telefonida esa sirena chalinadi va ekran qizil rangda yonadi. Unda voqea turi, masofa, aniq manzil va signal yuborgan odam ko'rsatiladi. Yordamga boraman tugmasi bosilsa, signal egasi buni darhol ko'radi.",
+  "subs": [
+   {
+    "t0": 0.1,
+    "t1": 5.952404,
+    "text": "Yaqin atrofdagi foydalanuvchining telefonida esa sirena chalinadi va ekran qizil rangda yonadi."
+   },
+   {
+    "t0": 5.902404,
+    "t1": 10.8543272,
+    "text": "Unda voqea turi, masofa, aniq manzil va signal yuborgan odam ko'rsatiladi."
+   },
+   {
+    "t0": 10.8543273,
+    "t1": 15.4216351,
+    "text": "Yordamga boraman tugmasi bosilsa, signal egasi buni darhol ko'radi."
+   }
+  ]
+ },
+ {
+  "id": "police",
+  "file": "voice/07_police.mp3",
+  "dur": 6.0,
+  "text": "Politsiya va tez yordam signallari ham xuddi shunday ishlaydi — har biri o'z rangi va belgisi bilan.",
+  "subs": [
+   {
+    "t0": 0.1,
+    "t1": 6.0125002,
+    "text": "Politsiya va tez yordam signallari ham xuddi shunday ishlaydi — har biri o'z rangi va belgisi bilan."
+   }
+  ]
+ },
+ {
+  "id": "map",
+  "file": "voice/08_map.mp3",
+  "dur": 13.44,
+  "text": "Xarita butun O'zbekiston hududida ishlaydi va uch xil ko'rinishga ega: tungi, kunduzgi va sun'iy yo'ldosh. Xavf bartaraf etilgach, signal yopiladi. GPS ishlamasa, joylashuvni xaritada qo'lda belgilash mumkin.",
+  "subs": [
+   {
+    "t0": 0.1,
+    "t1": 6.4576925,
+    "text": "Xarita butun O'zbekiston hududida ishlaydi va uch xil ko'rinishga ega: tungi, kunduzgi va sun'iy yo'ldosh."
+   },
+   {
+    "t0": 6.4076925,
+    "t1": 9.4240387,
+    "text": "Xavf bartaraf etilgach, signal yopiladi."
+   },
+   {
+    "t0": 9.4240388,
+    "t1": 13.4024043,
+    "text": "GPS ishlamasa, joylashuvni xaritada qo'lda belgilash mumkin."
+   }
+  ]
+ },
+ {
+  "id": "admin",
+  "file": "voice/09_admin.mp3",
+  "dur": 14.784,
+  "text": "Tizimni boshqarish uchun admin panel yaratilgan. Unda jonli xarita, faol signallar, statistika va onlayn foydalanuvchilar ko'rinadi. Yangi signal kelganda admin panel ovozli ogohlantiradi va xaritani voqea joyiga olib boradi.",
+  "subs": [
+   {
+    "t0": 0.1,
+    "t1": 3.4403847,
+    "text": "Tizimni boshqarish uchun admin panel yaratilgan."
+   },
+   {
+    "t0": 3.3903847,
+    "t1": 8.7389425,
+    "text": "Unda jonli xarita, faol signallar, statistika va onlayn foydalanuvchilar ko'rinadi."
+   },
+   {
+    "t0": 8.7389426,
+    "t1": 14.7605774,
+    "text": "Yangi signal kelganda admin panel ovozli ogohlantiradi va xaritani voqea joyiga olib boradi."
+   }
+  ]
+ },
+ {
+  "id": "admin2",
+  "file": "voice/10_admin2.mp3",
+  "dur": 11.76,
+  "text": "Administrator signallarni saralashi va yopishi, foydalanuvchilarni bloklashi, hamda barcha foydalanuvchilarga ommaviy xabar yuborishi mumkin. Xabar shu zahoti hamma telefonlarda paydo bo'ladi.",
+  "subs": [
+   {
+    "t0": 0.1,
+    "t1": 8.3682695,
+    "text": "Administrator signallarni saralashi va yopishi, foydalanuvchilarni bloklashi, hamda barcha foydalanuvchilarga ommaviy xabar yuborishi mumkin."
+   },
+   {
+    "t0": 8.3182695,
+    "t1": 11.7197119,
+    "text": "Xabar shu zahoti hamma telefonlarda paydo bo'ladi."
+   }
+  ]
+ },
+ {
+  "id": "install",
+  "file": "voice/11_install.mp3",
+  "dur": 13.872,
+  "text": "Sozlamalarda signal radiusi va Google kirish o'rnatiladi. Ilovani telefonga o'rnatish uchun esa admin paneldagi QR kodni skanerlash kifoya. Kompyuter server vazifasini bajaradi, telefonlar Wi-Fi orqali ulanadi.",
+  "subs": [
+   {
+    "t0": 0.1,
+    "t1": 4.0052886,
+    "text": "Sozlamalarda signal radiusi va Google kirish o'rnatiladi."
+   },
+   {
+    "t0": 3.9552886,
+    "t1": 9.2677887,
+    "text": "Ilovani telefonga o'rnatish uchun esa admin paneldagi QR kodni skanerlash kifoya."
+   },
+   {
+    "t0": 9.2677888,
+    "t1": 13.8225966,
+    "text": "Kompyuter server vazifasini bajaradi, telefonlar Wi-Fi orqali ulanadi."
+   }
+  ]
+ },
+ {
+  "id": "tech",
+  "file": "voice/12_tech.mp3",
+  "dur": 10.848,
+  "text": "Loyiha zamonaviy texnologiyalarda qurilgan: real vaqtda aloqa uchun Node.js va Socket.IO, xarita uchun Leaflet va OpenStreetMap, Android ilova esa Capacitor asosida.",
+  "subs": [
+   {
+    "t0": 0.1,
+    "t1": 10.8682696,
+    "text": "Loyiha zamonaviy texnologiyalarda qurilgan: real vaqtda aloqa uchun Node.js va Socket.IO, xarita uchun Leaflet va OpenStreetMap, Android ilova esa Capacitor asosida."
+   }
+  ]
+ },
+ {
+  "id": "future",
+  "file": "voice/13_future.mp3",
+  "dur": 8.472,
+  "text": "Kelgusida push bildirishnomalar, Favqulodda vaziyatlar xizmati bilan to'g'ridan-to'g'ri integratsiya va bulutli serverni qo'shishni rejalashtirganmiz.",
+  "subs": [
+   {
+    "t0": 0.1,
+    "t1": 8.4759618,
+    "text": "Kelgusida push bildirishnomalar, Favqulodda vaziyatlar xizmati bilan to'g'ridan-to'g'ri integratsiya va bulutli serverni qo'shishni rejalashtirganmiz."
+   }
+  ]
+ },
+ {
+  "id": "outro",
+  "file": "voice/14_outro.mp3",
+  "dur": 6.6,
+  "text": "Loyiha mualliflari: Muhammadali Marufov va Azamxon Saidov. E'tiboringiz uchun rahmat!",
+  "subs": [
+   {
+    "t0": 0.1,
+    "t1": 4.3298078,
+    "text": "Loyiha mualliflari: Muhammadali Marufov va Azamxon Saidov."
+   },
+   {
+    "t0": 4.2798078,
+    "t1": 6.5634617,
+    "text": "E'tiboringiz uchun rahmat!"
+   }
+  ]
+ }
+]

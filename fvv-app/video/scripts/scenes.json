@@ -1,0 +1,17 @@
+[
+ ["intro", "Assalomu alaykum! Sizlarga Fe Ve Ve favqulodda signal tizimini taqdim etamiz. Bu ilova yong'in, jinoyat yoki tibbiy favqulodda vaziyatda bitta tugma bilan atrofdagi odamlarni yordamga chaqiradi."],
+ ["problem", "Favqulodda vaziyatda har bir daqiqa qimmat. Qutqaruvchilar yetib kelguncha eng yaqin yordam — qo'shnilar va atrofdagi odamlardir. Ammo ular ko'pincha yaqin joyda nima bo'layotganini bilmaydi."],
+ ["solution", "Bizning yechimimiz oddiy. Foydalanuvchi tugmani bosadi, tizim uning joylashuvini avtomatik aniqlaydi va to'rt kilometr radiusdagi barcha foydalanuvchilarga darhol signal yuboradi."],
+ ["login", "Ilovaga kirish juda oson: Google hisobi orqali yoki ism va telefon raqam bilan. Kirgandan so'ng ilova joylashuvga ruxsat so'raydi, xaritada joyingizni va aniq manzilingizni ko'rsatadi."],
+ ["buttons", "Asosiy ekranda uchta tugma bor: yuz bir — yong'in, yuz ikki — politsiya, yuz uch — tez yordam. Tasodifan bosilib ketmasligi uchun tugmani ikki soniya bosib turish kerak. Halqa to'lib boradi va telefon tebranadi."],
+ ["active", "Signal yuborilgach, faol signal kartasi chiqadi. Unda nechta odam xabardor qilingani, nechtasi yordamga kelayotgani va ularning masofasi ko'rinadi. Shu yerning o'zidan yuz birga qo'ng'iroq qilish ham mumkin."],
+ ["receive", "Yaqin atrofdagi foydalanuvchining telefonida esa sirena chalinadi va ekran qizil rangda yonadi. Unda voqea turi, masofa, aniq manzil va signal yuborgan odam ko'rsatiladi. Yordamga boraman tugmasi bosilsa, signal egasi buni darhol ko'radi."],
+ ["police", "Politsiya va tez yordam signallari ham xuddi shunday ishlaydi — har biri o'z rangi va belgisi bilan."],
+ ["map", "Xarita butun O'zbekiston hududida ishlaydi va uch xil ko'rinishga ega: tungi, kunduzgi va sun'iy yo'ldosh. Xavf bartaraf etilgach, signal yopiladi. GPS ishlamasa, joylashuvni xaritada qo'lda belgilash mumkin."],
+ ["admin", "Tizimni boshqarish uchun admin panel yaratilgan. Unda jonli xarita, faol signallar, statistika va onlayn foydalanuvchilar ko'rinadi. Yangi signal kelganda admin panel ovozli ogohlantiradi va xaritani voqea joyiga olib boradi."],
+ ["admin2", "Administrator signallarni saralashi va yopishi, foydalanuvchilarni bloklashi, hamda barcha foydalanuvchilarga ommaviy xabar yuborishi mumkin. Xabar shu zahoti hamma telefonlarda paydo bo'ladi."],
+ ["install", "Sozlamalarda signal radiusi va Google kirish o'rnatiladi. Ilovani telefonga o'rnatish uchun esa admin paneldagi QR kodni skanerlash kifoya. Kompyuter server vazifasini bajaradi, telefonlar Wi-Fi orqali ulanadi."],
+ ["tech", "Loyiha zamonaviy texnologiyalarda qurilgan: real vaqtda aloqa uchun Node.js va Socket.IO, xarita uchun Leaflet va OpenStreetMap, Android ilova esa Capacitor asosida."],
+ ["future", "Kelgusida push bildirishnomalar, Favqulodda vaziyatlar xizmati bilan to'g'ridan-to'g'ri integratsiya va bulutli serverni qo'shishni rejalashtirganmiz."],
+ ["outro", "Loyiha mualliflari: Muhammadali Marufov va Azamxon Saidov. E'tiboringiz uchun rahmat!"]
+]
