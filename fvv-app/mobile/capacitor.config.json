@@ -1,0 +1,8 @@
+{
+  "appId": "uz.fvv.signal",
+  "appName": "FVV Signal",
+  "webDir": "www",
+  "server": { "androidScheme": "http", "hostname": "localhost", "cleartext": true },
+  "android": { "allowMixedContent": true, "backgroundColor": "#0b0d14" },
+  "plugins": { "LocalNotifications": { "iconColor": "#E5162B" } }
+}

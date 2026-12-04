@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>FVV — Admin panel</title>
+  <link rel="icon" href="icon.svg">
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body { overflow: auto; background:
+      radial-gradient(1000px 600px at 0% 0%, rgba(255,69,58,.22), transparent 60%),
+      radial-gradient(900px 700px at 100% 100%, rgba(10,132,255,.22), transparent 60%),
+      linear-gradient(160deg, #0d0f18, #141826 60%, #0b0d14); background-attachment: fixed; }
+    .layout { display: grid; grid-template-columns: 250px 1fr; gap: 18px; padding: 18px; min-height: 100vh; }
+    aside { position: sticky; top: 18px; height: calc(100vh - 36px); padding: 18px 12px; display: flex; flex-direction: column; gap: 4px; }
+    aside .brand { padding: 0 8px 16px; }
+    .nav { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 14px; font-size: 15px; color: var(--muted); text-align: left; width: 100%; }
+    .nav.on { background: rgba(255,255,255,.1); color: var(--text); box-shadow: inset 0 1px 0 rgba(255,255,255,.1); }
+    .nav .cnt { margin-left: auto; font-size: 12px; background: var(--fire); color: #fff; border-radius: 999px; padding: 1px 8px; }
+    main { min-width: 0; display: flex; flex-direction: column; gap: 18px; }
+    .hdr { display: flex; align-items: center; gap: 12px; padding: 14px 18px; }
+    .hdr h1 { margin: 0; font-size: 22px; }
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; }
+    .kpi { padding: 16px 18px; }
+    .kpi span { color: var(--muted); font-size: 13px; }
+    .kpi b { display: block; font-size: 32px; margin-top: 4px; letter-spacing: -.5px; }
+    .kpi i { font-style: normal; float: right; font-size: 22px; opacity: .9; }
+    .grid2 { display: grid; grid-template-columns: 1.6fr 1fr; gap: 18px; }
+    .panel { padding: 16px; }
+    .panel h2 { margin: 0 0 12px; font-size: 16px; display: flex; align-items: center; gap: 8px; }
+    #amap { height: 460px; border-radius: 18px; overflow: hidden; border: 1px solid var(--stroke-soft); }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th { text-align: left; color: var(--muted); font-weight: 500; font-size: 12px; padding: 8px 10px; border-bottom: 1px solid var(--stroke-soft); }
+    td { padding: 10px; border-bottom: 1px solid var(--stroke-soft); vertical-align: middle; }
+    tr:hover td { background: rgba(255,255,255,.03); }
+    .sbtn { padding: 6px 10px; border-radius: 10px; font-size: 12px; background: rgba(255,255,255,.1); border: 1px solid var(--stroke-soft); }
+    .sbtn.red { background: rgba(255,69,58,.2); color: #ff9a92; }
+    .sbtn.green { background: rgba(48,209,88,.2); color: #7ef0a0; }
+    .bars { display: flex; flex-direction: column; gap: 10px; }
+    .bar { display: grid; grid-template-columns: 110px 1fr 40px; align-items: center; gap: 10px; font-size: 13px; }
+    .bar .t { height: 10px; border-radius: 99px; background: rgba(255,255,255,.08); overflow: hidden; }
+    .bar .t div { height: 100%; border-radius: 99px; }
+    .feed { display: flex; flex-direction: column; gap: 8px; max-height: 420px; overflow: auto; }
+    .tab { display: none; flex-direction: column; gap: 18px; }
+    .tab.on { display: flex; }
+    label.lb { display: block; font-size: 13px; color: var(--muted); margin: 10px 0 6px; }
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    .chip { padding: 7px 12px; border-radius: 999px; font-size: 13px; background: rgba(255,255,255,.07); border: 1px solid var(--stroke-soft); }
+    .chip.on { background: rgba(10,132,255,.3); border-color: rgba(10,132,255,.6); }
+    .live { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: #7ef0a0; }
+    .live::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #30d158; animation: blink 1.2s infinite; }
+    .qrbox { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+    .qrbox img { width: 170px; height: 170px; background: #fff; border-radius: 16px; padding: 8px; }
+    code { background: rgba(255,255,255,.1); padding: 2px 6px; border-radius: 6px; }
+    .mob-nav { display: none; }
+    @media (max-width: 960px) {
+      .layout { grid-template-columns: 1fr; padding: 10px; }
+      aside { display: none; }
+      .mob-nav { display: flex; gap: 6px; overflow-x: auto; padding: 8px; position: sticky; top: 8px; z-index: 800; }
+      .mob-nav .nav { width: auto; white-space: nowrap; padding: 9px 12px; }
+      .grid2 { grid-template-columns: 1fr; }
+      #amap { height: 340px; }
+      .tbl-wrap { overflow-x: auto; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Admin kirish -->
+  <div class="auth" id="login">
+    <div class="auth-card glass glass-strong">
+      <img class="logo" src="icon.svg" alt="FVV">
+      <h1>Admin panel</h1>
+      <p>FVV favqulodda signal tizimini boshqarish</p>
+      <input class="field" id="lu" placeholder="Login" value="admin" autocomplete="username">
+      <input class="field" id="lp" placeholder="Parol" type="password" autocomplete="current-password">
+      <button class="btn red block" id="lbtn">Kirish</button>
+      <div class="err" id="lerr"></div>
+      <div class="note">Standart: <code>admin</code> / <code>admin123</code> — kirgandan so'ng Sozlamalarda o'zgartiring.</div>
+    </div>
+  </div>
+
+  <div class="layout hidden" id="app">
+    <aside class="glass">
+      <div class="brand"><img src="icon.svg" alt=""><div class="txt"><b>FVV Admin</b><small>Boshqaruv markazi</small></div></div>
+      <div id="navs"></div>
+      <div class="spacer"></div>
+      <a class="nav" href="/" style="text-decoration:none">📱 Foydalanuvchi sayti</a>
+      <button class="nav" id="logout">↩︎ Chiqish</button>
+    </aside>
+    <main>
+      <div class="mob-nav glass" id="mnavs"></div>
+      <div class="hdr glass"><h1 id="title">Bosh sahifa</h1><span class="live">Jonli</span><div class="spacer"></div><span style="color:var(--muted);font-size:13px" id="clock"></span></div>
+
+      <!-- Bosh sahifa -->
+      <section class="tab on" data-tab="dash">
+        <div class="kpis">
+          <div class="kpi glass"><i>🚨</i><span>Faol signallar</span><b id="kActive">0</b></div>
+          <div class="kpi glass"><i>📅</i><span>Bugungi signallar</span><b id="kToday">0</b></div>
+          <div class="kpi glass"><i>👥</i><span>Foydalanuvchilar</span><b id="kUsers">0</b></div>
+          <div class="kpi glass"><i>🟢</i><span>Hozir onlayn</span><b id="kOnline">0</b></div>
+          <div class="kpi glass"><i>🏃</i><span>Yordamga borganlar</span><b id="kResp">0</b></div>
+        </div>
+        <div class="grid2">
+          <div class="panel glass"><h2>🗺️ Jonli xarita — butun O'zbekiston <span class="spacer"></span><button class="sbtn" id="fitAll">Hammasini ko'rsatish</button></h2><div id="amap"></div></div>
+          <div class="panel glass"><h2>⚡ So'nggi signallar</h2><div class="feed" id="feed"></div></div>
+        </div>
+        <div class="grid2">
+          <div class="panel glass"><h2>📊 Turlar bo'yicha statistika</h2><div class="bars" id="bars"></div></div>
+          <div class="panel glass"><h2>🎬 Taqdimot rejimi</h2>
+            <p style="color:var(--muted);font-size:13px;margin:0 0 12px">Xarita markazi atrofiga virtual foydalanuvchilar qo'shadi. Signal yuborilganda ular avtomatik "Yo'ldaman" deb javob beradi.</p>
+            <div class="btn-row"><button class="btn green" id="addBots">+ 12 ta demo foydalanuvchi</button><button class="btn" id="delBots">Demolarni o'chirish</button></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Signallar -->
+      <section class="tab" data-tab="inc">
+        <div class="panel glass">
+          <div class="filters" id="incFilters"></div>
+          <div class="tbl-wrap"><table><thead><tr><th>Tur</th><th>Kim</th><th>Manzil</th><th>Vaqt</th><th>Xabardor</th><th>Javob</th><th>Holat</th><th></th></tr></thead><tbody id="incRows"></tbody></table></div>
+        </div>
+      </section>
+
+      <!-- Foydalanuvchilar -->
+      <section class="tab" data-tab="users">
+        <div class="panel glass">
+          <input class="field" id="uSearch" placeholder="🔍 Ism, email yoki telefon bo'yicha qidirish" style="max-width:420px">
+          <div class="tbl-wrap"><table><thead><tr><th>Foydalanuvchi</th><th>Aloqa</th><th>Kirish turi</th><th>Holat</th><th>Oxirgi faollik</th><th></th></tr></thead><tbody id="userRows"></tbody></table></div>
+        </div>
+      </section>
+
+      <!-- Xabar yuborish -->
+      <section class="tab" data-tab="bc">
+        <div class="grid2">
+          <div class="panel glass"><h2>📢 Barcha foydalanuvchilarga xabar</h2>
+            <textarea class="field" id="bcText" rows="5" placeholder="Masalan: Kuchli shamol kutilmoqda, ehtiyot bo'ling!"></textarea>
+            <button class="btn red" id="bcSend">Yuborish</button>
+          </div>
+          <div class="panel glass"><h2>🕘 Yuborilganlar</h2><div class="feed" id="bcList"></div></div>
+        </div>
+      </section>
+
+      <!-- Ulanish -->
+      <section class="tab" data-tab="conn">
+        <div class="panel glass"><h2>📶 Telefonlarni ulash (LAN)</h2>
+          <p style="color:var(--muted);font-size:14px;margin-top:0">Telefon va shu kompyuter <b>bitta Wi-Fi</b> tarmog'ida bo'lishi kerak. QR kodni telefon kamerasi bilan skanerlang.</p>
+          <div id="connList" style="display:flex;flex-direction:column;gap:18px"></div>
+        </div>
+      </section>
+
+      <!-- Sozlamalar -->
+      <section class="tab" data-tab="set">
+        <div class="grid2">
+          <div class="panel glass"><h2>⚙️ Signal sozlamalari</h2>
+            <label class="lb">Signal radiusi (km)</label>
+            <input class="field" id="sRadius" type="number" min="0.5" max="50" step="0.5">
+            <label class="lb">Google OAuth Client ID</label>
+            <input class="field" id="sGoogle" placeholder="xxxx.apps.googleusercontent.com">
+            <div class="note" style="text-align:left;margin:-2px 0 12px">console.cloud.google.com → APIs &amp; Services → Credentials → OAuth client ID (Web). "Authorized JavaScript origins"ga <code>http://localhost:3000</code> qo'shing.</div>
+            <button class="btn primary" id="sSave">Saqlash</button>
+          </div>
+          <div class="panel glass"><h2>🔐 Admin paroli</h2>
+            <label class="lb">Yangi parol</label>
+            <input class="field" id="sPass" type="password" placeholder="Kamida 6 belgi">
+            <button class="btn red" id="sPassSave">Parolni o'zgartirish</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toasts" id="toasts"></div>
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script src="vendor/socket.io.min.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

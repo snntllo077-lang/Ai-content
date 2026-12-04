@@ -1,0 +1,19 @@
+{
+  "name": "fvv-server",
+  "version": "1.0.0",
+  "description": "FVV Favqulodda signal — LAN server (sayt + admin panel + real-time signal)",
+  "main": "server.js",
+  "bin": "server.js",
+  "scripts": { "start": "node server.js" },
+  "dependencies": {
+    "express": "^4.21.2",
+    "qrcode": "^1.5.4",
+    "selfsigned": "^2.4.1",
+    "socket.io": "^4.8.1"
+  },
+  "pkg": {
+    "assets": ["public/**/*"],
+    "targets": ["node20-win-x64"],
+    "outputPath": "dist"
+  }
+}

@@ -1,0 +1,54 @@
+FVV — FAVQULODDA SIGNAL TIZIMI (taqdimot prototipi)
+====================================================
+
+1) KOMPYUTERDA ISHGA TUSHIRISH (Windows)
+   - "FVV-Server.exe" ni ikki marta bosing.
+   - Windows Defender "Bu ilovaga ruxsat berasizmi?" desa: "Private networks"
+     (Shaxsiy tarmoq) belgisini qo'yib "Allow access / Ruxsat berish" ni bosing.
+     SmartScreen chiqsa: "More info" -> "Run anyway".
+   - Brauzer o'zi ochiladi:
+       Sayt:        http://localhost:3000
+       Admin panel: http://localhost:3000/admin   (login: admin  parol: admin123)
+   - Qora oynani YOPMANG — server shu oyna ochiq turganda ishlaydi.
+
+2) TELEFONGA ILOVA O'RNATISH (Android)
+   - Telefon va kompyuter BITTA Wi-Fi tarmog'ida bo'lsin.
+   - Admin panel -> "Ulanish / APK" bo'limidagi QR kodni telefon kamerasi
+     bilan skanerlang (yoki FVV.apk faylini telefonga o'tkazing).
+   - O'rnatishda "Noma'lum manbalardan o'rnatish"ga ruxsat bering.
+   - Ilovani ochib, SERVER MANZILI maydoniga server oynasida ko'rsatilgan
+     manzilni yozing, masalan: 192.168.1.5:3000
+   - Joylashuv va bildirishnomalarga ruxsat bering.
+
+3) QANDAY ISHLAYDI
+   - 101 Yong'in / 102 Politsiya / 103 Tez yordam tugmasini 2 SONIYA bosib turing.
+   - Joylashuvingiz va manzilingiz avtomatik aniqlanadi, 4 km radiusdagi
+     barcha onlayn foydalanuvchilarga sirena + tebranish bilan signal boradi.
+   - Ular "Yordamga boraman" bossa, siz xaritada ularni va masofani ko'rasiz.
+   - Admin panel: jonli xarita, signallar, foydalanuvchilar (bloklash),
+     hammaga xabar yuborish, radius sozlamasi, Google Client ID.
+
+4) TAQDIMOT MASLAHATI (bitta telefon bilan)
+   - Admin panel -> Bosh sahifa -> xaritani o'z hududingizga yaqinlashtiring ->
+     "+12 demo odam". Telefonda signal yuborsangiz, demo odamlar
+     xabar oladi va "Yo'ldaman" deb javob beradi — xaritada ko'rinadi.
+   - Telefonda GPS ishlamasa: o'ng tomondagi 📍 tugmasi bilan joyni qo'lda belgilang.
+
+5) GOOGLE ORQALI KIRISH
+   - console.cloud.google.com -> APIs & Services -> Credentials ->
+     "OAuth client ID" (Web application). Authorized JavaScript origins:
+     http://localhost:3000
+   - Client ID ni Admin panel -> Sozlamalar ga qo'ying.
+   - Cheklov: Google faqat http://localhost yoki HTTPS domen uchun ruxsat beradi,
+     shuning uchun Google kirish KOMPYUTERDAGI saytda ishlaydi. Telefon ilovasida
+     ism + telefon raqam bilan kiriladi.
+
+6) MUHIM CHEKLOVLAR (prototip)
+   - Xarita va manzilni aniqlash uchun INTERNET kerak (xarita plitkalari onlayn).
+   - Signal faqat ilova ochiq (yoki orqa fonda yaqinda ochilgan) bo'lgan
+     foydalanuvchilarga boradi. Ilova butunlay yopilganda ham kelishi uchun
+     Firebase push (FCM) va doimiy server kerak — bu keyingi bosqich.
+   - Bu haqiqiy 101/102/103 xizmatlarining o'rnini bosmaydi.
+
+7) NODE.JS BILAN ISHGA TUSHIRISH (manba koddan)
+   - nodejs.org dan Node.js LTS o'rnating, "server" papkasida start.bat ni bosing.
