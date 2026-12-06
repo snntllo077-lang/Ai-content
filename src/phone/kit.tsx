@@ -128,25 +128,30 @@ export const Odometer: React.FC<{ from: number; to: number; p: number; style?: R
 };
 
 // ---------- captions ----------
-type W = { w: string; s: number; e: number };
+export type W = { w: string; s: number; e: number };
 export const words = WORDS as W[];
-const CHUNKS: W[][] = (() => {
+const chunkCache = new Map<W[], W[][]>();
+const chunksOf = (ws: W[]): W[][] => {
+  const hit = chunkCache.get(ws);
+  if (hit) return hit;
   const out: W[][] = [];
   let cur: W[] = [];
-  words.forEach((w, i) => {
+  ws.forEach((w, i) => {
     cur.push(w);
-    const next = words[i + 1];
+    const next = ws[i + 1];
     const brk = /[.,?!…:”]$/.test(w.w) || cur.length >= 3 || !next || next.s - w.e > 0.25;
     if (brk) {
       out.push(cur);
       cur = [];
     }
   });
+  chunkCache.set(ws, out);
   return out;
-})();
+};
 const isYear = (s: string) => /^\d{4}[.!]?$/.test(s);
 
-export const Captions: React.FC<{ t: number; hideAt?: [number, number][] }> = ({ t, hideAt = [] }) => {
+export const Captions: React.FC<{ t: number; hideAt?: [number, number][]; ws?: W[]; hot?: string }> = ({ t, hideAt = [], ws = words, hot = C.hot }) => {
+  const CHUNKS = chunksOf(ws);
   if (hideAt.some(([a, b]) => t >= a && t < b)) return null;
   const idx = CHUNKS.findIndex((c, i) => {
     const end = CHUNKS[i + 1] ? CHUNKS[i + 1][0].s : c[c.length - 1].e + 0.5;
@@ -169,7 +174,7 @@ export const Captions: React.FC<{ t: number; hideAt?: [number, number][] }> = ({
               fontWeight: 900,
               fontSize: 84,
               lineHeight: 1.05,
-              color: on ? C.hot : C.ink,
+              color: on ? hot : C.ink,
               transform: `scale(${on ? mix(1.18, 1, p) : 1}) rotate(${on ? mix(-3, 0, p) : 0}deg)`,
               display: 'inline-block',
               textShadow: '0 7px 0 rgba(0,0,0,0.85), 0 0 30px rgba(0,0,0,0.7)',
