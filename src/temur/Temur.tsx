@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { createContext, useContext } from 'react';
 import { AbsoluteFill, Audio, Img, interpolate, staticFile, useCurrentFrame } from 'remotion';
 import { ensureFonts } from '../components/Fonts';
 import { Grain } from '../components/Grain';
@@ -19,11 +19,18 @@ const words = WORDS as W[];
 
 const G = { gold: '#E8B04B', goldL: '#F6D58A', red: '#E5453A', jade: '#1F5C45', ink: '#F7F0E3', turq: '#2FB8B0', night: '#0B0A10' };
 const SERIF = 'Cinzel';
+// Cartoon edition: same edit, cartoon stills (temur/toon/*), outlined type, no film grain.
+const ToonCtx = createContext(false);
+const useToon = () => useContext(ToonCtx);
+const OUTLINE = '0 6px 0 #120b04, 3px 3px 0 #120b04, -3px 3px 0 #120b04, 3px -3px 0 #120b04, -3px -3px 0 #120b04';
 
 // ---------- helpers ----------
-const Serif: React.FC<{ size: number; color?: string; style?: React.CSSProperties; children: React.ReactNode }> = ({ size, color = G.ink, style, children }) => (
-  <div style={{ fontFamily: SERIF, fontWeight: 700, fontSize: size, color, lineHeight: 1.0, textAlign: 'center', letterSpacing: 3, textShadow: '0 6px 24px rgba(0,0,0,0.85), 0 2px 0 rgba(0,0,0,0.6)', ...style }}>{children}</div>
-);
+const Serif: React.FC<{ size: number; color?: string; style?: React.CSSProperties; children: React.ReactNode }> = ({ size, color = G.ink, style, children }) => {
+  const toon = useToon();
+  return (
+    <div style={{ fontFamily: SERIF, fontWeight: toon ? 900 : 700, fontSize: size, color, lineHeight: 1.0, textAlign: 'center', letterSpacing: 3, textShadow: toon ? OUTLINE : '0 6px 24px rgba(0,0,0,0.85), 0 2px 0 rgba(0,0,0,0.6)', ...style }}>{children}</div>
+  );
+};
 const Label: React.FC<{ t: number; at: number; top: number; size?: number; color?: string; children: React.ReactNode }> = ({ t, at, top, size = 90, color = G.gold, children }) => (
   <Center top={top} style={pop(t, at)}>
     <Serif size={size} color={color}>
@@ -32,7 +39,7 @@ const Label: React.FC<{ t: number; at: number; top: number; size?: number; color
   </Center>
 );
 const Chip: React.FC<{ t: number; at: number; children: React.ReactNode; bg?: string; color?: string; size?: number }> = ({ t, at, children, bg = G.gold, color = '#140d05', size = 48 }) => (
-  <div style={{ ...pop(t, at), display: 'inline-block', padding: '14px 30px', background: bg, color, fontFamily: FONT, fontWeight: 900, fontSize: size, letterSpacing: 3, boxShadow: '0 10px 0 rgba(0,0,0,0.45)', whiteSpace: 'nowrap' }}>{children}</div>
+  <div style={{ ...pop(t, at), display: 'inline-block', padding: '14px 30px', background: bg, color, fontFamily: FONT, fontWeight: 900, fontSize: size, letterSpacing: 3, boxShadow: '0 10px 0 rgba(0,0,0,0.45)', whiteSpace: 'nowrap', ...(useToon() ? { borderRadius: 22, border: '5px solid #120b04', boxShadow: '0 9px 0 #120b04' } : {}) }}>{children}</div>
 );
 const Tag: React.FC<{ children: React.ReactNode; top?: number }> = ({ children, top = 1330 }) => (
   <div style={{ position: 'absolute', left: 40, top, padding: '8px 16px', background: 'rgba(0,0,0,0.6)', border: '2px solid rgba(255,255,255,0.35)', fontFamily: FONT, fontWeight: 800, fontSize: 24, letterSpacing: 3, color: 'rgba(255,255,255,0.85)' }}>{children}</div>
@@ -41,9 +48,11 @@ const Tag: React.FC<{ children: React.ReactNode; top?: number }> = ({ children, 
 // A still with a slow, directed camera move (Ken Burns) and a grade.
 const Still: React.FC<{ t: number; from: number; to: number; src: string; z0?: number; z1?: number; x0?: number; x1?: number; y0?: number; y1?: number; filter?: string }> = ({ t, from, to, src, z0 = 1.05, z1 = 1.18, x0 = 0, x1 = 0, y0 = 0, y1 = 0, filter = 'contrast(1.08) saturate(1.05)' }) => {
   const p = interpolate(t, [from, to], [0, 1], cl);
+  const toon = useToon();
+  const file = toon ? src.replace('temur/', 'temur/toon/') : src;
   return (
     <AbsoluteFill style={{ overflow: 'hidden', background: '#000' }}>
-      <Img src={staticFile(src)} style={{ width: '100%', height: '100%', objectFit: 'cover', transform: `translate(${mix(x0, x1, p)}px, ${mix(y0, y1, p)}px) scale(${mix(z0, z1, p)})`, filter }} />
+      <Img src={staticFile(file)} style={{ width: '100%', height: '100%', objectFit: 'cover', transform: `translate(${mix(x0, x1, p)}px, ${mix(y0, y1, p)}px) scale(${mix(z0, z1, p)})`, filter }} />
       <AbsoluteFill style={{ background: 'linear-gradient(180deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0) 25%, rgba(0,0,0,0) 62%, rgba(0,0,0,0.75) 100%)' }} />
     </AbsoluteFill>
   );
@@ -691,10 +700,16 @@ export const Temur: React.FC = () => {
       <Flash t={t} at={FLASHES} />
       <AbsoluteFill style={{ background: 'linear-gradient(180deg, rgba(20,60,80,0.08), rgba(255,170,90,0.10))', mixBlendMode: 'soft-light' }} />
       <AbsoluteFill style={{ background: 'radial-gradient(ellipse 80% 70% at 50% 45%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.6) 100%)' }} />
-      <Grain strength={1.8} />
+      {useToon() ? null : <Grain strength={1.8} />}
       <Progress f={f} />
       <Audio src={staticFile('temur/mix.wav')} />
     </AbsoluteFill>
   );
 };
 
+
+export const TemurToon: React.FC = () => (
+  <ToonCtx.Provider value>
+    <Temur />
+  </ToonCtx.Provider>
+);
