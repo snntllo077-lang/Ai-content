@@ -14,6 +14,8 @@
     "typecheck": "tsc --noEmit",
     "nox:cut": "python3 scripts/cut_nox_regions.py",
     "timeline:elevenlabs": "node scripts/elevenlabs-to-timeline.mjs",
+    "dreams:audio": "python3 scripts/dreams/make_audio.py",
+    "dreams:render": "remotion render src/index.ts Dreams out/dreams.mp4 --codec=h264 --crf=18 --pixel-format=yuv420p --audio-codec=aac --audio-bitrate=192k --concurrency=4",
     "sound": "node scripts/prepare.mjs && tsx scripts/events.ts && python3 scripts/make_score.py && node scripts/prepare.mjs"
   },
   "dependencies": {

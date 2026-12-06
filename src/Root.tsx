@@ -3,10 +3,12 @@ import { Composition } from 'remotion';
 import { FPS, H, W } from './lib/brand';
 import { durationInFrames, Main } from './Main';
 import { Lab } from './scenes/Lab';
+import { D_FPS, D_FRAMES, D_H, D_W, Dreams } from './dreams/Dreams';
 
 export const Root: React.FC = () => (
   <>
     <Composition id="Giza" component={Main} durationInFrames={durationInFrames} fps={FPS} width={W} height={H} />
+    <Composition id="Dreams" component={Dreams} durationInFrames={D_FRAMES} fps={D_FPS} width={D_W} height={D_H} />
     <Composition id="Lab" component={Lab} durationInFrames={600} fps={FPS} width={W} height={H} />
   </>
 );
