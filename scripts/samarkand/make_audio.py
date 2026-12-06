@@ -108,7 +108,29 @@ for at in (51.4, 55.0, 57.0):
 wind = fft_filter(rng.standard_normal(N), lo=200, hi=1200) * env_points([(-1, 0), (0, 0.5), (11, 0.4), (12.6, 0)])
 sfx += wind / np.abs(wind).max() * 0.25
 
-music = reverb(drone / np.abs(drone).max() * 0.55 + plucks / np.abs(plucks).max() * 0.6 + drums / np.abs(drums).max() * 0.5 + bells / np.abs(bells).max() * 0.35, wet=0.3)
+# cinematic strings: detuned saw stacks, low-passed, chord per chapter, swelling into each cut
+def saw(f, tt):
+    return sum(np.sin(2 * np.pi * f * k * tt) / k for k in range(1, 7))
+CH = [(-1, [38, 50, 53, 57]), (12.6, [38, 50, 53, 57]), (26.7, [34, 46, 50, 53]), (37.4, [36, 48, 52, 55]), (50.9, [37, 49, 52, 56]),
+      (59.9, [41, 53, 57, 60]), (75.6, [38, 50, 54, 57]), (86.5, [34, 46, 50, 53]), (98.6, [41, 53, 57, 60]), (108.6, [43, 55, 58, 62]),
+      (125.6, [38, 50, 53, 57]), (135.0, [38, 50, 54, 57])]
+strings = np.zeros(N)
+for j, (at, notes) in enumerate(CH):
+    s0 = warp(at) + OFF; s1 = (warp(CH[j + 1][0]) + OFF) if j + 1 < len(CH) else DUR
+    e = np.clip((t - s0) / 2.5, 0, 1) * np.clip((s1 + 2.0 - t) / 2.0, 0, 1)
+    if not e.any(): continue
+    sl = e > 0
+    for m in notes:
+        for d in (-0.07, 0.0, 0.07):
+            strings[sl] += e[sl] * saw(hz(m + d), t[sl]) * 0.25
+strings = fft_filter(strings, lo=50, hi=1400)
+strings *= env_points([(-1, 0.4), (11, 0.8), (12.6, 1.0), (14, 0.6), (50, 0.6), (51, 0.9), (59.5, 0.9), (60, 0.5), (75.6, 0.8), (86, 0.8), (87, 0.6), (125.6, 0.7), (135, 1.0), (141, 1.0), (142.6, 0)])
+# timpani-like booms on the title and chapter turns
+booms = np.zeros(N)
+for at, g in ((11.75, 1.0), (50.9, 0.8), (63.6, 0.7), (75.6, 0.6), (86.5, 0.5), (108.6, 0.5), (135.0, 1.0)):
+    idx = int((warp(at) + OFF) * SR); L = int(3.0 * SR); x = np.arange(L) / SR
+    booms[idx: idx + L] += (np.sin(2 * np.pi * 52 * x * (1 + 0.5 * np.exp(-x * 20))) * np.exp(-x * 1.6) + fft_filter(rng.standard_normal(L), hi=300) * 0.4 * np.exp(-x * 5)) * g
+music = reverb(strings / np.abs(strings).max() * 0.75 + booms / np.abs(booms).max() * 0.7 + drone / np.abs(drone).max() * 0.4 + plucks / np.abs(plucks).max() * 0.42 + drums / np.abs(drums).max() * 0.35 + bells / np.abs(bells).max() * 0.35, secs=4.5, wet=0.42)
 music *= env_points([(-1, 0), (0, 1), (141, 1), (142.6, 0)])
 
 # narration
@@ -125,7 +147,7 @@ rms = lambda x: np.sqrt(np.mean(x[np.abs(x) > 1e-4] ** 2))
 vr = rms(voice)
 win = int(0.35 * SR)
 act = np.convolve(np.abs(voice), np.ones(win) / win, mode='same') > 0.01
-duck = np.convolve(np.where(act, 0.13, 0.3), np.ones(int(0.5 * SR)) / int(0.5 * SR), mode='same')
+duck = np.convolve(np.where(act, 0.15, 0.38), np.ones(int(0.5 * SR)) / int(0.5 * SR), mode='same')
 mix = voice + music / rms(music) * vr * duck + sfx / np.abs(sfx).max() * 0.22
 raw = ROOT / 'public/samarkand/_mix.wav'
 with wave.open(str(raw), 'w') as w:

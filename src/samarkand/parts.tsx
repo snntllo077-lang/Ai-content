@@ -45,26 +45,40 @@ export const rnd = (i: number) => {
 
 // A scene with a crossfade in and out and a slow push-in (Ken Burns).
 export const Scene: React.FC<{ t: number; from: number; to: number; push?: number; children: React.ReactNode }> = ({ t, from, to, push = 0.04, children }) => {
-  if (t < from - 0.6 || t > to + 0.6) return null;
-  const o = rise(t, from - 0.6, 0.6) * fall(t, to, 0.6);
-  const z = 1 + push * interpolate(t, [from - 0.6, to + 0.6], [0, 1], cl);
+  if (t < from - 0.8 || t > to + 0.9) return null;
+  const o = rise(t, from - 0.8, 0.9) * fall(t, to, 0.9);
+  const z = 1 + push * interpolate(t, [from - 0.8, to + 0.9], [0, 1], cl);
   return <AbsoluteFill style={{ opacity: o, transform: `scale(${z})` }}>{children}</AbsoluteFill>;
 };
 
-export const Txt: React.FC<{ size: number; color?: string; weight?: number; style?: React.CSSProperties; children: React.ReactNode }> = ({ size, color = C.ink, weight = 900, style, children }) => (
-  <div style={{ fontFamily: FONT, fontWeight: weight, fontSize: size, color, lineHeight: 1.08, letterSpacing: 0.5, ...style }}>{children}</div>
+export const Txt: React.FC<{ size: number; color?: string; weight?: number; font?: 'serif' | 'body' | 'sans'; style?: React.CSSProperties; children: React.ReactNode }> = ({ size, color = C.ink, weight = 900, font = 'serif', style, children }) => (
+  <div
+    style={{
+      fontFamily: font === 'serif' ? 'Cinzel' : font === 'body' ? 'Cormorant Garamond' : FONT,
+      fontWeight: font === 'serif' ? (weight >= 900 ? 700 : 500) : font === 'body' ? 600 : weight,
+      fontSize: size,
+      color,
+      lineHeight: 1.1,
+      letterSpacing: font === 'serif' ? 2 : 0.5,
+      ...style,
+    }}
+  >
+    {children}
+  </div>
 );
 
 // Name/info card: thin gold rule, title, sub-line.
 export const Card: React.FC<{ t: number; at: number; until?: number; x: number; y: number; title: string; sub?: string; align?: 'left' | 'center'; size?: number }> = ({ t, at, until = 999, x, y, title, sub, align = 'left', size = 44 }) => {
-  const p = rise(t, at, 0.6) * fall(t, until, 0.4);
+  const p = rise(t, at, 0.9) * fall(t, until, 0.5);
   if (p <= 0) return null;
+  y = Math.max(y, 168);
   return (
     <div style={{ position: 'absolute', left: x, top: y, transform: `translate(${align === 'center' ? '-50%' : '0'}, ${(1 - p) * 20}px)`, opacity: p, textAlign: align }}>
-      <div style={{ display: 'inline-block', padding: '16px 26px', background: 'rgba(10,20,48,0.72)', borderLeft: align === 'left' ? `6px solid ${C.gold}` : 'none', borderTop: align === 'center' ? `5px solid ${C.gold}` : 'none', borderRadius: 6 }}>
-        <Txt size={size}>{title}</Txt>
+      <div style={{ display: 'inline-block', padding: '14px 30px 16px', background: align === 'left' ? 'linear-gradient(90deg, rgba(0,0,0,0.55), rgba(0,0,0,0))' : 'radial-gradient(ellipse at center, rgba(0,0,0,0.5), rgba(0,0,0,0) 75%)', textShadow: '0 2px 14px rgba(0,0,0,0.7)' }}>
+        <Txt size={size * 0.92}>{title}</Txt>
+        <div style={{ height: 2, width: `${p * 100}%`, maxWidth: 360, margin: align === 'center' ? '10px auto 0' : '10px 0 0', background: `linear-gradient(90deg, ${C.gold}, rgba(232,176,75,0))` }} />
         {sub && (
-          <Txt size={size * 0.56} weight={800} color={C.gold} style={{ marginTop: 8, letterSpacing: 2 }}>
+          <Txt size={size * 0.44} font="sans" weight={800} color={C.gold} style={{ marginTop: 10, letterSpacing: 5 }}>
             {sub}
           </Txt>
         )}

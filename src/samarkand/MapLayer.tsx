@@ -38,7 +38,7 @@ const camAt = (t: number) => {
 };
 
 const Route: React.FC<{ pts: readonly LL[]; p: number; color: string; w?: number; o?: number; dash?: boolean }> = ({ pts, p, color, w = 5, o = 1, dash }) => (
-  <path d={line(pts)} fill="none" stroke={color} strokeWidth={w} strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" pathLength={1} strokeDasharray={dash ? undefined : `${p} 1`} opacity={o * (p > 0 ? 1 : 0)} />
+  <path d={line(pts)} filter="url(#glow)" fill="none" stroke={color} strokeWidth={w} strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" pathLength={1} strokeDasharray={dash ? undefined : `${p} 1`} opacity={o * (p > 0 ? 1 : 0)} />
 );
 
 export const MapLayer: React.FC<{ t: number }> = ({ t }) => {
@@ -72,7 +72,7 @@ export const MapLayer: React.FC<{ t: number }> = ({ t }) => {
       <div style={{ position: 'absolute', left: p.x, top: p.y, opacity: o }}>
         <div style={{ position: 'absolute', left: -9, top: -9, width: 18, height: 18, borderRadius: 9, background: color, border: '3px solid #10203f' }} />
         {label && (
-          <div style={{ position: 'absolute', left: 0, top: below ? 18 : -size - 26, transform: 'translateX(-50%)', whiteSpace: 'nowrap', fontFamily: FONT, fontWeight: 900, fontSize: size, color: C.ink, textShadow: '0 2px 6px rgba(0,0,0,0.8)', letterSpacing: 1 }}>{label}</div>
+          <div style={{ position: 'absolute', left: 0, top: below ? 18 : -size - 26, transform: 'translateX(-50%)', whiteSpace: 'nowrap', fontFamily: 'Cinzel', fontWeight: 700, fontSize: size, color: C.ink, textShadow: '0 2px 6px rgba(0,0,0,0.8)', letterSpacing: 1 }}>{label}</div>
         )}
       </div>
     );
@@ -87,15 +87,25 @@ export const MapLayer: React.FC<{ t: number }> = ({ t }) => {
   const shipP = Pw(ship.x, ship.y);
 
   return (
-    <AbsoluteFill style={{ background: C.sea, overflow: 'hidden' }}>
+    <AbsoluteFill style={{ background: '#13293f', overflow: 'hidden' }}>
       <svg width={S_W} height={S_H} style={{ position: 'absolute' }}>
         <g transform={`translate(${S_W / 2} ${S_H / 2}) scale(${cam.z}) translate(${-fx} ${-fy})`}>
-          <rect x={-2000} y={-2000} width={6000} height={6000} fill={C.sand} />
+          <defs>
+            <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+              <feGaussianBlur stdDeviation="3" result="b" />
+              <feMerge>
+                <feMergeNode in="b" />
+                <feMergeNode in="b" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+          </defs>
+          <rect x={-2000} y={-2000} width={6000} height={6000} fill="#c7a873" />
           {MOUNTAINS.map((m, i) => (
             <path key={i} d={poly(m)} fill={C.sandDark} opacity={0.55} />
           ))}
           {SEAS.map((s, i) => (
-            <path key={i} d={poly(s)} fill={C.sea} stroke="#3B6C96" strokeWidth={2} vectorEffect="non-scaling-stroke" />
+            <path key={i} d={poly(s)} fill="#163049" stroke="#8a7550" strokeWidth={2} vectorEffect="non-scaling-stroke" />
           ))}
           {RIVERS.map((r, i) => (
             <path key={i} d={line(r)} fill="none" stroke="#3B6C96" strokeWidth={3} vectorEffect="non-scaling-stroke" />
@@ -166,8 +176,8 @@ export const MapLayer: React.FC<{ t: number }> = ({ t }) => {
       {/* chapter cards on the map */}
       <Card t={t} at={19.6} until={26.2} x={90} y={170} title="ALEXANDER THE GREAT" sub="CAPTURES MARAKANDA · 329 BC" />
       {t > 22.2 && t < 26.6 && (
-        <div style={{ position: 'absolute', right: 70, top: 560, width: 660, padding: '22px 28px', background: 'rgba(10,20,48,0.72)', borderRadius: 8, opacity: rise(t, 22.3, 0.7) * fall(t, 26.1), transform: `translateY(${(1 - rise(t, 22.3, 0.7)) * 20}px)` }}>
-          <Txt size={38} weight={800} style={{ fontStyle: 'italic', textShadow: '0 2px 10px rgba(0,0,0,0.7)' }}>
+        <div style={{ position: 'absolute', right: 70, top: 520, width: 660, padding: '22px 28px', background: 'linear-gradient(270deg, rgba(0,0,0,0.6), rgba(0,0,0,0))', opacity: rise(t, 22.3, 0.7) * fall(t, 26.1), transform: `translateY(${(1 - rise(t, 22.3, 0.7)) * 20}px)` }}>
+          <Txt size={42} font="body" style={{ fontStyle: 'italic', textShadow: '0 2px 10px rgba(0,0,0,0.7)' }}>
             “Everything I have heard about Marakanda is true, except that it is more beautiful than I imagined.”
           </Txt>
           <Txt size={22} weight={800} color={C.gold} style={{ marginTop: 14, letterSpacing: 3 }}>
@@ -176,13 +186,13 @@ export const MapLayer: React.FC<{ t: number }> = ({ t }) => {
         </div>
       )}
       {/* silk road goods */}
-      <div style={{ position: 'absolute', top: 150, width: '100%', display: 'flex', justifyContent: 'center', gap: 28, opacity: fall(t, 34.0) }}>
+      <div style={{ position: 'absolute', top: 175, width: '100%', display: 'flex', justifyContent: 'center', gap: 28, opacity: fall(t, 34.0) }}>
         {[
           ['SILK', 29.4],
           ['SILVER', 30.4],
           ['SPICES', 31.4],
         ].map(([label, at]) => (
-          <div key={label as string} style={{ padding: '12px 30px', borderRadius: 40, background: 'rgba(10,20,48,0.72)', border: `3px solid ${C.gold}`, opacity: rise(t, at as number, 0.4), transform: `scale(${mix(0.7, 1, rise(t, at as number, 0.4))})` }}>
+          <div key={label as string} style={{ padding: '10px 30px', borderRadius: 40, background: 'rgba(10,10,20,0.55)', border: `1.5px solid ${C.gold}`, opacity: rise(t, at as number, 0.4), transform: `scale(${mix(0.7, 1, rise(t, at as number, 0.4))})` }}>
             <Txt size={36} color={C.gold}>
               {label}
             </Txt>
@@ -196,6 +206,8 @@ export const MapLayer: React.FC<{ t: number }> = ({ t }) => {
       <Card t={t} at={109.2} until={111.2} x={90} y={170} title="SEA ROUTES REPLACE THE SILK ROAD" sub="15TH–16TH CENTURY" />
       <Card t={t} at={115.3} until={119.2} x={90} y={170} title="RUSSIAN EMPIRE" sub="CAPTURES SAMARKAND · 1868" />
       <Card t={t} at={119.4} until={125.4} x={sam.x} y={sam.y + 50} align="center" title="CAPITAL OF THE UZBEK SSR" sub="1925 – 1930" />
+      {/* parchment light: warm centre, dark edges */}
+      <AbsoluteFill style={{ background: 'radial-gradient(ellipse 65% 60% at 50% 50%, rgba(255,230,180,0.12), rgba(40,20,0,0.45) 100%)', pointerEvents: 'none' }} />
     </AbsoluteFill>
   );
 };
