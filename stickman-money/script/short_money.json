@@ -1,0 +1,27 @@
+{
+  "title": "Money Behavior: The Hedonic Treadmill",
+  "format": "9:16 Short, template ref_10172",
+  "lines": [
+    "If you give a man a million dollars, something weird happens.",
+    "Meet Sam. Happiness level: five.",
+    "Sam wins the lottery. Happiness: ten!",
+    "He buys a sports car. Ten... for about three weeks.",
+    "Then it's just a car. Back to five.",
+    "So he buys a mansion. Ten! Two weeks. Five.",
+    "A yacht. Ten. Five days. Five.",
+    "Next door, a guy named Leo opens a store called The Next Thing.",
+    "Leo gets very, very rich.",
+    "Then Sam's sister Mia steps in.",
+    "She grabs his credit cards, and cuts them in half.",
+    "Sam is finally free.",
+    "Two days later, he's back at Leo's store. Buying a bigger yacht.",
+    "So how does this keep happening?",
+    "Psychologists call it the hedonic treadmill.",
+    "Every upgrade feels amazing, then quietly becomes your new normal.",
+    "Your brain resets the baseline, so you need more just to feel the same.",
+    "Sam isn't running toward happiness.",
+    "He's running in place.",
+    "And the faster he runs, the faster the treadmill goes."
+  ],
+  "pause_after": {"0": 0.35, "2": 0.3, "6": 0.3, "8": 0.4, "10": 0.45, "11": 0.5, "12": 0.4, "13": 0.35, "14": 0.4, "16": 0.3, "18": 0.3}
+}

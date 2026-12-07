@@ -21,11 +21,18 @@ export type Face = {
   tear?: boolean;
   sweat?: boolean;
   look?: [number, number];
+  glow?: string; // glowing eyes color (rage)
+  dollar?: boolean; // $ eyes (hypnotized by money)
 };
 
 export type Look = {
   hair?: 'tuft' | 'slick' | 'ponytail' | 'bun' | 'none';
-  hat?: 'cap';
+  hat?: 'cap' | 'trucker';
+  capColor?: string;
+  body?: string; // colored oval torso (toon style)
+  headScale?: number;
+  shades?: boolean;
+  chain?: boolean;
   glasses?: boolean;
   suit?: boolean;
   tie?: string;
@@ -85,7 +92,8 @@ export const Stickman: React.FC<StickProps> = ({
   const neck: [number, number] = [hip[0] + Math.sin(d2r(pose.lean)) * TORSO, hip[1] - Math.cos(d2r(pose.lean)) * TORSO];
   const sh: [number, number] = add(neck, dir(pose.lean + 180), -4);
   const ha = pose.lean + pose.head;
-  const head: [number, number] = [neck[0] + Math.sin(d2r(ha)) * (NECK + R), neck[1] - Math.cos(d2r(ha)) * (NECK + R)];
+  const hs = look.headScale ?? 1;
+  const head: [number, number] = [neck[0] + Math.sin(d2r(ha)) * (NECK + R * hs), neck[1] - Math.cos(d2r(ha)) * (NECK + R * hs)];
   const arm = (sa: number, ea: number) => {
     const el = add(sh, dir(sa), UA);
     const hd = add(el, dir(sa + ea), FA);
@@ -171,12 +179,16 @@ export const Stickman: React.FC<StickProps> = ({
   })();
 
   const headEl = (
-    <g transform={`translate(${head[0]},${head[1]}) rotate(${ha * 0.6})`}>
+    <g transform={`translate(${head[0]},${head[1]}) rotate(${ha * 0.6}) scale(${hs})`}>
       <circle r={R} fill={skin} stroke={ink} strokeWidth={6} />
       {hairEl}
-      {look.hat === 'cap' && <g><path d="M-26,-6 Q-24,-34 2,-33 Q26,-32 26,-6Z" fill="#35577f" stroke={ink} strokeWidth={4} /><path d="M18,-9 L44,-6 Q40,-1 22,-2Z" fill="#35577f" stroke={ink} strokeWidth={4} strokeLinejoin="round" /></g>}
-      {eyeEl}
+      {look.hat === 'trucker' && <g><path d="M-26,-6 Q-24,-36 2,-35 Q26,-34 26,-6Z" fill="#f4f2ec" stroke={ink} strokeWidth={4} /><path d="M-26,-6 Q-25,-20 -14,-28 L-10,-6Z" fill={look.capColor ?? '#d23a3a'} /><path d="M18,-9 L46,-6 Q42,-1 22,-2Z" fill={look.capColor ?? '#d23a3a'} stroke={ink} strokeWidth={4} strokeLinejoin="round" /><circle cx={2} cy={-34} r={3} fill={look.capColor ?? '#d23a3a'} /></g>}
+      {look.hat === 'cap' && <g><path d="M-26,-6 Q-24,-34 2,-33 Q26,-32 26,-6Z" fill={look.capColor ?? '#35577f'} stroke={ink} strokeWidth={4} /><path d="M18,-9 L44,-6 Q40,-1 22,-2Z" fill={look.capColor ?? '#35577f'} stroke={ink} strokeWidth={4} strokeLinejoin="round" /></g>}
+      {face.dollar ? ex.map((cx, i) => <g key={i}><circle cx={cx} cy={-3} r={7.5} fill="#fff6c8" stroke={ink} strokeWidth={2} /><text x={cx} y={2} fontSize={12} textAnchor="middle" fontWeight={900} fontFamily="Montserrat, Arial" fill="#3d8a3a">$</text></g>)
+        : face.glow ? ex.map((cx, i) => <g key={i}><circle cx={cx} cy={-3} r={11} fill={face.glow} opacity={0.35} /><circle cx={cx} cy={-3} r={5.5} fill={face.glow} stroke={ink} strokeWidth={1.5} /><circle cx={cx} cy={-3} r={2} fill="#fff" /></g>)
+        : eyeEl}
       {brows}
+      {look.shades && <g><path d="M-5,-9 L12,-9 L10,2 Q3,5 -3,1Z M14,-9 L28,-9 L26,1 Q20,4 15,1Z" fill="#141518" stroke={ink} strokeWidth={2} /><line x1={-5} y1={-8} x2={-24} y2={-10} stroke={ink} strokeWidth={2.5} /><path d="M-1,-7 L4,-7" stroke="#fff" strokeWidth={2} opacity={0.7} /></g>}
       {look.glasses && <g fill="none" stroke={ink} strokeWidth={2}><circle cx={4} cy={-3} r={7} /><circle cx={17} cy={-3} r={7} /><line x1={11} y1={-3} x2={10} y2={-3} /><line x1={-3} y1={-4} x2={-20} y2={-6} /></g>}
       {mouth}
       {face.tear && <path d="M4,4 q-3,6 0,9 q3,-3 0,-9Z" fill="#7fb2d9" />}
@@ -202,6 +214,11 @@ export const Stickman: React.FC<StickProps> = ({
         {limb(hip, fl.kn, fl.an, ink)}
         <line x1={fl.an[0]} y1={fl.an[1]} x2={fl.toe[0]} y2={fl.toe[1]} stroke={ink} strokeWidth={8} strokeLinecap="round" />
         <line x1={hip[0]} y1={hip[1]} x2={neck[0]} y2={neck[1]} stroke={ink} strokeWidth={W + 1} strokeLinecap="round" />
+        {look.body && (() => {
+          const cx = (hip[0] + neck[0]) / 2, cy = (hip[1] + neck[1]) / 2 + 4;
+          return <ellipse cx={cx} cy={cy} rx={21} ry={41} transform={`rotate(${pose.lean},${cx},${cy})`} fill={look.body} stroke={ink} strokeWidth={5} />;
+        })()}
+        {look.chain && <path d={`M${sh[0] - 10},${sh[1] + 4} Q${sh[0]},${sh[1] + 26} ${sh[0] + 10},${sh[1] + 4}`} stroke="#e0b32e" strokeWidth={4} fill="none" />}
         {look.hoodie && garment(15, 13, look.hoodie)}
         {look.suit && garment(12, 10, '#2f333b')}
         {look.suit && (() => {
