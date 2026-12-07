@@ -121,7 +121,7 @@ export const slateTex = (prod: string, director: string, cam: string) => make('s
   c.fillStyle = 'rgba(250,250,250,0.95)';
   c.font = '700 110px Georgia'; c.fillText(prod, 190, 50);
   c.font = '700 120px Georgia'; c.fillText('01', 120, 260); c.fillText('01', 440, 260); c.fillText('01', 770, 260);
-  c.font = '700 92px Georgia'; c.fillText(director, 60, 465);
+  let fs = 92; c.font = `700 ${fs}px Georgia`; while (c.measureText(director).width > 900 && fs > 30) { fs -= 4; c.font = `700 ${fs}px Georgia`; } c.fillText(director, 60, 465 + (92 - fs) / 2);
   c.font = '700 76px Georgia'; c.fillText(cam, 60, 650); c.fillText('2026', 640, 650);
 });
 

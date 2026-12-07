@@ -46,11 +46,13 @@ export const Intro: React.FC<{ withAudio?: boolean }> = ({ withAudio = true }) =
       <Credit f={L(S.light)} inAt={78} outAt={170} label={TEXT.presents} name={TEXT.studio} x={vertical ? 0.5 : 0.74} y={vertical ? 0.74 : 0.56} align="center" />
       <Credit f={L(S.lens)} inAt={20} outAt={126} label={TEXT.operatorLabel} name={TEXT.operatorName} x={vertical ? 0.5 : 0.07} y={vertical ? 0.78 : 0.62} align={vertical ? 'center' : 'left'} />
       <Credit f={L(S.film)} inAt={40} outAt={168} label={TEXT.tagline} x={0.5} y={vertical ? 0.84 : 0.86} italic />
-      <Credit f={L(S.iris)} inAt={12} outAt={70} label={TEXT.craftLabel} name={TEXT.craftName} x={vertical ? 0.5 : 0.93} y={vertical ? 0.8 : 0.78} align={vertical ? 'center' : 'right'} />
+      <Credit f={L(S.iris)} inAt={12} outAt={70} label={TEXT.craftLabel} name={TEXT.craftName} x={vertical ? 0.5 : 0.93} y={vertical ? 0.8 : 0.74} align={vertical ? 'center' : 'right'} />
+      <Credit f={L(S.camera)} inAt={14} outAt={128} label={TEXT.operator2Label} name={TEXT.operator2Name} x={vertical ? 0.5 : 0.07} y={vertical ? 0.8 : 0.76} align={vertical ? 'center' : 'left'} />
       {frame >= S.title.from && <Title f={L(S.title)} studio={TEXT.studio} sub={TEXT.titleSub} dur={S.title.dur} />}
 
       <AbsoluteFill style={{ background: '#e7dcff', opacity: Math.max(flash, irisWhite), mixBlendMode: 'screen' }} />
       <Finish frame={frame} />
+      {!vertical && <><div style={{ position: 'absolute', left: 0, right: 0, top: 0, height: (height - width / 2.39) / 2, background: '#000' }} /><div style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: (height - width / 2.39) / 2, background: '#000' }} /></>}
       <AbsoluteFill style={{ background: '#000', opacity: cutDarkness(frame) }} />
       {withAudio && <Audio src={staticFile('music.wav')} />}
     </AbsoluteFill>
