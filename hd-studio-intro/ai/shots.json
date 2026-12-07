@@ -1,0 +1,17 @@
+{
+  "model": "cinematic_studio_3_0",
+  "common": { "duration": 5, "resolution": "1080p", "aspect_ratio": "21:9", "genre": "noir" },
+  "style": "Photorealistic, shot on ARRI Alexa 65 with anamorphic lenses, low-key lighting, deep blacks, tungsten practicals with cold violet moonlight rim, volumetric haze, fine film grain, shallow depth of field, slow deliberate camera movement, serious mysterious mood, no text, no logos, no people's faces.",
+  "shots": [
+    { "id": 1, "name": "fresnel", "prompt": "Pitch-black film studio. A heavy tungsten Fresnel spotlight flickers twice, then switches on; a thick volumetric beam cuts through haze, dust particles drift in the light. Slow push-in." },
+    { "id": 2, "name": "lens-macro", "prompt": "Extreme macro of a cinema prime lens front element, iridescent violet and green coatings reflecting a moving light, the aperture blades slowly close inside the glass. Slow orbiting move, rack focus." },
+    { "id": 3, "name": "follow-focus", "prompt": "Close-up of a follow-focus gear turning on a black cinema lens, operator's gloved fingers rotate the wheel, engraved focus marks glint in a narrow sliver of light. Very shallow depth of field." },
+    { "id": 4, "name": "projector", "prompt": "Vintage 35mm film projector in a dark booth, large metal reels spinning, film strip running through the gate, flickering beam of light through smoke. Slow dolly along the projector." },
+    { "id": 5, "name": "drone", "prompt": "A black professional cinema drone on a wet concrete floor, propellers spin up and it slowly lifts off into haze, backlit by a cold violet light, droplets and dust swirl. Low angle." },
+    { "id": 6, "name": "gimbal-slider", "prompt": "A cinema camera on a three-axis gimbal glides along a motorized camera slider rail, rim lit in tungsten against total darkness, reflections slide across the lens. Parallax camera move." },
+    { "id": 7, "name": "sound", "prompt": "A boom microphone with a furry windshield and studio headphones resting on a dark wooden table, the meter needles of a vintage field audio recorder twitching, warm practical light. Slow dolly-in." },
+    { "id": 8, "name": "grading", "prompt": "Dark color grading suite, hands moving the trackballs of a professional grading panel, the reference monitor glow paints the hands violet, waveform scopes shimmer. Shallow focus, slow push." },
+    { "id": 9, "name": "clapper", "prompt": "Slow motion: a black film clapperboard snaps shut in front of the lens, chalk dust bursts in a hard side light, the room behind is completely dark." },
+    { "id": 10, "name": "hero-camera", "prompt": "A large cinema camera with matte box on a tripod stands alone in an empty dark soundstage, red tally light glowing, slow push-in towards the lens until the glass fills the frame, subtle anamorphic flare." }
+  ]
+}

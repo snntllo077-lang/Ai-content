@@ -4,13 +4,15 @@ export const TEXT = {
   presents: 'taqdim etadi',
   operatorLabel: 'operator',
   operatorName: 'LUTFULLO IBROGIMOV',
+  operator2Label: 'operator',
+  operator2Name: 'MUHAMMADALI MARUFOV',
   tagline: 'har bir kadr — bir hikoya',
   craftLabel: 'kamera · svet · kadr',
   craftName: 'VIDEOGRAFIYA',
-  titleSub: 'Operator · Lutfullo Ibrogimov',
+  titleSub: 'Lutfullo Ibrogimov · Muhammadali Marufov',
   // xlopushka (clapperboard) yozuvlari
   slateProd: 'HD STUDIO',
-  slateDirector: 'L. IBROGIMOV',
+  slateDirector: 'L. IBROGIMOV · M. MARUFOV',
   slateCamera: 'A-CAM',
 };
 
