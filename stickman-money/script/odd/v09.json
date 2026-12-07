@@ -1,0 +1,58 @@
+{
+  "title": "They Laughed at His Ice Machine. Now It's Everywhere.",
+  "speed": 1.1,
+  "lines": [
+    "In 1840s Florida, a doctor started hanging blocks of ice from his hospital ceiling.",
+    "People thought it was ridiculous.",
+    "Doctor John Gorrie treated yellow-fever patients in the sweltering heat of Apalachicola.",
+    "He believed cooler rooms helped them.",
+    "So he hung ice above their beds, and the cool air sank down over them.",
+    "There was just one problem: ice had to come by ship from the frozen North.",
+    "It was expensive, and often ran out.",
+    "So Gorrie asked a crazy question: what if I make my own?",
+    "He built a machine that compressed air, then let it expand, which made it ice-cold.",
+    "In 1851, he got one of the first US patents for making ice with a machine.",
+    "But his investor died.",
+    "The press mocked him.",
+    "Gorrie died broke four years later.",
+    "Today, his statue stands in the US Capitol.",
+    "Every time you turn on the A/C... you're living his idea."
+  ],
+  "say": {
+    "In 1840s Florida,": "In eighteen-forties Florida,",
+    "Doctor John Gorrie treated yellow-fever patients in the sweltering heat of Apalachicola.": "Doctor John Gorrie treated yellow-fever patients in the sweltering heat of Appa-latcha-cola.",
+    "In 1851,": "In eighteen fifty-one,",
+    "he got one of the first US patents for making ice with a machine.": "he got one of the first U S patents for making ice with a machine.",
+    "Today,": "Today,",
+    "his statue stands in the US Capitol.": "his statue stands in the U S Capitol.",
+    "Every time you turn on the A/C...": "Every time you turn on the A C..."
+  },
+  "pause_after": {"0": 0.15, "1": 0.3, "4": 0.3, "6": 0.25, "8": 0.4, "9": 0.45, "10": 0.3, "11": 0.3, "12": 0.6, "13": 0.3},
+  "highlight": "1840s|ice|ceiling|ridiculous|gorrie|yellow-fever|cool|sank|north|expensive|crazy|own|compressed|expand|ice-cold|1851|patents|died|mocked|broke|statue|capitol|a/c|idea",
+  "cuts": [[0,0],[1,0],[2,0],[3,0],[5,0],[6,0],[7,0],[8,0],[9,0],[10,0],[11,0],[12,0],[13,0],[14,0]],
+  "tag": [[0,9],[9,0]],
+  "music": [
+    {"at":[0,0], "kind":"pluck", "chords":["D","A","Bm","G"], "bpm":96},
+    {"at":[2,0], "kind":"warm", "chords":["D","G","A","D"], "bpm":84},
+    {"at":[5,0], "kind":"groove", "chords":["Bm","G","D","A"], "bpm":100},
+    {"at":[7,0], "kind":"tense", "chords":["Bm","G","Em","F#"], "bpm":104, "riser":1.2},
+    {"at":[9,0], "kind":"warm", "chords":["D","A","G","D"], "bpm":92, "hit":1},
+    {"at":[10,0], "kind":"sad", "chords":["Bm","G","Em","F#"], "bpm":64},
+    {"at":[13,0], "kind":"warm", "chords":["G","D","A","Bm"], "bpm":80},
+    {"at":[14,0], "kind":"airy", "chords":["G","A","D","D"], "bpm":80}
+  ],
+  "sfx": [
+    {"at":[0,0], "fx":"creak", "d":0.8, "v":0.8}, {"at":[0,9], "fx":"clink", "v":0.8}, {"at":[0,12], "fx":"drip", "v":1.0},
+    {"at":[1,0], "fx":"crowd", "d":1.5, "v":0.5}, {"at":[1,4], "fx":"buzz", "d":0.3, "v":0.3},
+    {"at":[2,0], "fx":"crickets", "d":5.0, "v":0.7}, {"at":[2,2], "fx":"heartbeat", "d":2.0, "v":0.5},
+    {"at":[4,7], "fx":"rwhoosh", "d":1.5, "v":0.8}, {"at":[4,10], "fx":"wind", "d":2.0, "v":0.6},
+    {"at":[5,0], "fx":"water", "d":4.0, "v":0.8}, {"at":[5,8], "fx":"creak", "d":1.2, "v":0.6},
+    {"at":[6,0], "fx":"creak", "d":0.8}, {"at":[6,3], "fx":"kaching", "v":0.6}, {"at":[6,5], "fx":"drip", "v":1.0},
+    {"at":[7,0], "fx":"fire", "d":3.0, "v":0.5}, {"at":[7,7], "fx":"ping", "v":0.9},
+    {"at":[8,0], "fx":"chug", "d":1.5, "v":0.8}, {"at":[8,5], "fx":"hiss", "d":1.0, "v":0.8}, {"at":[8,8], "fx":"steam", "d":1.2, "v":0.6}, {"at":[8,12], "fx":"crackle", "d":1.5, "v":0.8},
+    {"at":[9,0], "fx":"tear", "d":0.6, "v":0.4}, {"at":[9,6], "fx":"chime", "v":0.8},
+    {"at":[10,0], "fx":"knock", "v":0.8}, {"at":[11,0], "fx":"tear", "d":1.0, "v":0.5}, {"at":[12,0], "fx":"ticks", "d":2.5, "v":0.6},
+    {"at":[13,0], "fx":"step", "v":0.4}, {"at":[13,3], "fx":"step", "v":0.4}, {"at":[13,5], "fx":"sweep", "d":2.0, "v":0.5},
+    {"at":[14,4], "fx":"beep", "v":0.9}, {"at":[14,5], "fx":"hum", "d":3.5, "v":0.6}, {"at":[14,5], "fx":"rwhoosh", "d":1.5, "v":0.6}
+  ]
+}

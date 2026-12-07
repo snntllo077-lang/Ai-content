@@ -1,0 +1,47 @@
+{
+  "title": "This Whole Town Lives Underground",
+  "speed": 1.06,
+  "lines": [
+    "In this Australian town, people don't build their homes up. They dig them down.",
+    "In 1915, a fourteen-year-old boy named Willie Hutchison wandered off from his father's camp in the outback...",
+    "and found opal lying on the ground.",
+    "Miners rushed in.",
+    "There was just one problem: the heat.",
+    "Summer days here can top forty-five degrees Celsius. No shade. No trees. Houses turned into ovens.",
+    "But the miners noticed something: inside their mine shafts, it was cool.",
+    "So they stopped going home... and made the hole the home.",
+    "Underground, the rock keeps the temperature around seventy-five degrees Fahrenheit, summer or winter. No air conditioning needed.",
+    "Today Coober Pedy has underground homes, churches, even hotels.",
+    "Its name is often translated as: white man in a hole.",
+    "They took that literally."
+  ],
+  "say": {
+    "In 1915,": "In nineteen fifteen,"
+  },
+  "pause_after": {"0": 0.35, "2": 0.25, "3": 0.15, "4": 0.3, "5": 0.25, "6": 0.3, "7": 0.4, "8": 0.3, "9": 0.3, "10": 0.3},
+  "highlight": "dig|down|1915|fourteen-year-old|willie|opal|heat|forty-five|ovens|cool|hole|home|seventy-five|conditioning|churches|hotels|literally",
+  "cuts": [[0,0],[1,0],[2,0],[3,0],[4,0],[5,0],[6,0],[7,5],[8,0],[9,0],[9,6],[9,7],[10,0]],
+  "tag": [[0,13],[7,5]],
+  "music": [
+    {"at":[0,0], "kind":"pluck", "chords":["E","A","E","B"], "bpm":96},
+    {"at":[1,0], "kind":"groove", "chords":["E","A","B","E"], "bpm":96},
+    {"at":[4,0], "kind":"tense", "chords":["Em","C","Em","B"], "bpm":104},
+    {"at":[6,0], "kind":"airy", "chords":["Emaj7","A","E","B"], "bpm":80},
+    {"at":[7,5], "kind":"warm", "chords":["A","E","B","E"], "bpm":88, "hit":1},
+    {"at":[9,0], "kind":"groove", "chords":["E","C#m","A","B"], "bpm":100},
+    {"at":[10,0], "kind":"pluck", "chords":["A","B","E","E"], "bpm":96}
+  ],
+  "sfx": [
+    {"at":[0,0], "fx":"wind", "d":3.0}, {"at":[0,9], "fx":"creak", "d":0.8, "v":0.8}, {"at":[0,14], "fx":"step", "v":0.6}, {"at":[0,15], "fx":"step", "v":0.6},
+    {"at":[1,0], "fx":"wind", "d":5.0, "v":0.7}, {"at":[1,10], "fx":"step", "v":0.4}, {"at":[1,12], "fx":"step", "v":0.4},
+    {"at":[2,2], "fx":"chime", "v":1.0}, {"at":[2,2], "fx":"sweep", "d":1.0, "v":0.6},
+    {"at":[3,0], "fx":"hammer", "v":0.6}, {"at":[3,0], "dt":0.4, "fx":"hammer", "v":0.6}, {"at":[3,1], "fx":"crowd", "d":2.0, "v":0.5}, {"at":[3,2], "fx":"hammer", "v":0.6},
+    {"at":[4,0], "fx":"sizzle", "d":2.0, "v":0.6}, {"at":[4,6], "fx":"pop", "v":1.4},
+    {"at":[5,0], "fx":"sizzle", "d":5.0, "v":0.8}, {"at":[5,8], "fx":"tick"}, {"at":[5,10], "fx":"tick"}, {"at":[5,12], "fx":"whoosh", "d":0.6, "v":0.8}, {"at":[5,15], "fx":"sizzle", "d":1.5, "v":1.0},
+    {"at":[6,0], "fx":"creak", "d":0.6}, {"at":[6,2], "fx":"creak", "d":0.6}, {"at":[6,4], "fx":"step", "v":0.5}, {"at":[6,8], "fx":"drip", "v":0.8}, {"at":[6,11], "fx":"hum", "d":3.0, "v":0.4},
+    {"at":[7,6], "fx":"hammer", "v":0.6}, {"at":[7,9], "fx":"thump", "v":0.6},
+    {"at":[8,0], "fx":"hum", "d":6.0, "v":0.5}, {"at":[8,8], "fx":"ping", "v":0.6}, {"at":[8,14], "fx":"beep", "v":0.4},
+    {"at":[9,6], "fx":"chime", "v":0.8}, {"at":[9,8], "fx":"ping", "v":1.0},
+    {"at":[10,0], "fx":"wind", "d":4.0, "v":0.6}, {"at":[10,8], "fx":"pop", "v":1.2}, {"at":[11,3], "fx":"ping", "v":0.8}
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "title": "They Fought a Volcano With Fire Hoses",
+  "speed": 1.1,
+  "lines": [
+    "In 1973, a volcano split open at the edge of an Icelandic town.",
+    "And the people decided to fight it... with fire hoses.",
+    "The island was Heimaey.",
+    "Overnight, almost five thousand people were evacuated by fishing boats.",
+    "Then a river of lava started creeping toward the harbor, the one thing the town lived on.",
+    "A physicist, Þorbjörn Sigurgeirsson, pushed a wild idea: spray seawater on the lava.",
+    "Cool the front, turn it into a wall.",
+    "People thought you can't out-water a volcano.",
+    "They tried anyway.",
+    "Pumps on ships. Pipes over the hot rock. Month after month.",
+    "Over five months they sprayed about six million tonnes of seawater.",
+    "The lava front hardened and helped stop the flow.",
+    "The harbor survived.",
+    "Hundreds of homes were lost. But the town lived.",
+    "And the frozen lava wall they made still shelters the harbor today."
+  ],
+  "say": {
+    "In 1973,": "In nineteen seventy-three,",
+    "The island was Heimaey.": "The island was Hay-mah-ay.",
+    "Þorbjörn Sigurgeirsson,": "Thor-byurn Sigur-gayr-son,"
+  },
+  "pause_after": {"0": 0.15, "1": 0.35, "3": 0.2, "4": 0.3, "6": 0.3, "7": 0.25, "8": 0.1, "9": 0.3, "10": 0.35, "11": 0.4, "12": 0.4, "13": 0.3},
+  "highlight": "1973|volcano|fire|hoses|heimaey|five|thousand|lava|harbor|seawater|wall|out-water|pumps|pipes|month|six|million|tonnes|hardened|stop|survived|hundreds|lived|shelters",
+  "cuts": [[0,0],[1,0],[2,0],[4,0],[5,0],[7,0],[8,0],[9,3],[9,8],[10,0],[11,0],[12,0],[13,0],[14,0]],
+  "tag": [[0,4],[11,0]],
+  "music": [
+    {"at":[0,0], "kind":"tense", "chords":["Dm","Bb","Dm","A"], "bpm":90, "hit":1},
+    {"at":[2,0], "kind":"tense", "chords":["Dm","Gm","Bb","A"], "bpm":96},
+    {"at":[5,0], "kind":"groove", "chords":["Dm","F","C","Bb"], "bpm":100},
+    {"at":[8,0], "kind":"drums", "chords":["Dm","Bb","F","C"], "bpm":116},
+    {"at":[10,0], "kind":"drums", "chords":["Dm","Bb","C","A"], "bpm":120, "riser":2.0},
+    {"at":[11,0], "kind":"silence"},
+    {"at":[12,0], "kind":"warm", "chords":["F","C","Dm","Bb"], "bpm":76, "hit":1},
+    {"at":[13,0], "kind":"sad", "chords":["Dm","Bb","F","C"], "bpm":72},
+    {"at":[14,0], "kind":"airy", "chords":["Bb","F","C","F"], "bpm":76}
+  ],
+  "sfx": [
+    {"at":[0,0], "fx":"rumble", "d":3.5, "v":1.2}, {"at":[0,4], "fx":"thunder", "d":1.5, "v":0.9}, {"at":[0,4], "fx":"fire", "d":2.5, "v":0.8},
+    {"at":[1,0], "fx":"hiss", "d":0.8, "v":0.7}, {"at":[1,6], "fx":"water", "d":1.5, "v":1.0}, {"at":[1,6], "fx":"steam", "d":1.8, "v":1.2},
+    {"at":[2,0], "fx":"engine", "d":5.0, "v":0.5}, {"at":[2,0], "fx":"wind", "d":5.0, "v":0.7}, {"at":[3,2], "fx":"crowd", "d":3.0, "v":0.5},
+    {"at":[4,0], "fx":"crackle", "d":5.0, "v":1.0}, {"at":[4,0], "fx":"rumble", "d":4.0, "v":0.7},
+    {"at":[5,0], "fx":"scribble", "d":1.2}, {"at":[5,8], "fx":"scribble", "d":1.0}, {"at":[5,11], "fx":"knock", "v":0.6}, {"at":[6,6], "fx":"knock", "v":0.8},
+    {"at":[7,0], "fx":"rumble", "d":2.5, "v":0.5},
+    {"at":[8,0], "fx":"engine", "d":2.0, "v":0.8}, {"at":[9,0], "fx":"chug", "d":1.0}, {"at":[9,3], "fx":"hammer", "v":0.6}, {"at":[9,5], "fx":"hammer", "v":0.6}, {"at":[9,8], "fx":"tear"}, {"at":[9,9], "fx":"tear"}, {"at":[9,10], "fx":"tear"},
+    {"at":[10,0], "fx":"steam", "d":4.0, "v":1.2}, {"at":[10,0], "fx":"ticks", "d":3.5, "v":0.6},
+    {"at":[11,0], "fx":"crackle", "d":2.5, "v":0.8}, {"at":[11,6], "fx":"sizzle", "d":1.0, "v":0.6},
+    {"at":[12,0], "fx":"birds", "d":3.0, "v":0.8}, {"at":[12,0], "fx":"water", "d":3.0, "v":0.5},
+    {"at":[13,0], "fx":"wind", "d":3.5, "v":0.6}, {"at":[13,2], "fx":"scratch", "d":0.8, "v":0.6}, {"at":[13,6], "fx":"scratch", "d":0.8, "v":0.6},
+    {"at":[14,0], "fx":"wind", "d":4.0, "v":0.5}, {"at":[14,0], "fx":"birds", "d":4.0}
+  ]
+}

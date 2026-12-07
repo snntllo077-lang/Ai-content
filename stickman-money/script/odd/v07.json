@@ -1,0 +1,50 @@
+{
+  "title": "They Made This Street Longer On Purpose",
+  "speed": 1.04,
+  "lines": [
+    "In 1922, San Francisco took a perfectly straight street... and made it longer on purpose.",
+    "This block of Lombard Street had a problem.",
+    "Its natural slope was about twenty-seven percent.",
+    "Cars of the 1920s simply couldn't handle it: engines strained going up, and coming down was terrifying.",
+    "Local property owners and the city came up with a strange fix:",
+    "don't make the hill smaller. Make the road longer.",
+    "Instead of one steep straight line, they bent it into eight sharp switchbacks, like a mountain trail, but in the middle of a city.",
+    "Longer road, gentler slope: down to about sixteen percent.",
+    "It worked.",
+    "And by accident, they'd built one of the most famous streets on Earth.",
+    "Today, millions come just to drive the curves.",
+    "And it's arguably not even San Francisco's most crooked street."
+  ],
+  "say": {
+    "In 1922,": "In nineteen twenty-two,",
+    "Cars of the 1920s simply couldn't handle it:": "Cars of the nineteen-twenties simply couldn't handle it:"
+  },
+  "pause_after": {"0": 0.3, "2": 0.3, "3": 0.3, "5": 0.3, "6": 0.25, "7": 0.15, "8": 0.4, "9": 0.3, "10": 0.3},
+  "highlight": "1922|straight|longer|purpose|lombard|twenty-seven|percent|terrifying|strange|eight|switchbacks|gentler|sixteen|worked|famous|millions|curves|crooked",
+  "cuts": [[0,0],[1,0],[3,0],[3,12],[4,0],[5,0],[6,0],[7,0],[7,4],[9,0],[10,0],[11,0]],
+  "tag": [[0,8],[7,4]],
+  "music": [
+    {"at":[0,0], "kind":"pluck", "chords":["C","A","D","G"], "bpm":120},
+    {"at":[3,0], "kind":"tense", "chords":["Am","E","Am","E"], "bpm":120},
+    {"at":[4,0], "kind":"groove", "chords":["C","A","D","G"], "bpm":112},
+    {"at":[7,0], "kind":"groove", "chords":["F","G","C","C"], "bpm":112, "riser":1.0},
+    {"at":[8,0], "kind":"warm", "chords":["C","G","Am","F"], "bpm":92, "hit":1},
+    {"at":[9,0], "kind":"drums", "chords":["Am","F","C","G"], "bpm":88},
+    {"at":[11,0], "kind":"airy", "chords":["F","C","G","C"], "bpm":80}
+  ],
+  "sfx": [
+    {"at":[0,0], "fx":"city", "d":4.0, "v":0.6}, {"at":[0,12], "fx":"boing", "v":1.0}, {"at":[0,14], "fx":"boing", "v":0.8},
+    {"at":[2,2], "fx":"rwhoosh", "d":0.8, "v":0.8}, {"at":[2,5], "fx":"knock", "v":0.5}, {"at":[2,6], "fx":"knock", "v":0.5},
+    {"at":[3,0], "fx":"engine", "d":2.5, "v":1.0}, {"at":[3,8], "fx":"chug", "d":1.0}, {"at":[3,9], "fx":"buzz", "d":0.4, "v":0.5},
+    {"at":[3,12], "fx":"scratch", "d":1.2, "v":0.8}, {"at":[3,15], "fx":"hit", "v":0.6},
+    {"at":[4,0], "fx":"hum", "d":4.0, "v":0.5}, {"at":[4,9], "fx":"ping", "v":0.8},
+    {"at":[5,0], "fx":"scribble", "d":1.0}, {"at":[5,6], "fx":"scribble", "d":1.2},
+    {"at":[6,0], "fx":"hammer", "v":0.5}, {"at":[6,0], "dt":0.5, "fx":"hammer", "v":0.5},
+    {"at":[6,7], "fx":"tick"}, {"at":[6,8], "fx":"tick"}, {"at":[6,9], "fx":"tick"}, {"at":[6,10], "fx":"tick"}, {"at":[6,12], "fx":"tick"}, {"at":[6,14], "fx":"tick"}, {"at":[6,16], "fx":"tick"}, {"at":[6,18], "fx":"tick"},
+    {"at":[7,0], "fx":"slide", "d":1.0, "v":0.8},
+    {"at":[7,4], "fx":"engine", "d":3.0, "v":0.5}, {"at":[8,0], "fx":"beep", "v":0.6}, {"at":[8,1], "fx":"kaching", "v":0.7},
+    {"at":[9,0], "fx":"sweep", "d":1.5, "v":0.8}, {"at":[9,0], "fx":"city", "d":4.0, "v":0.6},
+    {"at":[10,0], "fx":"crowd", "d":3.5, "v":0.6}, {"at":[10,2], "fx":"shutter"}, {"at":[10,4], "fx":"shutter"}, {"at":[10,7], "fx":"shutter"},
+    {"at":[11,0], "fx":"whoosh", "d":0.6, "v":1.2}, {"at":[11,3], "fx":"birds", "d":2.5, "v":0.6}
+  ]
+}
