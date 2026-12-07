@@ -1,0 +1,107 @@
+[
+ {
+  "id": "hook",
+  "who": "N",
+  "text": "He shaves every train wheel into a cone.",
+  "t0": 0.0,
+  "t1": 2.02
+ },
+ {
+  "id": "race",
+  "who": "N",
+  "text": "You see, two factories are racing to build a locomotive for a mountain railroad full of sharp curves, and whoever's engine wins the trial gets every order in the country.",
+  "t0": 2.2,
+  "t1": 10.641
+ },
+ {
+  "id": "boss",
+  "who": "N",
+  "text": "He's the youngest mechanic in the shop, and when his boss sees every wheel is fatter on the inside than the outside, his face goes purple.",
+  "t0": 10.821,
+  "t1": 17.775
+ },
+ {
+  "id": "yell",
+  "who": "B",
+  "text": "You're ruining my wheels!",
+  "t0": 17.955,
+  "t1": 19.041
+ },
+ {
+  "id": "wont",
+  "who": "N",
+  "text": "But he won't flatten a single one.",
+  "t0": 19.291,
+  "t1": 20.87
+ },
+ {
+  "id": "rival",
+  "who": "N",
+  "text": "The other factory turns their wheels perfectly flat, and their engine flies down the straight test track.",
+  "t0": 21.05,
+  "t1": 25.775
+ },
+ {
+  "id": "wobble",
+  "who": "N",
+  "text": "His engine wobbles side to side the whole way, like it's had one drink too many.",
+  "t0": 25.955,
+  "t1": 29.636
+ },
+ {
+  "id": "news",
+  "who": "N",
+  "text": "The newspapers call it the drunken engine, and everyone bets on the flat wheels.",
+  "t0": 29.816,
+  "t1": 33.961
+ },
+ {
+  "id": "mount",
+  "who": "N",
+  "text": "Then the trial moves into the mountains, and something weird happens.",
+  "t0": 34.141,
+  "t1": 37.299
+ },
+ {
+  "id": "slide",
+  "who": "N",
+  "text": "On every curve, his wheels slide outward, onto the fat part of the cone.",
+  "t0": 37.479,
+  "t1": 40.973
+ },
+ {
+  "id": "steer",
+  "who": "N",
+  "text": "The outside wheel gets bigger, the inside wheel gets smaller, and the engine steers itself around the bend.",
+  "t0": 41.153,
+  "t1": 47.015
+ },
+ {
+  "id": "luck",
+  "who": "B",
+  "text": "Lucky curve.",
+  "t0": 47.195,
+  "t1": 47.806
+ },
+ {
+  "id": "scream",
+  "who": "N",
+  "text": "Meanwhile, the flat wheels can't do that. Both sides turn the same, so on every bend they grind against the rail, throwing sparks.",
+  "t0": 48.056,
+  "t1": 54.453
+ },
+ {
+  "id": "climb",
+  "who": "N",
+  "text": "And on the tightest curve of the mountain, the outside wheel climbs right up over the rail.",
+  "t0": 54.633,
+  "t1": 58.824
+ },
+ {
+  "id": "crash",
+  "who": "N",
+  "text": "The perfect engine walks straight off the track, right in front of the whole country.",
+  "t0": 59.004,
+  "t1": 62.533
+ }
+]
