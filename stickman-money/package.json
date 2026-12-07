@@ -1,0 +1,26 @@
+{
+  "name": "stickman-money",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Why Money Changes People's Behavior: 2D stickman animation. Remotion, 1920x1080, 30 fps.",
+  "scripts": {
+    "tts": "python3 scripts/tts.py",
+    "sound": "python3 scripts/score.py",
+    "studio": "remotion studio src/index.ts",
+    "stills": "node scripts/stills.mjs",
+    "render": "remotion render src/index.ts Film out/why-money-changes-people.mp4 --codec=h264 --crf=18 --pixel-format=yuv420p --audio-bitrate=256k"
+  },
+  "dependencies": {
+    "@remotion/bundler": "4.0.545",
+    "@remotion/cli": "4.0.545",
+    "@remotion/renderer": "4.0.545",
+    "@fontsource/montserrat": "5.1.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.545"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.12",
+    "typescript": "5.6.3"
+  }
+}

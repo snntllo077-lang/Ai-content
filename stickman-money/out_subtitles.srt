@@ -1,0 +1,651 @@
+1
+00:00:02,000 --> 00:00:02,927
+This is Sam.
+
+2
+00:00:04,577 --> 00:00:08,488
+He owns a penthouse with a view of the entire city, three
+
+3
+00:00:08,488 --> 00:00:12,879
+cars he barely drives, and a phone that never stops buzzing with
+
+4
+00:00:12,879 --> 00:00:13,359
+offers.
+
+5
+00:00:13,809 --> 00:00:17,005
+But tonight, nobody calls just to ask how he's doing.
+
+6
+00:00:18,454 --> 00:00:20,819
+Three years ago, Sam had almost nothing.
+
+7
+00:00:21,269 --> 00:00:22,668
+And he was a lot happier.
+
+8
+00:00:24,318 --> 00:00:28,224
+So what happened? Why does money change the way people think, the
+
+9
+00:00:28,224 --> 00:00:31,589
+way they act, and the way they treat the people who love
+
+10
+00:00:31,589 --> 00:00:31,889
+them?
+
+11
+00:00:38,289 --> 00:00:39,305
+Let's rewind.
+
+12
+00:00:40,555 --> 00:00:45,440
+Sam's alarm goes off at five-thirty every morning, in a tiny apartment
+
+13
+00:00:45,440 --> 00:00:49,417
+with a leaky faucet and a window that won't close all the
+
+14
+00:00:49,417 --> 00:00:49,696
+way.
+
+15
+00:00:50,145 --> 00:00:54,099
+He takes the early bus to a warehouse across town, where he
+
+16
+00:00:54,099 --> 00:00:55,976
+loads boxes for eight hours.
+
+17
+00:00:56,426 --> 00:01:00,453
+At lunch, he counts the coins in his pocket before deciding between
+
+18
+00:01:00,453 --> 00:01:01,896
+a sandwich and a coffee.
+
+19
+00:01:02,346 --> 00:01:03,912
+Some days, he picks neither.
+
+20
+00:01:05,362 --> 00:01:09,703
+His life isn't easy. Rent is always one bad month away from
+
+21
+00:01:09,703 --> 00:01:10,512
+being late.
+
+22
+00:01:10,962 --> 00:01:14,482
+But in one way, Sam is rich, even when his bank account
+
+23
+00:01:14,482 --> 00:01:14,866
+isn't.
+
+24
+00:01:16,666 --> 00:01:20,553
+Every Friday night, Sam climbs to the roof of his building with
+
+25
+00:01:20,553 --> 00:01:21,849
+his best friend, Leo.
+
+26
+00:01:22,299 --> 00:01:26,009
+They split a cheap pizza, watch the city lights, and talk about
+
+27
+00:01:26,009 --> 00:01:27,834
+the lives they'll have one day.
+
+28
+00:01:28,284 --> 00:01:30,376
+Every Sunday, he calls his mom.
+
+29
+00:01:30,376 --> 00:01:33,953
+The calls are long, and they always end the same way.
+
+30
+00:01:33,953 --> 00:01:36,045
+Eat something real. I love you.
+
+31
+00:01:36,495 --> 00:01:37,614
+And then, there's Mia.
+
+32
+00:01:38,664 --> 00:01:40,997
+Their dates cost almost nothing.
+
+33
+00:01:40,997 --> 00:01:42,382
+A walk in the park.
+
+34
+00:01:42,382 --> 00:01:44,131
+Pasta in a tiny kitchen.
+
+35
+00:01:44,131 --> 00:01:46,974
+Dancing to a song from a phone speaker.
+
+36
+00:01:47,424 --> 00:01:51,413
+Sam doesn't have money, so he gives the only thing he has.
+
+37
+00:01:51,413 --> 00:01:53,683
+His time. His attention. Himself.
+
+38
+00:01:54,133 --> 00:01:57,632
+Remember that. Because it's exactly what he's about to lose.
+
+39
+00:02:00,432 --> 00:02:04,477
+Sam has an idea. A simple app that helps small shops keep
+
+40
+00:02:04,477 --> 00:02:06,251
+track of their inventory.
+
+41
+00:02:06,701 --> 00:02:10,457
+Every night after work, he sits at his kitchen table and writes
+
+42
+00:02:10,457 --> 00:02:12,246
+code until two in the morning.
+
+43
+00:02:12,696 --> 00:02:16,148
+Leo tests every version. Mia designs the logo.
+
+44
+00:02:16,148 --> 00:02:19,300
+His mom tells everyone at church about it.
+
+45
+00:02:19,750 --> 00:02:21,711
+For a whole year, nothing happens.
+
+46
+00:02:23,561 --> 00:02:25,830
+Then, one store starts using it.
+
+47
+00:02:25,830 --> 00:02:27,673
+Then ten. Then a thousand.
+
+48
+00:02:28,723 --> 00:02:30,844
+One afternoon, his phone rings.
+
+49
+00:02:30,844 --> 00:02:33,308
+A tech company wants to buy the app.
+
+50
+00:02:33,758 --> 00:02:35,907
+The offer is forty million dollars.
+
+51
+00:02:37,957 --> 00:02:42,184
+Sam signs the papers with a shaking hand, and everyone he loves
+
+52
+00:02:42,184 --> 00:02:43,660
+is there to celebrate.
+
+53
+00:02:44,110 --> 00:02:48,007
+For one perfect night, the money feels like a reward for all
+
+54
+00:02:48,007 --> 00:02:48,527
+of them.
+
+55
+00:02:51,327 --> 00:02:52,877
+The changes start small.
+
+56
+00:02:53,327 --> 00:02:54,923
+A new suit. A new watch.
+
+57
+00:02:54,923 --> 00:02:58,380
+A car that turns heads when it pulls up to the curb.
+
+58
+00:02:58,830 --> 00:03:01,551
+Then, a penthouse on the forty-second floor.
+
+59
+00:03:02,001 --> 00:03:05,280
+And each new thing feels incredible, for about a week.
+
+60
+00:03:06,330 --> 00:03:09,249
+Psychologists call this the hedonic treadmill.
+
+61
+00:03:09,249 --> 00:03:12,422
+The more we get, the faster we get used to it, and
+
+62
+00:03:12,422 --> 00:03:15,595
+the bigger the next thing has to be to give us the
+
+63
+00:03:15,595 --> 00:03:16,357
+same thrill.
+
+64
+00:03:16,807 --> 00:03:20,541
+In a famous study, lottery winners turned out to be not much
+
+65
+00:03:20,541 --> 00:03:23,901
+happier than people who had never won anything at all.
+
+66
+00:03:24,351 --> 00:03:26,918
+Sam doesn't know it yet, but he's running.
+
+67
+00:03:26,918 --> 00:03:29,057
+And the treadmill only gets faster.
+
+68
+00:03:30,857 --> 00:03:33,727
+Something else is happening inside Sam's head.
+
+69
+00:03:33,727 --> 00:03:35,474
+Something he doesn't notice.
+
+70
+00:03:35,924 --> 00:03:41,518
+In one experiment, researchers simply reminded people of money, with pictures of
+
+71
+00:03:41,518 --> 00:03:43,966
+cash, or a few money-related words.
+
+72
+00:03:44,416 --> 00:03:47,487
+Those people became less willing to help others.
+
+73
+00:03:47,487 --> 00:03:49,342
+They preferred to work alone.
+
+74
+00:03:49,342 --> 00:03:53,116
+They even placed their chairs farther away from a stranger.
+
+75
+00:03:53,566 --> 00:03:57,433
+In another study, researchers watched a busy crosswalk.
+
+76
+00:03:57,433 --> 00:04:02,354
+Drivers of expensive cars were more likely to cut off pedestrians than
+
+77
+00:04:02,354 --> 00:04:03,901
+drivers of cheap ones.
+
+78
+00:04:04,351 --> 00:04:07,060
+Money doesn't automatically make people cruel.
+
+79
+00:04:08,110 --> 00:04:11,439
+But it can quietly convince them of something dangerous.
+
+80
+00:04:11,439 --> 00:04:13,401
+That they don't need anyone else.
+
+81
+00:04:15,201 --> 00:04:19,821
+Sam's calendar fills up with investors, parties, and people who laugh a
+
+82
+00:04:19,821 --> 00:04:21,708
+little too hard at his jokes.
+
+83
+00:04:22,158 --> 00:04:23,753
+His mom calls on Sunday.
+
+84
+00:04:23,753 --> 00:04:25,415
+He sends it to voicemail.
+
+85
+00:04:25,415 --> 00:04:27,875
+I'll call her back, he tells himself.
+
+86
+00:04:27,875 --> 00:04:28,606
+He doesn't.
+
+87
+00:04:29,656 --> 00:04:32,713
+Leo texts about Friday night on the roof.
+
+88
+00:04:32,713 --> 00:04:35,025
+Sam replies with a single word.
+
+89
+00:04:35,025 --> 00:04:35,398
+Busy.
+
+90
+00:04:36,848 --> 00:04:39,864
+He starts measuring everything by its price.
+
+91
+00:04:39,864 --> 00:04:42,263
+Time is money. People are contacts.
+
+92
+00:04:42,263 --> 00:04:44,182
+Friendships are investments.
+
+93
+00:04:44,632 --> 00:04:49,216
+Slowly, without a single dramatic moment, the scale of his life tips
+
+94
+00:04:49,216 --> 00:04:49,553
+over.
+
+95
+00:04:51,203 --> 00:04:53,373
+On one side, a mountain of gold.
+
+96
+00:04:53,373 --> 00:04:57,238
+On the other, the people who loved him before he had any.
+
+97
+00:04:59,038 --> 00:05:00,508
+Then comes the paranoia.
+
+98
+00:05:00,958 --> 00:05:04,292
+When you suddenly have a lot of money, you start to wonder
+
+99
+00:05:04,292 --> 00:05:06,189
+why people are being nice to you.
+
+100
+00:05:06,639 --> 00:05:10,234
+Sam begins to see a price tag floating above every head.
+
+101
+00:05:11,684 --> 00:05:14,449
+One evening, Leo shows up at the penthouse.
+
+102
+00:05:14,449 --> 00:05:16,443
+He's nervous, and he's smiling.
+
+103
+00:05:16,893 --> 00:05:18,609
+I'm getting married, he says.
+
+104
+00:05:18,609 --> 00:05:20,562
+And I want you to be my best man.
+
+105
+00:05:21,812 --> 00:05:23,929
+But Sam has heard too many pitches.
+
+106
+00:05:23,929 --> 00:05:25,562
+He's waiting for the catch.
+
+107
+00:05:26,012 --> 00:05:29,338
+Before Leo can finish, Sam pulls out his checkbook.
+
+108
+00:05:29,338 --> 00:05:30,708
+How much do you need?
+
+109
+00:05:32,158 --> 00:05:34,786
+Leo stares at the check for a long time.
+
+110
+00:05:34,786 --> 00:05:38,137
+Then he tears it in half, sets it on the table, and
+
+111
+00:05:38,137 --> 00:05:39,779
+walks out without a word.
+
+112
+00:05:42,029 --> 00:05:43,763
+He never wanted Sam's money.
+
+113
+00:05:43,763 --> 00:05:45,063
+He wanted his friend.
+
+114
+00:05:46,863 --> 00:05:48,662
+Mia tries longer than anyone.
+
+115
+00:05:49,112 --> 00:05:50,948
+She asks for dinners at home.
+
+116
+00:05:50,948 --> 00:05:54,872
+He books private tables at restaurants where they barely talk.
+
+117
+00:05:55,322 --> 00:05:57,737
+She asks him to put the phone down.
+
+118
+00:05:57,737 --> 00:06:00,428
+He buys her a diamond necklace instead.
+
+119
+00:06:00,878 --> 00:06:03,680
+Every gift is an apology for being absent.
+
+120
+00:06:03,680 --> 00:06:07,816
+And every gift becomes another brick in the wall between them.
+
+121
+00:06:09,066 --> 00:06:12,237
+One night, Sam comes home late to a quiet apartment.
+
+122
+00:06:12,687 --> 00:06:15,816
+The necklace is on the kitchen counter, next to a note.
+
+123
+00:06:17,266 --> 00:06:20,041
+It says, I didn't fall in love with your money.
+
+124
+00:06:20,041 --> 00:06:21,458
+I fell in love with you.
+
+125
+00:06:21,458 --> 00:06:22,108
+I miss him.
+
+126
+00:06:25,908 --> 00:06:30,465
+Months pass. A big investment goes wrong, and Sam loses a fortune
+
+127
+00:06:30,465 --> 00:06:31,166
+overnight.
+
+128
+00:06:31,616 --> 00:06:34,734
+He's still rich. But suddenly, the room goes quiet.
+
+129
+00:06:36,184 --> 00:06:40,207
+The investors stop calling. The party friends stop texting.
+
+130
+00:06:40,207 --> 00:06:44,093
+The people who loved his money move on to someone else's.
+
+131
+00:06:44,543 --> 00:06:47,518
+Then, his phone shows a voicemail from a hospital.
+
+132
+00:06:48,768 --> 00:06:51,021
+His mom has been there for two days.
+
+133
+00:06:51,021 --> 00:06:54,400
+He found out from a message he didn't bother to check.
+
+134
+00:06:54,850 --> 00:06:56,848
+Sam races across the city.
+
+135
+00:06:56,848 --> 00:07:00,536
+He finds her in a small room, pale, but smiling.
+
+136
+00:07:00,536 --> 00:07:02,303
+She's going to be okay.
+
+137
+00:07:02,753 --> 00:07:06,388
+She squeezes his hand and says, I never needed you to be
+
+138
+00:07:06,388 --> 00:07:09,244
+rich, sweetheart. I just needed you to call.
+
+139
+00:07:12,644 --> 00:07:15,792
+That night, Sam sits alone in his penthouse.
+
+140
+00:07:15,792 --> 00:07:19,656
+The city glows below him, and it has never felt so far
+
+141
+00:07:19,656 --> 00:07:20,014
+away.
+
+142
+00:07:20,464 --> 00:07:22,802
+In a drawer, he finds an old photo.
+
+143
+00:07:22,802 --> 00:07:27,479
+Two friends on a rooftop, holding a cheap pizza, laughing at something
+
+144
+00:07:27,479 --> 00:07:29,416
+neither of them can remember.
+
+145
+00:07:29,866 --> 00:07:34,080
+For the first time in years, Sam understands what he actually lost.
+
+146
+00:07:35,530 --> 00:07:38,203
+He grabs his coat and walks out into the rain.
+
+147
+00:07:39,253 --> 00:07:43,324
+No driver. No car. Just a long walk across the city, to
+
+148
+00:07:43,324 --> 00:07:46,877
+a door he hasn't knocked on in a very long time.
+
+149
+00:07:48,827 --> 00:07:52,569
+Leo opens the door. For a moment, neither of them speaks.
+
+150
+00:07:54,419 --> 00:07:57,455
+Then Sam says the only thing that matters.
+
+151
+00:07:57,455 --> 00:07:59,624
+I'm sorry. I forgot who I was.
+
+152
+00:08:03,624 --> 00:08:05,980
+Money doesn't change who you are all at once.
+
+153
+00:08:06,430 --> 00:08:11,744
+It changes you quietly. One ignored call, one canceled plan, one small
+
+154
+00:08:11,744 --> 00:08:13,186
+decision at a time.
+
+155
+00:08:13,636 --> 00:08:17,997
+Money is an amplifier. It makes the generous more generous, and the
+
+156
+00:08:17,997 --> 00:08:22,097
+insecure more afraid. It gives you more power, and more ways to
+
+157
+00:08:22,097 --> 00:08:24,180
+hide from the people who matter.
+
+158
+00:08:24,630 --> 00:08:27,766
+The richest people aren't the ones with the most money.
+
+159
+00:08:27,766 --> 00:08:31,073
+They're the ones with people who would show up for them if
+
+160
+00:08:31,073 --> 00:08:32,841
+the money disappeared tomorrow.
+
+161
+00:08:33,291 --> 00:08:37,308
+So ask yourself. If you lost everything you own tonight, who would
+
+162
+00:08:37,308 --> 00:08:38,221
+still be there?
+
+163
+00:08:40,071 --> 00:08:41,746
+Call them. Before you have to.

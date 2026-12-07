@@ -1,0 +1,523 @@
+{
+ "fps": 30,
+ "duration": 532.646,
+ "scenes": [
+  {
+   "id": "cold_open",
+   "chapter": "",
+   "t0": 0,
+   "lines": [
+    {
+     "text": "This is Sam.",
+     "t0": 2.0,
+     "t1": 2.927
+    },
+    {
+     "text": "He owns a penthouse with a view of the entire city, three cars he barely drives, and a phone that never stops buzzing with offers.",
+     "t0": 4.577,
+     "t1": 13.359
+    },
+    {
+     "text": "But tonight, nobody calls just to ask how he's doing.",
+     "t0": 13.809,
+     "t1": 17.005
+    },
+    {
+     "text": "Three years ago, Sam had almost nothing.",
+     "t0": 18.454,
+     "t1": 20.819
+    },
+    {
+     "text": "And he was a lot happier.",
+     "t0": 21.269,
+     "t1": 22.668
+    },
+    {
+     "text": "So what happened? Why does money change the way people think, the way they act, and the way they treat the people who love them?",
+     "t0": 24.318,
+     "t1": 31.889
+    }
+   ],
+   "t1": 37.389,
+   "title_t0": 32.489
+  },
+  {
+   "id": "before",
+   "chapter": "Chapter 1: Before the Money",
+   "t0": 37.389,
+   "lines": [
+    {
+     "text": "Let's rewind.",
+     "t0": 38.289,
+     "t1": 39.305
+    },
+    {
+     "text": "Sam's alarm goes off at five-thirty every morning, in a tiny apartment with a leaky faucet and a window that won't close all the way.",
+     "t0": 40.555,
+     "t1": 49.696
+    },
+    {
+     "text": "He takes the early bus to a warehouse across town, where he loads boxes for eight hours.",
+     "t0": 50.145,
+     "t1": 55.976
+    },
+    {
+     "text": "At lunch, he counts the coins in his pocket before deciding between a sandwich and a coffee.",
+     "t0": 56.426,
+     "t1": 61.896
+    },
+    {
+     "text": "Some days, he picks neither.",
+     "t0": 62.346,
+     "t1": 63.912
+    },
+    {
+     "text": "His life isn't easy. Rent is always one bad month away from being late.",
+     "t0": 65.362,
+     "t1": 70.512
+    },
+    {
+     "text": "But in one way, Sam is rich, even when his bank account isn't.",
+     "t0": 70.962,
+     "t1": 74.866
+    }
+   ],
+   "t1": 75.766
+  },
+  {
+   "id": "relationships",
+   "chapter": "Chapter 2: The People Who Matter",
+   "t0": 75.766,
+   "lines": [
+    {
+     "text": "Every Friday night, Sam climbs to the roof of his building with his best friend, Leo.",
+     "t0": 76.666,
+     "t1": 81.849
+    },
+    {
+     "text": "They split a cheap pizza, watch the city lights, and talk about the lives they'll have one day.",
+     "t0": 82.299,
+     "t1": 87.834
+    },
+    {
+     "text": "Every Sunday, he calls his mom. The calls are long, and they always end the same way. Eat something real. I love you.",
+     "t0": 88.284,
+     "t1": 96.045
+    },
+    {
+     "text": "And then, there's Mia.",
+     "t0": 96.495,
+     "t1": 97.614
+    },
+    {
+     "text": "Their dates cost almost nothing. A walk in the park. Pasta in a tiny kitchen. Dancing to a song from a phone speaker.",
+     "t0": 98.664,
+     "t1": 106.974
+    },
+    {
+     "text": "Sam doesn't have money, so he gives the only thing he has. His time. His attention. Himself.",
+     "t0": 107.424,
+     "t1": 113.683
+    },
+    {
+     "text": "Remember that. Because it's exactly what he's about to lose.",
+     "t0": 114.133,
+     "t1": 117.632
+    }
+   ],
+   "t1": 119.532
+  },
+  {
+   "id": "rise",
+   "chapter": "Chapter 3: The Rise",
+   "t0": 119.532,
+   "lines": [
+    {
+     "text": "Sam has an idea. A simple app that helps small shops keep track of their inventory.",
+     "t0": 120.432,
+     "t1": 126.251
+    },
+    {
+     "text": "Every night after work, he sits at his kitchen table and writes code until two in the morning.",
+     "t0": 126.701,
+     "t1": 132.246
+    },
+    {
+     "text": "Leo tests every version. Mia designs the logo. His mom tells everyone at church about it.",
+     "t0": 132.696,
+     "t1": 139.3
+    },
+    {
+     "text": "For a whole year, nothing happens.",
+     "t0": 139.75,
+     "t1": 141.711
+    },
+    {
+     "text": "Then, one store starts using it. Then ten. Then a thousand.",
+     "t0": 143.561,
+     "t1": 147.673
+    },
+    {
+     "text": "One afternoon, his phone rings. A tech company wants to buy the app.",
+     "t0": 148.723,
+     "t1": 153.308
+    },
+    {
+     "text": "The offer is forty million dollars.",
+     "t0": 153.758,
+     "t1": 155.907
+    },
+    {
+     "text": "Sam signs the papers with a shaking hand, and everyone he loves is there to celebrate.",
+     "t0": 157.957,
+     "t1": 163.66
+    },
+    {
+     "text": "For one perfect night, the money feels like a reward for all of them.",
+     "t0": 164.11,
+     "t1": 168.527
+    }
+   ],
+   "t1": 170.427
+  },
+  {
+   "id": "upgrade",
+   "chapter": "Chapter 4: More",
+   "t0": 170.427,
+   "lines": [
+    {
+     "text": "The changes start small.",
+     "t0": 171.327,
+     "t1": 172.877
+    },
+    {
+     "text": "A new suit. A new watch. A car that turns heads when it pulls up to the curb.",
+     "t0": 173.327,
+     "t1": 178.38
+    },
+    {
+     "text": "Then, a penthouse on the forty-second floor.",
+     "t0": 178.83,
+     "t1": 181.551
+    },
+    {
+     "text": "And each new thing feels incredible, for about a week.",
+     "t0": 182.001,
+     "t1": 185.28
+    },
+    {
+     "text": "Psychologists call this the hedonic treadmill. The more we get, the faster we get used to it, and the bigger the next thing has to be to give us the same thrill.",
+     "t0": 186.33,
+     "t1": 196.357
+    },
+    {
+     "text": "In a famous study, lottery winners turned out to be not much happier than people who had never won anything at all.",
+     "t0": 196.807,
+     "t1": 203.901
+    },
+    {
+     "text": "Sam doesn't know it yet, but he's running. And the treadmill only gets faster.",
+     "t0": 204.351,
+     "t1": 209.057
+    }
+   ],
+   "t1": 209.957
+  },
+  {
+   "id": "psychology",
+   "chapter": "Chapter 5: What Money Does to the Mind",
+   "t0": 209.957,
+   "lines": [
+    {
+     "text": "Something else is happening inside Sam's head. Something he doesn't notice.",
+     "t0": 210.857,
+     "t1": 215.474
+    },
+    {
+     "text": "In one experiment, researchers simply reminded people of money, with pictures of cash, or a few money-related words.",
+     "t0": 215.924,
+     "t1": 223.966
+    },
+    {
+     "text": "Those people became less willing to help others. They preferred to work alone. They even placed their chairs farther away from a stranger.",
+     "t0": 224.416,
+     "t1": 233.116
+    },
+    {
+     "text": "In another study, researchers watched a busy crosswalk. Drivers of expensive cars were more likely to cut off pedestrians than drivers of cheap ones.",
+     "t0": 233.566,
+     "t1": 243.901
+    },
+    {
+     "text": "Money doesn't automatically make people cruel.",
+     "t0": 244.351,
+     "t1": 247.06
+    },
+    {
+     "text": "But it can quietly convince them of something dangerous. That they don't need anyone else.",
+     "t0": 248.11,
+     "t1": 253.401
+    }
+   ],
+   "t1": 254.301
+  },
+  {
+   "id": "priorities",
+   "chapter": "Chapter 6: New Priorities",
+   "t0": 254.301,
+   "lines": [
+    {
+     "text": "Sam's calendar fills up with investors, parties, and people who laugh a little too hard at his jokes.",
+     "t0": 255.201,
+     "t1": 261.708
+    },
+    {
+     "text": "His mom calls on Sunday. He sends it to voicemail. I'll call her back, he tells himself. He doesn't.",
+     "t0": 262.158,
+     "t1": 268.606
+    },
+    {
+     "text": "Leo texts about Friday night on the roof. Sam replies with a single word. Busy.",
+     "t0": 269.656,
+     "t1": 275.398
+    },
+    {
+     "text": "He starts measuring everything by its price. Time is money. People are contacts. Friendships are investments.",
+     "t0": 276.848,
+     "t1": 284.182
+    },
+    {
+     "text": "Slowly, without a single dramatic moment, the scale of his life tips over.",
+     "t0": 284.632,
+     "t1": 289.553
+    },
+    {
+     "text": "On one side, a mountain of gold. On the other, the people who loved him before he had any.",
+     "t0": 291.203,
+     "t1": 297.238
+    }
+   ],
+   "t1": 298.138
+  },
+  {
+   "id": "suspicion",
+   "chapter": "Chapter 7: The Price Tag",
+   "t0": 298.138,
+   "lines": [
+    {
+     "text": "Then comes the paranoia.",
+     "t0": 299.038,
+     "t1": 300.508
+    },
+    {
+     "text": "When you suddenly have a lot of money, you start to wonder why people are being nice to you.",
+     "t0": 300.958,
+     "t1": 306.189
+    },
+    {
+     "text": "Sam begins to see a price tag floating above every head.",
+     "t0": 306.639,
+     "t1": 310.234
+    },
+    {
+     "text": "One evening, Leo shows up at the penthouse. He's nervous, and he's smiling.",
+     "t0": 311.684,
+     "t1": 316.443
+    },
+    {
+     "text": "I'm getting married, he says. And I want you to be my best man.",
+     "t0": 316.893,
+     "t1": 320.562
+    },
+    {
+     "text": "But Sam has heard too many pitches. He's waiting for the catch.",
+     "t0": 321.812,
+     "t1": 325.562
+    },
+    {
+     "text": "Before Leo can finish, Sam pulls out his checkbook. How much do you need?",
+     "t0": 326.012,
+     "t1": 330.708
+    },
+    {
+     "text": "Leo stares at the check for a long time. Then he tears it in half, sets it on the table, and walks out without a word.",
+     "t0": 332.158,
+     "t1": 339.779
+    },
+    {
+     "text": "He never wanted Sam's money. He wanted his friend.",
+     "t0": 342.029,
+     "t1": 345.063
+    }
+   ],
+   "t1": 345.963
+  },
+  {
+   "id": "mia",
+   "chapter": "Chapter 8: The Wall",
+   "t0": 345.963,
+   "lines": [
+    {
+     "text": "Mia tries longer than anyone.",
+     "t0": 346.863,
+     "t1": 348.662
+    },
+    {
+     "text": "She asks for dinners at home. He books private tables at restaurants where they barely talk.",
+     "t0": 349.112,
+     "t1": 354.872
+    },
+    {
+     "text": "She asks him to put the phone down. He buys her a diamond necklace instead.",
+     "t0": 355.322,
+     "t1": 360.428
+    },
+    {
+     "text": "Every gift is an apology for being absent. And every gift becomes another brick in the wall between them.",
+     "t0": 360.878,
+     "t1": 367.816
+    },
+    {
+     "text": "One night, Sam comes home late to a quiet apartment.",
+     "t0": 369.066,
+     "t1": 372.237
+    },
+    {
+     "text": "The necklace is on the kitchen counter, next to a note.",
+     "t0": 372.687,
+     "t1": 375.816
+    },
+    {
+     "text": "It says, I didn't fall in love with your money. I fell in love with you. I miss him.",
+     "t0": 377.266,
+     "t1": 382.108
+    }
+   ],
+   "t1": 385.008
+  },
+  {
+   "id": "consequences",
+   "chapter": "Chapter 9: The Bill Comes Due",
+   "t0": 385.008,
+   "lines": [
+    {
+     "text": "Months pass. A big investment goes wrong, and Sam loses a fortune overnight.",
+     "t0": 385.908,
+     "t1": 391.166
+    },
+    {
+     "text": "He's still rich. But suddenly, the room goes quiet.",
+     "t0": 391.616,
+     "t1": 394.734
+    },
+    {
+     "text": "The investors stop calling. The party friends stop texting. The people who loved his money move on to someone else's.",
+     "t0": 396.184,
+     "t1": 404.093
+    },
+    {
+     "text": "Then, his phone shows a voicemail from a hospital.",
+     "t0": 404.543,
+     "t1": 407.518
+    },
+    {
+     "text": "His mom has been there for two days. He found out from a message he didn't bother to check.",
+     "t0": 408.768,
+     "t1": 414.4
+    },
+    {
+     "text": "Sam races across the city. He finds her in a small room, pale, but smiling. She's going to be okay.",
+     "t0": 414.85,
+     "t1": 422.303
+    },
+    {
+     "text": "She squeezes his hand and says, I never needed you to be rich, sweetheart. I just needed you to call.",
+     "t0": 422.753,
+     "t1": 429.244
+    }
+   ],
+   "t1": 431.744
+  },
+  {
+   "id": "turning",
+   "chapter": "Chapter 10: The Way Back",
+   "t0": 431.744,
+   "lines": [
+    {
+     "text": "That night, Sam sits alone in his penthouse. The city glows below him, and it has never felt so far away.",
+     "t0": 432.644,
+     "t1": 440.014
+    },
+    {
+     "text": "In a drawer, he finds an old photo. Two friends on a rooftop, holding a cheap pizza, laughing at something neither of them can remember.",
+     "t0": 440.464,
+     "t1": 449.416
+    },
+    {
+     "text": "For the first time in years, Sam understands what he actually lost.",
+     "t0": 449.866,
+     "t1": 454.08
+    },
+    {
+     "text": "He grabs his coat and walks out into the rain.",
+     "t0": 455.53,
+     "t1": 458.203
+    },
+    {
+     "text": "No driver. No car. Just a long walk across the city, to a door he hasn't knocked on in a very long time.",
+     "t0": 459.253,
+     "t1": 466.877
+    },
+    {
+     "text": "Leo opens the door. For a moment, neither of them speaks.",
+     "t0": 468.827,
+     "t1": 472.569
+    },
+    {
+     "text": "Then Sam says the only thing that matters. I'm sorry. I forgot who I was.",
+     "t0": 474.419,
+     "t1": 479.624
+    }
+   ],
+   "t1": 482.724
+  },
+  {
+   "id": "message",
+   "chapter": "",
+   "t0": 482.724,
+   "lines": [
+    {
+     "text": "Money doesn't change who you are all at once.",
+     "t0": 483.624,
+     "t1": 485.98
+    },
+    {
+     "text": "It changes you quietly. One ignored call, one canceled plan, one small decision at a time.",
+     "t0": 486.43,
+     "t1": 493.186
+    },
+    {
+     "text": "Money is an amplifier. It makes the generous more generous, and the insecure more afraid. It gives you more power, and more ways to hide from the people who matter.",
+     "t0": 493.636,
+     "t1": 504.18
+    },
+    {
+     "text": "The richest people aren't the ones with the most money. They're the ones with people who would show up for them if the money disappeared tomorrow.",
+     "t0": 504.63,
+     "t1": 512.841
+    },
+    {
+     "text": "So ask yourself. If you lost everything you own tonight, who would still be there?",
+     "t0": 513.291,
+     "t1": 518.221
+    },
+    {
+     "text": "Call them. Before you have to.",
+     "t0": 520.071,
+     "t1": 521.746
+    }
+   ],
+   "t1": 532.646
+  }
+ ]
+}
