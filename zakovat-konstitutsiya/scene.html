@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Zakovat — Konstitutsiya intro/outro</title>
+<style>
+@font-face{font-family:PF;src:url(fonts/playfair-display-latin-400-normal.woff2);font-weight:400;font-style:normal}
+@font-face{font-family:PF;src:url(fonts/playfair-display-latin-700-normal.woff2);font-weight:700;font-style:normal}
+@font-face{font-family:PF;src:url(fonts/playfair-display-latin-900-normal.woff2);font-weight:900;font-style:normal}
+@font-face{font-family:PF;src:url(fonts/playfair-display-latin-400-italic.woff2);font-weight:400;font-style:italic}
+@font-face{font-family:PF;src:url(fonts/playfair-display-latin-700-italic.woff2);font-weight:700;font-style:italic}
+@font-face{font-family:PF;src:url(fonts/playfair-display-latin-900-italic.woff2);font-weight:900;font-style:italic}
+@font-face{font-family:CG;src:url(fonts/cormorant-garamond-latin-500-normal.woff2);font-weight:500;font-style:normal}
+@font-face{font-family:CG;src:url(fonts/cormorant-garamond-latin-600-normal.woff2);font-weight:600;font-style:normal}
+@font-face{font-family:CG;src:url(fonts/cormorant-garamond-latin-500-italic.woff2);font-weight:500;font-style:italic}
+@font-face{font-family:CG;src:url(fonts/cormorant-garamond-latin-600-italic.woff2);font-weight:600;font-style:italic}
+@font-face{font-family:MS;src:url(fonts/montserrat-latin-300-normal.woff2);font-weight:300}
+@font-face{font-family:MS;src:url(fonts/montserrat-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:MS;src:url(fonts/montserrat-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:MS;src:url(fonts/montserrat-latin-600-normal.woff2);font-weight:600}
+@font-face{font-family:MS;src:url(fonts/montserrat-latin-700-normal.woff2);font-weight:700}
+
+:root{--navy:#13254b;--navy2:#0d1d40;--gold:#b8892f;--goldD:#8d6720;--ink:#2a2a33}
+html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#fff}
+*{box-sizing:border-box}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;
+  background:radial-gradient(ellipse 75% 70% at 52% 38%,#ffffff 0%,#fcfaf6 45%,#f1ece3 100%)}
+.abs{position:absolute}
+.full{left:0;top:0;width:1920px;height:1080px}
+.layer{position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none}
+#floor{left:0;top:700px;width:1920px;height:380px;
+  background:linear-gradient(to bottom,rgba(214,202,182,0) 0%,rgba(214,202,182,.22) 45%,rgba(196,182,158,.32) 100%)}
+#paper,#grain{mix-blend-mode:multiply}
+#leak{background:radial-gradient(ellipse 55% 60% at 0% 0%,rgba(255,214,150,.35),rgba(255,214,150,0) 70%),
+  radial-gradient(ellipse 40% 50% at 100% 100%,rgba(190,210,235,.22),rgba(190,210,235,0) 70%)}
+#vignette{background:radial-gradient(ellipse 85% 85% at 50% 48%,rgba(0,0,0,0) 60%,rgba(70,55,30,.16) 100%)}
+#white{background:#fff}
+#black{background:#000;opacity:0}
+
+/* gold text */
+.goldtxt{background:linear-gradient(180deg,#fff3c4 0%,#e9c565 32%,#b9892c 58%,#f3da8e 78%,#94691b 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.emboss{filter:drop-shadow(0 1.5px 0 rgba(0,0,0,.55)) drop-shadow(0 -.6px 0 rgba(255,236,175,.35))}
+
+/* ---------- BOOK ---------- */
+.persp{position:absolute;perspective:2600px}
+.book{position:absolute;left:0;top:0;width:500px;height:690px;transform-style:preserve-3d}
+.face{position:absolute;backface-visibility:hidden;overflow:hidden}
+.front{left:0;top:0;width:500px;height:690px;transform:translateZ(33px);border-radius:3px 8px 8px 3px}
+.back{left:0;top:0;width:500px;height:690px;transform:rotateY(180deg) translateZ(33px);background:#0c2150;border-radius:8px 3px 3px 8px}
+.spine{left:217px;top:0;width:66px;height:690px;transform:rotateY(-90deg) translateZ(250px)}
+.edgeR{left:217px;top:3px;width:66px;height:684px;transform:rotateY(90deg) translateZ(247px)}
+.edgeT{left:4px;top:312px;width:492px;height:66px;transform:rotateX(90deg) translateZ(342px)}
+.edgeB{left:4px;top:312px;width:492px;height:66px;transform:rotateX(-90deg) translateZ(342px)}
+.pages-v{background:
+   linear-gradient(to right,#0f2a5c 0 4px,transparent 4px calc(100% - 4px),#0f2a5c calc(100% - 4px)),
+   repeating-linear-gradient(to right,#f6f1e4 0 1.2px,#ddd3bd 1.2px 2.1px),#efe8d8}
+.pages-h{background:
+   linear-gradient(to bottom,#0f2a5c 0 4px,transparent 4px calc(100% - 4px),#0f2a5c calc(100% - 4px)),
+   repeating-linear-gradient(to bottom,#f6f1e4 0 1.2px,#ddd3bd 1.2px 2.1px),#efe8d8}
+.leatherBase{position:absolute;inset:0;background:
+  radial-gradient(ellipse 90% 70% at 30% 20%,#2a5199 0%,#1a3a78 40%,#0f2758 75%,#0a1b40 100%)}
+.leatherTex{position:absolute;inset:0;background-size:cover;mix-blend-mode:overlay;opacity:.75}
+.coverShade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.35) 0,rgba(0,0,0,0) 7%,rgba(255,255,255,.06) 9%,rgba(0,0,0,0) 11%),
+  linear-gradient(180deg,rgba(255,255,255,.07),rgba(0,0,0,.18))}
+.gframe{position:absolute;border:2px solid #c9a04a;border-radius:4px;box-shadow:0 1px 0 rgba(0,0,0,.45),inset 0 1px 0 rgba(0,0,0,.4)}
+.sheen{position:absolute;inset:-20%;mix-blend-mode:soft-light;
+  background:linear-gradient(105deg,rgba(255,255,255,0) 40%,rgba(255,255,255,.75) 50%,rgba(255,255,255,0) 60%)}
+.ctext{position:absolute;left:0;width:100%;text-align:center;font-family:PF}
+
+/* ---------- MEDAL ---------- */
+.medal{position:absolute;width:250px;height:250px}
+.coin{position:absolute;left:0;top:0;width:250px;height:250px;border-radius:50%;
+  background:repeating-conic-gradient(from 0deg,#8a6420 0 1.4deg,#efcf7a 1.4deg 2.8deg);
+  box-shadow:0 22px 34px rgba(50,35,10,.38),0 4px 8px rgba(50,35,10,.3)}
+.coin .f1{position:absolute;inset:9px;border-radius:50%;
+  background:radial-gradient(circle at 34% 28%,#fff6cf 0%,#ecc96b 30%,#c39436 62%,#8a6219 100%)}
+.coin .f2{position:absolute;inset:30px;border-radius:50%;border:2px solid rgba(110,74,14,.55);
+  box-shadow:inset 0 2px 3px rgba(80,50,0,.35),0 1px 0 rgba(255,245,200,.7);
+  background:radial-gradient(circle at 40% 32%,#fbe7a6 0%,#dcb556 45%,#b2842a 100%)}
+.coin .msheen{position:absolute;inset:9px;border-radius:50%;mix-blend-mode:overlay;opacity:.8}
+.engr{color:#6b4a10;text-shadow:0 1.5px 0 rgba(255,243,200,.85),0 -1px 0 rgba(70,45,0,.55)}
+
+/* ---------- TEXT COLUMN (shot 1) ---------- */
+#txt1{left:1010px;top:96px;width:850px}
+.kicker{font-family:MS;font-weight:600;font-size:21px;letter-spacing:6px;color:var(--goldD);display:flex;align-items:center;gap:16px}
+.kicker .ln{width:54px;height:2px;background:linear-gradient(90deg,#c9a04a,rgba(201,160,74,.2))}
+.lead{font-family:CG;font-style:italic;font-weight:600;font-size:41px;color:#3a4766;margin-top:22px}
+.title{font-family:PF;font-weight:900;font-size:142px;line-height:1;letter-spacing:10px;margin-top:8px;color:var(--navy);
+  white-space:nowrap}
+.title span{display:inline-block}
+.sub{font-family:MS;font-weight:500;font-size:27px;letter-spacing:1px;color:#4a5470;margin-top:14px}
+.sub b{font-weight:700;color:var(--navy)}
+.divider{display:flex;align-items:center;gap:14px;margin-top:26px;width:640px;transform-origin:0 50%}
+.divider .l{flex:1;height:1.5px;background:linear-gradient(90deg,#c9a04a,rgba(201,160,74,.15))}
+.divider .d{width:11px;height:11px;transform:rotate(45deg);background:linear-gradient(135deg,#f3d98a,#a77a24)}
+.school{font-family:MS;font-weight:700;font-size:32px;letter-spacing:4px;color:var(--navy);margin-top:24px;display:flex;align-items:center;gap:14px}
+.card{margin-top:28px;width:850px;padding:22px 30px 22px 30px;border-radius:14px;
+  background:linear-gradient(135deg,rgba(255,255,255,.88),rgba(255,252,244,.72));
+  border:1px solid rgba(201,160,74,.45);box-shadow:0 18px 40px rgba(60,45,20,.10),0 2px 6px rgba(60,45,20,.06)}
+.label{font-family:MS;font-weight:600;font-size:15px;letter-spacing:5px;color:var(--goldD)}
+.names{display:grid;grid-template-columns:auto auto auto;justify-content:space-between;gap:26px;margin-top:12px}
+.nm{font-family:CG;font-weight:600;font-size:29px;white-space:nowrap;color:var(--navy);line-height:1.12;border-top:2px solid rgba(201,160,74,.55);padding-top:8px}
+.nm small{display:block;font-family:MS;font-weight:500;font-size:13px;letter-spacing:3px;color:#7a7f90;margin-bottom:2px}
+.hostrow{display:flex;align-items:baseline;gap:22px;margin-top:18px;padding-top:14px;border-top:1px dashed rgba(201,160,74,.45)}
+.host{font-family:CG;font-weight:600;font-size:36px;color:var(--navy)}
+
+#cred{right:44px;bottom:26px;font-family:MS;font-weight:400;font-size:15px;letter-spacing:1.6px;color:#5f5a50;display:flex;align-items:center;gap:9px}
+#cred b{font-weight:600}
+
+/* ---------- OPEN BOOK (shot 2) ---------- */
+#obPersp{left:0;top:0;width:1920px;height:1080px;perspective:1900px;perspective-origin:960px 120px}
+#ob{position:absolute;left:340px;top:205px;width:1240px;height:820px;transform-style:preserve-3d;transform-origin:620px 410px}
+.p3{position:absolute;transform-style:preserve-3d}
+.pg{position:absolute;inset:0;backface-visibility:hidden;overflow:hidden;background:#f8f3e7}
+.pgR{background:linear-gradient(90deg,rgba(110,85,40,.30) 0,rgba(110,85,40,.08) 5%,rgba(110,85,40,0) 12%,rgba(0,0,0,0) 92%,rgba(110,85,40,.07) 100%),#f8f3e7}
+.pgL{background:linear-gradient(270deg,rgba(110,85,40,.30) 0,rgba(110,85,40,.08) 5%,rgba(110,85,40,0) 12%,rgba(0,0,0,0) 92%,rgba(110,85,40,.07) 100%),#f8f3e7}
+.ptex{position:absolute;inset:0;background-size:cover;mix-blend-mode:multiply;opacity:.9}
+.tl{position:absolute;height:7px;border-radius:3px;background:rgba(70,62,48,.30)}
+.endp{background:
+  repeating-linear-gradient(45deg,rgba(201,160,74,.0) 0 22px,rgba(201,160,74,.55) 22px 23.5px),
+  repeating-linear-gradient(-45deg,rgba(201,160,74,.0) 0 22px,rgba(201,160,74,.55) 22px 23.5px),
+  linear-gradient(135deg,#e9edf5,#d9dfeb)}
+.shade{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none}
+#rays{left:0;top:0;width:1920px;height:1080px;
+  background:repeating-conic-gradient(from 0deg at 50% 62%,rgba(232,178,80,0) 0deg,rgba(232,178,80,.20) 2.2deg,rgba(232,178,80,0) 6deg);
+  -webkit-mask-image:radial-gradient(ellipse 55% 75% at 50% 62%,#000 0%,rgba(0,0,0,.6) 35%,transparent 75%);
+  mask-image:radial-gradient(ellipse 55% 75% at 50% 62%,#000 0%,rgba(0,0,0,.6) 35%,transparent 75%)}
+#glow{left:0;top:0;width:1920px;height:1080px;
+  background:radial-gradient(ellipse 34% 30% at 50% 60%,rgba(255,206,110,.55),rgba(255,206,110,.18) 45%,rgba(255,206,110,0) 75%)}
+#pglow{left:0;top:0;width:1920px;height:1080px;
+  background:radial-gradient(ellipse 26% 16% at 50% 58%,rgba(255,236,180,.85),rgba(255,226,150,0) 70%)}
+.word{position:absolute;left:0;top:0;font-family:PF;font-weight:900;font-size:46px;letter-spacing:9px;white-space:nowrap;
+  background:linear-gradient(180deg,#f6dc8c 0%,#c99a35 45%,#8d6418 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.spark{position:absolute;left:0;top:0;border-radius:50%;background:#fff3cf;
+  box-shadow:0 0 6px 2px rgba(255,196,80,.85),0 0 14px 4px rgba(240,170,60,.45)}
+#title2{left:0;top:62px;width:1920px;text-align:center}
+#title2 .t{font-family:PF;font-style:italic;font-weight:700;font-size:70px;color:var(--navy);letter-spacing:1px}
+#title2 .u{margin:14px auto 0;width:520px;height:2px;background:linear-gradient(90deg,rgba(201,160,74,0),#c9a04a,rgba(201,160,74,0))}
+
+/* ---------- OUTRO ---------- */
+#txt3{left:780px;top:150px;width:1040px;text-align:center}
+.o1{font-family:CG;font-style:italic;font-weight:600;font-size:44px;color:#3a4766}
+.o2{font-family:PF;font-style:italic;font-weight:700;font-size:88px;color:var(--navy);margin-top:18px;line-height:1.05}
+.o3{font-family:PF;font-weight:900;font-size:176px;letter-spacing:14px;line-height:1;margin-top:4px;white-space:nowrap}
+.o3 span{display:inline-block}
+.o4{font-family:CG;font-style:italic;font-weight:600;font-size:40px;color:#46506b;line-height:1.3;margin-top:8px}
+.o5{font-family:MS;font-weight:600;font-size:19px;letter-spacing:5px;color:var(--goldD);margin-top:34px}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="floor" class="abs"></div>
+  <div id="leak" class="layer"></div>
+  <div id="root" class="layer"></div>
+  <div id="bokeh" class="layer"></div>
+  <div id="paper" class="layer"></div>
+  <div id="vignette" class="layer"></div>
+  <div id="grain" class="layer"></div>
+  <div id="cred" class="abs">
+    <svg width="20" height="14" viewBox="0 0 20 14"><rect x="0.5" y="1.5" width="13" height="11" rx="2" fill="none" stroke="#5f5a50" stroke-width="1.3"/><path d="M14 5.2 L19.3 2.2 V11.8 L14 8.8Z" fill="none" stroke="#5f5a50" stroke-width="1.3"/></svg>
+    <span>Operator: <b>Marufov Muhammadali</b></span>
+  </div>
+  <div id="white" class="layer"></div>
+  <div id="black" class="layer"></div>
+</div>
+
+<script>
+'use strict';
+const SCENE = new URLSearchParams(location.search).get('scene') || 'intro';
+const $ = id => document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const lin=(t,a,b)=>clamp((t-a)/(b-a));
+const mix=(a,b,p)=>a+(b-a)*p;
+const eOut=x=>1-Math.pow(1-x,3);
+const eIn=x=>x*x*x;
+const eInOut=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const eBack=x=>{const c1=1.5,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const eSine=x=>-(Math.cos(Math.PI*x)-1)/2;
+function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+
+/* reveal: fade + rise + unblur */
+function rv(el,t,start,dur=.8,dy=26,blur=10,dx=0){
+  const p=lin(t,start,start+dur), e=eOut(p);
+  el.style.opacity=clamp(p*1.6);
+  el.style.transform=`translate(${dx*(1-e)}px,${dy*(1-e)}px)`;
+  el.style.filter=blur&&e<1?`blur(${blur*(1-e)}px)`:'none';
+}
+function cam(el,fx,fy,s){el.style.transformOrigin='0 0';el.style.transform=`translate(${960-fx*s}px,${540-fy*s}px) scale(${s})`}
+
+/* ---------- procedural textures ---------- */
+function noiseCanvas(w,h,cells,seed,lo=0,hi=255){
+  const c=document.createElement('canvas');c.width=cells;c.height=Math.max(1,Math.round(cells*h/w));
+  const x=c.getContext('2d'),d=x.createImageData(c.width,c.height),r=rng(seed);
+  for(let i=0;i<c.width*c.height;i++){const v=lo+r()*(hi-lo);d.data[i*4]=d.data[i*4+1]=d.data[i*4+2]=v;d.data[i*4+3]=255}
+  x.putImageData(d,0,0);
+  const b=document.createElement('canvas');b.width=w;b.height=h;const bx=b.getContext('2d');
+  bx.imageSmoothingEnabled=true;bx.imageSmoothingQuality='high';bx.drawImage(c,0,0,w,h);return b;
+}
+function texLeather(){
+  const W=720,c=document.createElement('canvas');c.width=W;c.height=W;const x=c.getContext('2d');
+  x.fillStyle='#808080';x.fillRect(0,0,W,W);
+  [[12,.55,11],[40,.45,12],[140,.40,13],[360,.35,14],[720,.30,15]].forEach(([n,a,s])=>{x.globalAlpha=a;x.drawImage(noiseCanvas(W,W,n,s,60,196),0,0)});
+  return c.toDataURL('image/jpeg',.92);
+}
+function texPaper(w,h,seed){
+  const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');
+  x.fillStyle='#fff';x.fillRect(0,0,w,h);
+  [[10,.10],[50,.06],[w/3|0,.05],[w,.07]].forEach(([n,a],i)=>{x.globalAlpha=a;x.drawImage(noiseCanvas(w,h,n,seed+i,150,255),0,0)});
+  return c.toDataURL('image/jpeg',.9);
+}
+function texGrain(seed){
+  const c=document.createElement('canvas');c.width=384;c.height=384;const x=c.getContext('2d');
+  const d=x.createImageData(384,384),r=rng(seed);
+  for(let i=0;i<384*384;i++){const v=215+r()*40;d.data[i*4]=d.data[i*4+1]=d.data[i*4+2]=v;d.data[i*4+3]=255}
+  x.putImageData(d,0,0);return c.toDataURL('image/png');
+}
+
+/* ---------- SVG pieces ---------- */
+const GOLD_STOPS=`<stop offset="0" stop-color="#fff3c2"/><stop offset=".3" stop-color="#e8c463"/><stop offset=".58" stop-color="#b3852b"/><stop offset=".8" stop-color="#f2d68a"/><stop offset="1" stop-color="#8b6219"/>`;
+let uid=0;
+function emblemSVG(size,cut='#14306a'){
+  const id='eg'+(uid++);
+  let leaves='';
+  for(const side of [-1,1]){
+    for(let i=0;i<11;i++){
+      const a=(100+i*12)*Math.PI/180; // from bottom going up the left
+      const R=80, x=side*-Math.cos(a)*R*-1, y=Math.sin(a)*R;
+      const px=side===-1?-Math.abs(Math.cos(a)*R)*(Math.cos(a)<0?1:-1):Math.abs(Math.cos(a)*R)*(Math.cos(a)<0?1:-1);
+      const xx=side*Math.abs(R*Math.cos(a))*(Math.cos(a)<0?1:-1)*-1;
+      const X=side*(-R*Math.cos(a)), Y=R*Math.sin(a);
+      const ang=(Math.atan2(Y,X)*180/Math.PI)+90+side*28;
+      leaves+=`<ellipse cx="${(side*R*Math.sin((i*12-10)*Math.PI/180)).toFixed(1)}" cy="${(R*Math.cos((i*12-10)*Math.PI/180)).toFixed(1)}" rx="11.5" ry="4.6" transform="rotate(${(side*(-(i*12-10))+side*35).toFixed(1)} ${(side*R*Math.sin((i*12-10)*Math.PI/180)).toFixed(1)} ${(R*Math.cos((i*12-10)*Math.PI/180)).toFixed(1)})"/>`;
+    }
+  }
+  let rays='';
+  for(let i=0;i<15;i++){const a=Math.PI+(i+.5)*Math.PI/15;const r1=40,r2=i%2?58:70,w=.055;
+    rays+=`<path d="M${(Math.cos(a-w)*r1).toFixed(1)} ${(30+Math.sin(a-w)*r1).toFixed(1)} L${(Math.cos(a)*r2).toFixed(1)} ${(30+Math.sin(a)*r2).toFixed(1)} L${(Math.cos(a+w)*r1).toFixed(1)} ${(30+Math.sin(a+w)*r1).toFixed(1)}Z"/>`}
+  return `<svg width="${size}" height="${size}" viewBox="-100 -100 200 200" style="overflow:visible">
+  <defs><linearGradient id="${id}" x1="0" y1="-1" x2="0.3" y2="1">${GOLD_STOPS}</linearGradient></defs>
+  <g fill="url(#${id})">
+    ${leaves}
+    <path d="M-80 2 A80 80 0 0 0 0 82 A80 80 0 0 0 80 2" fill="none" stroke="url(#${id})" stroke-width="2.4"/>
+    ${rays}
+    <path d="M-34 30 A34 34 0 0 1 34 30Z"/><path d="M-22 30 A22 22 0 0 1 22 30Z" fill="rgba(0,0,0,.18)"/><path d="M-12 30 A12 12 0 0 1 12 30Z" fill="rgba(255,250,220,.35)"/>
+    <rect x="-46" y="35" width="92" height="3.2" rx="1.5"/><rect x="-36" y="42" width="72" height="3" rx="1.5"/><rect x="-26" y="49" width="52" height="2.8" rx="1.4"/>
+    <g transform="translate(0,-66)"><rect x="-13" y="-13" width="26" height="26"/><rect x="-13" y="-13" width="26" height="26" transform="rotate(45)"/>
+      <circle r="8.4" fill="${cut}"/><circle cx="2.2" r="6.8" fill="url(#${id})"/></g>
+    <path d="M-58 64 Q0 92 58 64 L54 76 Q0 102 -54 76Z"/>
+  </g></svg>`;
+}
+function rosetteSVG(size){
+  const id='rg'+(uid++);let paths='';
+  const rings=[[400,22,14,'.55'],[330,30,10,'.45'],[262,18,12,'.5'],[190,26,8,'.4']];
+  for(const [R,k,amp,op] of rings){
+    for(let c=0;c<3;c++){
+      let d='';for(let i=0;i<=720;i++){const a=i/720*Math.PI*2;const r=R+amp*Math.sin(k*a+c*2.09)+amp*.5*Math.sin((k*2+1)*a);
+        d+=(i?'L':'M')+(r*Math.cos(a)).toFixed(1)+' '+(r*Math.sin(a)).toFixed(1)}
+      paths+=`<path d="${d}Z" fill="none" stroke="url(#${id})" stroke-width="1.1" opacity="${op}"/>`;
+    }
+  }
+  return `<svg width="${size}" height="${size}" viewBox="-450 -450 900 900"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9b76a"/><stop offset="1" stop-color="#a98235"/></linearGradient></defs>${paths}</svg>`;
+}
+function scalesSVG(){
+  return `<svg width="380" height="520" viewBox="0 0 380 520" style="overflow:visible">
+  <defs>
+    <linearGradient id="sgH" x1="0" x2="1">${GOLD_STOPS}</linearGradient>
+    <linearGradient id="sgV" x1="0" y1="0" x2="0" y2="1">${GOLD_STOPS}</linearGradient>
+    <radialGradient id="sgP" cx=".4" cy=".2" r=".9"><stop offset="0" stop-color="#fff2c0"/><stop offset=".4" stop-color="#d8b052"/><stop offset="1" stop-color="#7d5815"/></radialGradient>
+  </defs>
+  <ellipse cx="190" cy="505" rx="92" ry="13" fill="url(#sgH)"/>
+  <path d="M110 505 Q190 455 270 505Z" fill="url(#sgH)"/>
+  <rect x="181" y="96" width="18" height="380" rx="5" fill="url(#sgH)"/>
+  <rect x="172" y="440" width="36" height="16" rx="4" fill="url(#sgH)"/>
+  <rect x="174" y="250" width="32" height="10" rx="4" fill="url(#sgH)"/>
+  <circle cx="190" cy="80" r="15" fill="url(#sgP)"/>
+  <path d="M190 52 l7 14 h-14z" fill="url(#sgH)"/>
+  <g id="sBeam"><rect x="28" y="103" width="324" height="11" rx="5.5" fill="url(#sgV)"/>
+     <circle cx="34" cy="108" r="7" fill="url(#sgP)"/><circle cx="346" cy="108" r="7" fill="url(#sgP)"/>
+     <circle cx="190" cy="108" r="11" fill="url(#sgP)"/></g>
+  <g id="sPanL">${panSVG()}</g><g id="sPanR">${panSVG()}</g>
+  </svg>`;
+}
+function panSVG(){ // origin at hang point
+  return `<path d="M0 0 L-56 168 M0 0 L56 168 M0 0 L0 166" stroke="#b08a3a" stroke-width="1.6" fill="none"/>
+  <path d="M-66 168 Q0 222 66 168Z" fill="url(#sgP)"/><ellipse cx="0" cy="168" rx="66" ry="9" fill="url(#sgH)"/>
+  <circle cx="0" cy="0" r="5" fill="url(#sgP)"/>`;
+}
+function gavelSVG(){
+  return `<svg width="560" height="230" viewBox="0 0 560 230" style="overflow:visible">
+  <defs>
+    <linearGradient id="wdH" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a1a08"/><stop offset=".25" stop-color="#9a5527"/><stop offset=".42" stop-color="#d79458"/><stop offset=".6" stop-color="#8a4720"/><stop offset="1" stop-color="#2c1205"/></linearGradient>
+    <linearGradient id="wdV" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2e1406"/><stop offset=".22" stop-color="#8c4b22"/><stop offset=".4" stop-color="#d08b50"/><stop offset=".62" stop-color="#7e401c"/><stop offset="1" stop-color="#261004"/></linearGradient>
+    <linearGradient id="bnd" x1="0" y1="0" x2="1" y2="0">${GOLD_STOPS}</linearGradient>
+    <filter id="wgrain" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency="0.006 0.16" numOctaves="3" seed="7"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 .18  0 0 0 0 .08  0 0 0 0 .03  1.1 0 0 0 -.38"/><feComposite in2="SourceGraphic" operator="in" result="g"/>
+      <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="g"/></feMerge></filter>
+    <filter id="wgrainV" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency="0.16 0.006" numOctaves="3" seed="9"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 .18  0 0 0 0 .08  0 0 0 0 .03  1.1 0 0 0 -.38"/><feComposite in2="SourceGraphic" operator="in" result="g"/>
+      <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="g"/></feMerge></filter>
+  </defs>
+  <!-- handle -->
+  <g filter="url(#wgrain)">
+    <path d="M18 101 Q10 116 18 131 L330 124 L330 106Z" fill="url(#wdH)"/>
+    <ellipse cx="20" cy="116" rx="13" ry="17" fill="url(#wdH)"/>
+  </g>
+  <!-- head -->
+  <g filter="url(#wgrainV)">
+    <path d="M318 34 L452 34 L452 196 L318 196Z" fill="url(#wdV)"/>
+  </g>
+  <ellipse cx="385" cy="34" rx="67" ry="15" fill="#b77a45"/>
+  <ellipse cx="385" cy="34" rx="58" ry="11" fill="#c98d55" opacity=".7"/>
+  <path d="M318 196 A67 15 0 0 0 452 196" fill="#2a1104"/>
+  <rect x="318" y="58" width="134" height="9" fill="url(#bnd)"/><rect x="318" y="164" width="134" height="9" fill="url(#bnd)"/>
+  <path d="M318 58 A67 6 0 0 0 452 58" fill="none" stroke="#f6dc94" stroke-width="1" opacity=".6"/>
+  </svg>`;
+}
+function blockSVG(){
+  return `<svg width="300" height="110" viewBox="0 0 300 110" style="overflow:visible">
+  <defs><linearGradient id="blkS" x1="0" x2="1"><stop offset="0" stop-color="#2d1206"/><stop offset=".3" stop-color="#8f4c22"/><stop offset=".55" stop-color="#c47d45"/><stop offset="1" stop-color="#2a1104"/></linearGradient>
+  <radialGradient id="blkT" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#d5965c"/><stop offset=".6" stop-color="#9a5729"/><stop offset="1" stop-color="#5a2a0e"/></radialGradient></defs>
+  <g filter="url(#wgrainV)"><path d="M10 40 L10 78 A140 28 0 0 0 290 78 L290 40Z" fill="url(#blkS)"/></g>
+  <ellipse cx="150" cy="40" rx="140" ry="28" fill="url(#blkT)"/>
+  <ellipse cx="150" cy="40" rx="104" ry="19" fill="none" stroke="rgba(60,25,5,.35)" stroke-width="2"/>
+  </svg>`;
+}
+function penSVG(){
+  return `<svg width="560" height="60" viewBox="0 0 560 60" style="overflow:visible">
+  <defs><linearGradient id="lac" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050608"/><stop offset=".28" stop-color="#5b6170"/><stop offset=".4" stop-color="#1b1e26"/><stop offset=".8" stop-color="#07080b"/><stop offset="1" stop-color="#22252e"/></linearGradient>
+  <linearGradient id="pg" x1="0" y1="0" x2="0" y2="1">${GOLD_STOPS}</linearGradient></defs>
+  <path d="M10 22 Q4 30 10 38 L300 39 L300 21Z" fill="url(#lac)"/>
+  <rect x="296" y="19" width="12" height="22" fill="url(#pg)"/>
+  <path d="M308 20 L452 23 L452 37 L308 40Z" fill="url(#lac)"/>
+  <rect x="448" y="22" width="9" height="16" fill="url(#pg)"/>
+  <path d="M457 23.5 L470 24 L470 36 L457 36.5Z" fill="url(#lac)"/>
+  <path d="M470 24 L540 30 L470 36Z" fill="url(#pg)"/><path d="M482 30 L540 30" stroke="#5a3d0c" stroke-width="1"/>
+  <path d="M60 16 L250 16 Q262 16 262 22 L60 22Z" fill="url(#pg)"/>
+  <circle cx="14" cy="30" r="3" fill="url(#pg)"/>
+  </svg>`;
+}
+function ribbonSVG(){ // flag-colour ribbon tails behind medal
+  const tail=(tx)=>`<g transform="${tx}"><clipPath id="rc${uid}"><path d="M0 0 H70 V190 L35 166 L0 190Z"/></clipPath>
+    <g clip-path="url(#rc${uid++})">
+      <rect x="0" y="0" width="70" height="200" fill="#0b94b3"/>
+      <rect x="23" y="0" width="2.4" height="200" fill="#cf1a2b"/><rect x="25.4" y="0" width="19.2" height="200" fill="#f8f8f6"/>
+      <rect x="44.6" y="0" width="2.4" height="200" fill="#cf1a2b"/><rect x="47" y="0" width="23" height="200" fill="#20a83f"/>
+      <rect x="0" y="0" width="70" height="200" fill="url(#rsh)"/>
+    </g></g>`;
+  return `<svg width="250" height="330" viewBox="0 0 250 330" style="overflow:visible"><defs>
+    <linearGradient id="rsh" x1="0" x2="1"><stop offset="0" stop-color="rgba(0,0,0,.28)"/><stop offset=".45" stop-color="rgba(255,255,255,.12)"/><stop offset="1" stop-color="rgba(0,0,0,.32)"/></linearGradient></defs>
+    ${tail('translate(58,110) rotate(18)')}${tail('translate(124,128) rotate(-16)')}</svg>`;
+}
+
+/* ---------- builders ---------- */
+let LEATHER='',PAPERTEX='';
+function coverHTML(W,H){
+  const k=W/500;
+  return `<div class="leatherBase"></div><div class="leatherTex" style="background-image:url(${LEATHER})"></div>
+  <div class="gframe" style="inset:${26*k}px"></div><div class="gframe" style="inset:${36*k}px;border-width:1px;border-color:rgba(201,160,74,.75)"></div>
+  <div class="abs emboss" style="left:${(W-170*k)/2}px;top:${92*k}px">${emblemSVG(170*k)}</div>
+  <div class="ctext goldtxt emboss" style="top:${H*0.53}px;font-weight:700;font-size:${21*k}px;letter-spacing:${3.2*k}px">OʻZBEKISTON RESPUBLIKASINING</div>
+  <div class="ctext goldtxt emboss" style="top:${H*0.53+38*k}px;font-weight:900;font-size:${44*k}px;letter-spacing:${2.5*k}px">KONSTITUTSIYASI</div>
+  <div class="abs" style="left:${W/2-60*k}px;top:${H*0.53+112*k}px;width:${120*k}px;height:${2*k}px;background:linear-gradient(90deg,rgba(201,160,74,0),#d9b25e,rgba(201,160,74,0))"></div>
+  <div class="ctext goldtxt emboss" style="top:${H-96*k}px;font-family:MS;font-weight:600;font-size:${13*k}px;letter-spacing:${6*k}px">TOSHKENT</div>
+  <div class="coverShade"></div><div class="sheen"></div>`;
+}
+function spineHTML(){
+  return `<div class="leatherBase" style="background:linear-gradient(90deg,#0a1a3e,#1c3c7c 45%,#0d2252)"></div>
+  <div class="leatherTex" style="background-image:url(${LEATHER})"></div>
+  <div class="abs" style="left:0;top:44px;width:66px;height:3px;background:#c9a04a"></div><div class="abs" style="left:0;top:52px;width:66px;height:1.5px;background:#c9a04a"></div>
+  <div class="abs" style="left:0;bottom:44px;width:66px;height:3px;background:#c9a04a"></div><div class="abs" style="left:0;bottom:52px;width:66px;height:1.5px;background:#c9a04a"></div>
+  <div class="abs goldtxt" style="left:33px;top:345px;transform:translate(-50%,-50%) rotate(90deg);font-family:PF;font-weight:900;font-size:24px;letter-spacing:5px;white-space:nowrap">KONSTITUTSIYA</div>
+  <div class="abs" style="inset:0;background:linear-gradient(90deg,rgba(0,0,0,.25),rgba(255,255,255,.05) 50%,rgba(0,0,0,.3))"></div>`;
+}
+function bookHTML(id){
+  return `<div class="book" id="${id}">
+    <div class="face back"></div>
+    <div class="face edgeB pages-v" style="background:linear-gradient(to bottom,#0f2a5c 0 4px,transparent 4px calc(100% - 4px),#0f2a5c calc(100% - 4px)),repeating-linear-gradient(to bottom,#f6f1e4 0 1.2px,#ddd3bd 1.2px 2.1px),#efe8d8"></div>
+    <div class="face edgeT" style="background:linear-gradient(to bottom,#0f2a5c 0 4px,transparent 4px calc(100% - 4px),#0f2a5c calc(100% - 4px)),repeating-linear-gradient(to bottom,#f6f1e4 0 1.2px,#ddd3bd 1.2px 2.1px),#efe8d8"><div class="shade" style="opacity:.04"></div></div>
+    <div class="face edgeR pages-v"><div class="abs" style="inset:0;background:linear-gradient(180deg,rgba(255,255,255,.15),rgba(0,0,0,.18))"></div></div>
+    <div class="face spine">${spineHTML()}</div>
+    <div class="face front">${coverHTML(500,690)}</div>
+  </div>`;
+}
+function medalHTML(){
+  return `<div class="abs" style="left:0;top:0">${ribbonSVG()}</div>
+  <div class="coin"><div class="f1"></div><div class="f2"></div>
+    <svg class="abs" style="left:0;top:0" width="250" height="250" viewBox="0 0 250 250">
+      <defs><path id="circT" d="M125 125 m-96 0 a96 96 0 1 1 192 0 a96 96 0 1 1 -192 0"/></defs>
+      <text font-family="MS" font-weight="700" font-size="12.5" letter-spacing="2.6" fill="#6b4a10" style="paint-order:stroke" stroke="rgba(255,240,190,.5)" stroke-width=".6">
+        <textPath href="#circT" startOffset="0">KONSTITUTSIYA KUNI • 8-DEKABR • 1992 — 2026 • </textPath></text></svg>
+    <div class="abs engr" id="medNum" style="left:0;top:58px;width:250px;text-align:center;font-family:PF;font-weight:900;font-size:98px;line-height:1">34</div>
+    <div class="abs engr" style="left:0;top:160px;width:250px;text-align:center;font-family:MS;font-weight:700;font-size:21px;letter-spacing:8px;padding-left:8px">YIL</div>
+    <div class="msheen" id="medSheen"></div>
+  </div>`;
+}
+function textLines(r,n,x0,y0,w,gap=19){
+  let s='';let y=y0;
+  for(let i=0;i<n;i++){
+    const para=r()<.16;
+    const ind=para?34:0, ww=(para?w*.55+r()*w*.3:w*.86+r()*w*.14)-ind;
+    s+=`<div class="tl" style="left:${x0+ind}px;top:${y}px;width:${ww}px"></div>`;
+    y+=gap+(para?12:0);
+  }
+  return s;
+}
+
+/* ---------- common atmosphere ---------- */
+const bokehs=[];const grains=[];
+function buildAtmos(seed){
+  const r=rng(seed),B=$('bokeh');
+  for(let i=0;i<34;i++){
+    const d=document.createElement('div');const s=14+r()*80;const warm=r()<.75;
+    d.style.cssText=`position:absolute;left:0;top:0;width:${s}px;height:${s}px;border-radius:50%;
+      background:radial-gradient(circle,${warm?'rgba(255,214,140,.62)':'rgba(255,255,255,.9)'} 0%,${warm?'rgba(255,214,140,.25)':'rgba(255,255,255,.3)'} 45%,rgba(255,220,150,0) 70%);filter:blur(${(1+r()*3).toFixed(1)}px)`;
+    B.appendChild(d);
+    bokehs.push({d,x:r()*1920,y:r()*1080,vx:(r()-.5)*14,vy:-4-r()*12,ph:r()*6.28,sp:.4+r()*.8,a:.25+r()*.55});
+  }
+  $('paper').style.background=`url(${texPaper(960,540,seed+5)}) center/1920px 1080px`;
+  $('paper').style.opacity=.55;
+  for(let i=0;i<4;i++)grains.push(`url(${texGrain(seed+30+i)})`);
+}
+function seekAtmos(t){
+  for(const b of bokehs){
+    const x=((b.x+b.vx*t)%1920+1920)%1920, y=((b.y+b.vy*t)%1080+1080)%1080;
+    b.d.style.transform=`translate(${x}px,${y}px)`;
+    b.d.style.opacity=(b.a*(.55+.45*Math.sin(t*b.sp+b.ph))).toFixed(3);
+  }
+  const g=$('grain');g.style.background=grains[Math.floor(t*30)%4];g.style.opacity=.55;
+  $('leak').style.opacity=(.75+.25*Math.sin(t*.6)).toFixed(3);
+}
+
+/* =====================================================================
+   INTRO
+   ===================================================================== */
+const sparks=[],words=[];
+function buildIntro(){
+  const R=$('root');
+  R.innerHTML=`
+  <div id="shot1" class="layer">
+    <div id="cam1" class="layer">
+      <div id="ros1" class="abs" style="left:110px;top:30px;width:900px;height:900px">${rosetteSVG(900)}</div>
+      <div id="scalesW" class="abs" style="left:28px;top:300px;filter:blur(2.6px)">${scalesSVG()}</div>
+      <div id="bShadow" class="abs" style="left:190px;top:800px;width:760px;height:120px;border-radius:50%;
+          background:radial-gradient(ellipse at 50% 50%,rgba(40,30,15,.42),rgba(40,30,15,.16) 45%,rgba(40,30,15,0) 70%);filter:blur(6px)"></div>
+      <div id="bp1" class="persp" style="left:310px;top:150px;width:500px;height:690px;perspective-origin:250px 300px">${bookHTML('book1')}</div>
+      <div id="medW" class="medal" style="left:672px;top:612px">${medalHTML()}</div>
+      <div id="blkW" class="abs" style="left:760px;top:900px">
+          <div class="abs" style="left:-10px;top:60px;width:330px;height:60px;border-radius:50%;background:radial-gradient(ellipse,rgba(40,25,10,.45),rgba(40,25,10,0) 70%);filter:blur(5px)"></div>${blockSVG()}</div>
+      <div id="gavW" class="abs" style="left:420px;top:820px;transform-origin:385px 115px">
+          <div class="abs" style="left:10px;top:150px;width:470px;height:70px;border-radius:50%;background:radial-gradient(ellipse,rgba(40,25,10,.40),rgba(40,25,10,0) 70%);filter:blur(7px)"></div>${gavelSVG()}</div>
+      <div id="penW" class="abs" style="left:-170px;top:972px;filter:blur(1.4px)">
+          <div class="abs" style="left:20px;top:28px;width:540px;height:34px;border-radius:50%;background:radial-gradient(ellipse,rgba(20,15,10,.35),rgba(20,15,10,0) 70%);filter:blur(5px)"></div>${penSVG()}</div>
+    </div>
+    <div id="txt1" class="abs">
+      <div id="k1" class="kicker"><span class="ln"></span>8-DEKABR · KONSTITUTSIYA KUNI</div>
+      <div id="l1" class="lead">Konstitutsiyaning 34 yilligiga bagʻishlangan</div>
+      <div id="title" class="title"></div>
+      <div id="l2" class="sub">intellektual oʻyini &nbsp;·&nbsp; <b>Huquq fanidan</b></div>
+      <div id="div1" class="divider"><span class="l"></span><span class="d"></span><span class="l" style="transform:scaleX(-1)"></span></div>
+      <div id="school" class="school">
+        <svg width="26" height="32" viewBox="0 0 26 32"><path d="M13 1C6.4 1 1.5 6 1.5 12.4 1.5 21 13 31 13 31S24.5 21 24.5 12.4C24.5 6 19.6 1 13 1Z" fill="#c9a04a"/><circle cx="13" cy="12.5" r="4.6" fill="#fff"/></svg>
+        CHUST TUMANI 25-MAKTAB</div>
+      <div id="card" class="card">
+        <div class="label" id="lbJ">HAKAMLAR HAYʼATI</div>
+        <div class="names">
+          <div class="nm" id="n1"><small>AʼZO</small>Ismanova Iroda</div>
+          <div class="nm" id="n2"><small>AʼZO</small>Qurbonova Xumora</div>
+          <div class="nm" id="n3"><small>AʼZO</small>Mahkamova Gulbaxor</div>
+        </div>
+        <div class="hostrow" id="hostR"><div class="label">BOSHLOVCHI</div><div class="host">Qosimova Nilufar</div></div>
+      </div>
+    </div>
+  </div>
+  <div id="shot2" class="layer" style="opacity:0">
+    <div id="rays" class="abs"></div>
+    <div id="glow" class="abs"></div>
+    <div id="cam2" class="layer">
+      <div id="obShadow" class="abs" style="left:420px;top:700px;width:1080px;height:330px;border-radius:50%;
+        background:radial-gradient(ellipse,rgba(40,30,15,.40),rgba(40,30,15,.12) 50%,rgba(40,30,15,0) 72%);filter:blur(10px)"></div>
+      <div id="obPersp" class="abs">
+        <div id="ob">
+          <div class="p3" id="backCover" style="left:612px;top:-8px;width:640px;height:836px;transform:translateZ(-10px)">
+            <div class="pg" style="background:#0c2150;border-radius:3px 10px 10px 3px;box-shadow:0 10px 0 #0a1a40"><div class="leatherTex" style="background-image:url(${LEATHER})"></div></div></div>
+          <div class="p3" id="stackR" style="left:622px;top:14px;width:600px;height:792px;transform:translateZ(0px)">
+            <div class="pg pgR" style="box-shadow:1px 1px 0 #e6dcc6,2px 3px 0 #f4eee0,3px 5px 0 #e1d7c1,4px 7px 0 #f2ecdd,5px 9px 0 #ddd2bb,6px 11px 0 #efe8d8,7px 13px 0 #d8cdb5">
+              <div class="ptex" style="background-image:url(${PAPERTEX})"></div>
+              <div id="finalR" class="abs" style="inset:0">
+                <div class="abs" style="left:0;top:118px;width:600px;text-align:center;font-family:MS;font-weight:600;font-size:17px;letter-spacing:7px;color:#9a7428">KONSTITUTSIYA KUNIGA</div>
+                <div class="abs goldtxt" style="left:0;top:160px;width:600px;text-align:center;font-family:PF;font-weight:900;font-size:104px;letter-spacing:6px;line-height:1.2;filter:drop-shadow(0 2px 0 rgba(120,80,20,.35))">ZAKOVAT</div>
+                <div class="abs" style="left:0;top:300px;width:600px;text-align:center;font-family:CG;font-style:italic;font-weight:600;font-size:40px;color:#2c3a5e">intellektual oʻyini</div>
+                <div class="abs" style="left:200px;top:372px;width:200px;height:2px;background:linear-gradient(90deg,rgba(201,160,74,0),#c9a04a,rgba(201,160,74,0))"></div>
+                <div class="abs" style="left:0;top:402px;width:600px;text-align:center;font-family:MS;font-weight:700;font-size:25px;letter-spacing:3px;color:#13254b">HUQUQ FANIDAN</div>
+                <div class="abs" style="left:0;top:450px;width:600px;text-align:center;font-family:MS;font-weight:500;font-size:20px;letter-spacing:2px;color:#5a6278">Chust tumani 25-maktab</div>
+                <div class="abs" style="left:0;bottom:46px;width:600px;text-align:center;font-family:CG;font-weight:600;font-size:22px;color:#8a7f68">— 34 —</div>
+              </div>
+            </div></div>
+          <div id="flips" class="p3" style="left:0;top:0;width:1240px;height:820px"></div>
+          <div class="p3" id="cover2" style="left:620px;top:0;width:620px;height:820px;transform-origin:0 50%">
+            <div class="pg" style="border-radius:3px 10px 10px 3px;box-shadow:0 8px 0 #0a1a40,2px 10px 0 #08163a">${coverHTML(620,820)}</div>
+            <div class="pg" style="transform:rotateY(180deg);border-radius:10px 3px 3px 10px;background:#10295c;box-shadow:-2px 8px 0 #0a1a40">
+              <div class="leatherTex" style="background-image:url(${LEATHER})"></div>
+              <div class="abs endp" style="left:12px;top:12px;right:0;bottom:12px"></div>
+              <div class="abs" style="inset:0;background:linear-gradient(270deg,rgba(40,40,60,.28),rgba(0,0,0,0) 10%)"></div></div>
+            <div class="shade" id="cv2shade"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="pglow" class="abs"></div>
+    <div id="sparks" class="layer"></div>
+    <div id="words" class="layer"></div>
+    <div id="title2" class="abs"><div class="t">Bilimlar bellashuvi boshlanadi!</div><div class="u"></div></div>
+  </div>`;
+
+  // title letters
+  $('title').innerHTML=[...'ZAKOVAT'].map(c=>`<span>${c}</span>`).join('');
+  [...$('title').children].forEach(s=>{s.className='';});
+
+  // flip pages
+  const r=rng(77);let fl='';
+  for(let k=1;k<=5;k++){
+    const last=k===5;
+    const back = last ? `
+      <div class="abs" style="left:0;top:120px;width:600px;text-align:center;font-family:MS;font-weight:600;font-size:16px;letter-spacing:6px;color:#9a7428">OʻZBEKISTON RESPUBLIKASINING</div>
+      <div class="abs" style="left:0;top:146px;width:600px;text-align:center;font-family:PF;font-weight:900;font-size:40px;letter-spacing:3px;color:#13254b">KONSTITUTSIYASI</div>
+      <div class="abs" style="left:250px;top:218px;width:100px;height:100px;opacity:.9">${emblemSVG(100,'#f8f3e7')}</div>
+      <div class="abs" style="left:70px;top:372px;width:460px;text-align:center;font-family:CG;font-style:italic;font-weight:600;font-size:38px;line-height:1.25;color:#2c3a5e">Inson, uning huquq va erkinliklari — oliy qadriyat</div>
+      <div class="abs" style="left:0;top:520px;width:600px;text-align:center;font-family:PF;font-weight:700;font-size:30px;letter-spacing:4px;color:#9a7428">1992 — 2026</div>
+      ${textLines(r,6,70,600,460)}`
+      : `<div class="tl" style="left:200px;top:80px;width:200px;height:10px;background:rgba(150,110,40,.45)"></div>${textLines(r,30,70,128,460)}`;
+    fl+=`<div class="p3 flip" id="fp${k}" style="left:622px;top:14px;width:600px;height:792px;transform-origin:0 50%">
+      <div class="pg pgR"><div class="ptex" style="background-image:url(${PAPERTEX})"></div>
+        <div class="tl" style="left:200px;top:80px;width:200px;height:10px;background:rgba(150,110,40,.45)"></div>${textLines(r,30,70,128,460)}
+        <div class="abs" style="left:0;bottom:34px;width:600px;text-align:center;font-family:CG;font-weight:600;font-size:18px;color:#8a7f68">${k*2+1}</div></div>
+      <div class="pg pgL" style="transform:rotateY(180deg)"><div class="ptex" style="background-image:url(${PAPERTEX})"></div>${back}
+        ${last?'':`<div class="abs" style="left:0;bottom:34px;width:600px;text-align:center;font-family:CG;font-weight:600;font-size:18px;color:#8a7f68">${k*2+2}</div>`}</div>
+      <div class="shade"></div>
+    </div>`;
+  }
+  $('flips').innerHTML=fl;
+
+  // sparks
+  const rs=rng(901),SP=$('sparks');
+  for(let i=0;i<110;i++){
+    const d=document.createElement('div');d.className='spark';const s=2+rs()*4.5;d.style.width=d.style.height=s+'px';SP.appendChild(d);
+    sparks.push({d,x:960+(rs()-.5)*980,y:560+(rs()-.5)*260,t0:.9+rs()*3.6,life:1.1+rs()*1.6,vy:110+rs()*230,vx:(rs()-.5)*60,w:rs()*6,wa:8+rs()*20});
+  }
+  // words
+  const W=['ADOLAT','HUQUQ','ERKINLIK','QONUN','TENGLIK','BURCH'];
+  const rw=rng(55),WD=$('words');
+  W.forEach((w,i)=>{
+    const d=document.createElement('div');d.className='word';d.textContent=w;WD.appendChild(d);
+    const T=[[400,215],[1520,215],[260,300],[1660,300],[640,250],[1290,250],[820,328],[1110,328]][i];
+    words.push({d,t0:1.65+i*.17,life:1.75,x0:960+(T[0]-960)*.15,y0:600,dx:(T[0]-960)*.85,y1:T[1],s:.85+rw()*.25});
+  });
+}
+
+function seekIntro(t){
+  seekAtmos(t);
+  // global
+  $('white').style.opacity = t<9 ? (1-eOut(lin(t,0,1.1))).toFixed(3) : 0;
+  const cred=$('cred'); cred.style.opacity=(0.42*lin(t,1.4,2.4)*(1-lin(t,14.6,15.2))).toFixed(3);
+
+  /* ---------------- SHOT 1 ---------------- */
+  const u=t-10; // shot2 local
+  const exitP=eIn(lin(t,10,10.65));
+  const s1=document.getElementById('shot1');
+  s1.style.display = t<10.8 ? 'block':'none';
+  if(t<10.8){
+    let s=mix(1.075,1.0,eOut(lin(t,0,9.6)));
+    let fx=mix(940,960,eOut(lin(t,0,9.6))), fy=mix(560,540,eOut(lin(t,0,9.6)));
+    s*=mix(1,1.9,exitP); fx=mix(fx,560,eOut(lin(t,10,10.65))); fy=mix(fy,470,eOut(lin(t,10,10.65)));
+    cam($('cam1'),fx,fy,s);
+    $('cam1').style.filter = exitP>0?`blur(${(exitP*14).toFixed(1)}px)`:'none';
+    $('cam1').style.opacity = (1-lin(t,10.25,10.7)).toFixed(3);
+
+    $('ros1').style.opacity=(0.55*eOut(lin(t,0.2,1.8))).toFixed(3);
+    $('ros1').style.transform=`rotate(${(t*2.2).toFixed(2)}deg) scale(${mix(.92,1,eOut(lin(t,0,2.5))).toFixed(4)})`;
+
+    // book
+    const pb=eOut(lin(t,0.15,2.3));
+    const ry=mix(52,26,pb)+1.8*Math.sin(t*.42), rx=mix(10,3,pb)+0.8*Math.sin(t*.35+1);
+    $('book1').style.transform=`translateY(${mix(70,0,pb).toFixed(1)}px) rotateY(${ry.toFixed(2)}deg) rotateX(${rx.toFixed(2)}deg)`;
+    $('bp1').style.opacity=clamp(lin(t,0.15,0.9)).toFixed(3);
+    $('bShadow').style.opacity=pb.toFixed(3);
+    const sh=$('book1').querySelector('.front .sheen');
+    const sp=lin(t,2.1,3.5)>0&&lin(t,2.1,3.5)<1?lin(t,2.1,3.5):(lin(t,7.6,9.0)>0&&lin(t,7.6,9.0)<1?lin(t,7.6,9.0):(t<2.1?0:1));
+    sh.style.transform=`translateX(${mix(-75,75,eInOut(sp)).toFixed(1)}%)`;
+
+    // scales
+    const ps=lin(t,0.5,1.9);$('scalesW').style.opacity=(eOut(ps)*.92).toFixed(3);
+    $('scalesW').style.transform=`translateY(${mix(30,0,eOut(ps)).toFixed(1)}px)`;
+    const ang=2.4*Math.sin(t*1.25)*mix(1.6,1,lin(t,0,4));
+    setScales(ang);
+
+    // medal
+    const pm=lin(t,1.55,2.45);
+    $('medW').style.opacity=clamp(pm*3).toFixed(3);
+    $('medW').style.transform=`rotate(${mix(-38,-7,eOut(pm)).toFixed(2)}deg) scale(${(pm>0?mix(.35,.9,eBack(pm)):.35).toFixed(4)})`;
+    $('medNum').textContent=Math.round(34*eOut(lin(t,1.7,3.1)));
+    $('medSheen').style.background=`conic-gradient(from ${(t*40).toFixed(1)}deg,rgba(255,255,255,0),rgba(255,255,255,.55) 8%,rgba(255,255,255,0) 18%,rgba(0,0,0,.12) 30%,rgba(255,255,255,0) 45%,rgba(255,255,255,.45) 58%,rgba(255,255,255,0) 68%,rgba(0,0,0,.1) 85%,rgba(255,255,255,0))`;
+
+    // gavel + block + pen
+    const pg=eOut(lin(t,0.95,2.0));
+    $('gavW').style.opacity=clamp(pg*1.5).toFixed(3);
+    $('gavW').style.transform=`translateX(${mix(170,0,pg).toFixed(1)}px) rotate(${mix(-14,-5,pg).toFixed(2)}deg)`;
+    const pk=eOut(lin(t,0.8,1.8));
+    $('blkW').style.opacity=pk.toFixed(3);$('blkW').style.transform=`translateX(${mix(120,0,pk).toFixed(1)}px)`;
+    const pp=eOut(lin(t,1.2,2.3));
+    $('penW').style.opacity=pp.toFixed(3);$('penW').style.transform=`translateX(${mix(-160,0,pp).toFixed(1)}px) rotate(-5deg)`;
+
+    // text column
+    const tx=$('txt1');
+    tx.style.opacity=(1-lin(t,10,10.35)).toFixed(3);
+    tx.style.filter=t>10?`blur(${(lin(t,10,10.35)*10).toFixed(1)}px)`:'none';
+    rv($('k1'),t,2.0,.8,0,6,-30);
+    rv($('l1'),t,2.35);
+    [...$('title').children].forEach((sp,i)=>{
+      const p=lin(t,2.75+i*.075,2.75+i*.075+.75),e=eOut(p);
+      sp.style.opacity=clamp(p*1.8).toFixed(3);
+      sp.style.transform=`translateY(${(46*(1-e)).toFixed(1)}px) scale(${mix(1.25,1,e).toFixed(3)})`;
+      sp.style.filter=e<1?`blur(${(12*(1-e)).toFixed(1)}px)`:'none';
+      // sheen through letters
+      const sx=lin(t,4.0,5.3)*1.6-0.3; const d=Math.abs(sx-(i/6));
+      const gl=clamp(1-d*4);
+      sp.style.color=gl>0?`rgb(${Math.round(mix(19,214,gl))},${Math.round(mix(37,170,gl))},${Math.round(mix(75,80,gl))})`:'';
+    });
+    rv($('l2'),t,3.75);
+    const pd=eOut(lin(t,4.3,5.2));$('div1').style.transform=`scaleX(${pd.toFixed(3)})`;$('div1').style.opacity=clamp(pd*3).toFixed(3);
+    rv($('school'),t,4.85,.8,0,8,-34);
+    rv($('card'),t,5.5,.9,30,8);
+    rv($('lbJ'),t,5.75,.6,0,4);
+    rv($('n1'),t,6.0,.7,18,8);rv($('n2'),t,6.3,.7,18,8);rv($('n3'),t,6.6,.7,18,8);
+    rv($('hostR'),t,7.05,.8,14,8);
+  }
+
+  /* ---------------- SHOT 2 ---------------- */
+  const s2=$('shot2');
+  s2.style.display = t>=9.9?'block':'none';
+  if(t>=9.9){
+    s2.style.opacity=eOut(lin(u,0.2,0.75)).toFixed(3);
+    // camera
+    const pc=eInOut(lin(u,0.25,2.2));
+    let s=mix(1.38,1.0,pc), fx=mix(1170,960,pc), fy=mix(650,560,pc);
+    const dive=eIn(lin(u,4.55,5.4));
+    s*=mix(1,5.2,dive); fx=mix(fx,960,dive); fy=mix(fy,520,dive);
+    cam($('cam2'),fx,fy,s);
+    const inBl=(1-eOut(lin(u,0.15,0.85)))*12; const bl=Math.max(inBl,dive*10);
+    $('cam2').style.filter=bl>0.05?`blur(${bl.toFixed(1)}px)`:'none';
+    // book tilt settle
+    $('ob').style.transform=`translateY(40px) rotateX(${mix(46,38,pc).toFixed(2)}deg) rotateZ(${mix(-6,0,pc).toFixed(2)}deg) scale(.72)`;
+    // cover open
+    const pcov=eInOut(lin(u,0.65,1.75));
+    setLeaf($('cover2'),pcov,14,1);
+    $('cv2shade').style.opacity=(Math.sin(pcov*Math.PI)*.35).toFixed(3);
+    // flips
+    for(let k=1;k<=5;k++){
+      const st=1.55+(k-1)*.24, p=eInOut(lin(u,st,st+.62));
+      setLeaf($('fp'+k),p,12-2*k,1+2*k);
+      $('fp'+k).querySelector('.shade').style.opacity=(Math.sin(p*Math.PI)*.28).toFixed(3);
+    }
+    // final right page ink reveal
+    const pr=eOut(lin(u,3.0,3.9));
+    $('finalR').style.clipPath=`inset(0 ${(100-pr*100).toFixed(2)}% 0 0)`;
+    // glow / rays
+    const gl=eOut(lin(u,0.75,2.0))*(1-0.35*lin(u,3.6,4.5));
+    $('glow').style.opacity=gl.toFixed(3);
+    $('pglow').style.opacity=(gl*(.55+.15*Math.sin(u*5))).toFixed(3);
+    $('rays').style.opacity=(gl*.95).toFixed(3);
+    $('rays').style.transform=`rotate(${(u*3).toFixed(2)}deg)`;
+    $('rays').style.transformOrigin='960px 670px';
+    $('obShadow').style.opacity=1;
+    // sparks
+    for(const p of sparks){
+      const a=(u-p.t0)/p.life;
+      if(a<0||a>1){p.d.style.opacity=0;continue}
+      const y=p.y-p.vy*(u-p.t0), x=p.x+p.vx*(u-p.t0)+Math.sin((u-p.t0)*p.w)*p.wa;
+      const pos=projectCam(x,y,s,fx,fy);
+      p.d.style.transform=`translate(${pos[0].toFixed(1)}px,${pos[1].toFixed(1)}px)`;
+      p.d.style.opacity=(Math.sin(a*Math.PI)*(1-dive)).toFixed(3);
+    }
+    // words
+    for(const w of words){
+      const a=lin(u,w.t0,w.t0+w.life);
+      if(a<=0||a>=1){w.d.style.opacity=0;continue}
+      const e=eOut(a);
+      const x=w.x0+w.dx*e, y=mix(w.y0,w.y1,e);
+      const sc=w.s*mix(.55,1.15,e);
+      w.d.style.opacity=(Math.min(1,a*4)*Math.min(1,(1-a)*2.6)).toFixed(3);
+      w.d.style.transform=`translate(-50%,-50%) translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${sc.toFixed(3)})`;
+      const bl=a<.3?(1-a/.3)*7:(a>.7?(a-.7)/.3*5:0);
+      w.d.style.filter=`blur(${bl.toFixed(1)}px) drop-shadow(0 0 12px rgba(255,200,100,.6))`;
+    }
+    // title
+    const t2=$('title2');
+    const pt=eOut(lin(u,3.45,4.25));
+    t2.style.opacity=(clamp(pt*1.6)*(1-lin(u,4.7,5.05))).toFixed(3);
+    t2.querySelector('.t').style.letterSpacing=mix(14,1,pt).toFixed(2)+'px';
+    t2.querySelector('.t').style.filter=pt<1?`blur(${(8*(1-pt)).toFixed(1)}px)`:'none';
+    t2.querySelector('.u').style.transform=`scaleX(${eOut(lin(u,3.8,4.6)).toFixed(3)})`;
+    // white flash at transition & final whiteout
+    const flash=Math.max(0,1-Math.abs(u-0.32)/0.32)*0.6;
+    const wo=eIn(lin(u,4.75,5.3));
+    $('white').style.opacity=Math.max(flash,wo).toFixed(3);
+  }
+}
+// rotate a leaf around spine: p 0 = lying right, 1 = lying left
+function setLeaf(el,p,zR,zL){
+  const z=mix(zR,zL,p);
+  const lift=Math.sin(p*Math.PI)*6;
+  el.style.transform=`translateZ(${(z+lift).toFixed(2)}px) rotateY(${(-180*p).toFixed(2)}deg)`;
+}
+function projectCam(x,y,s,fx,fy){return[960+(x-fx)*s,540+(y-fy)*s]}
+function setScales(ang){
+  const beam=document.getElementById('sBeam');if(!beam)return;
+  beam.setAttribute('transform',`rotate(${ang} 190 108)`);
+  const a=ang*Math.PI/180;
+  const L=[190-156*Math.cos(a),108-156*Math.sin(a)], Rr=[190+156*Math.cos(a),108+156*Math.sin(a)];
+  document.getElementById('sPanL').setAttribute('transform',`translate(${L[0].toFixed(2)},${L[1].toFixed(2)})`);
+  document.getElementById('sPanR').setAttribute('transform',`translate(${Rr[0].toFixed(2)},${Rr[1].toFixed(2)})`);
+}
+
+/* =====================================================================
+   OUTRO
+   ===================================================================== */
+function buildOutro(){
+  $('root').innerHTML=`
+  <div id="cam3" class="layer">
+    <div id="ros3" class="abs" style="left:850px;top:-10px;width:900px;height:900px">${rosetteSVG(900)}</div>
+    <div id="scales3" class="abs" style="left:70px;top:210px;filter:blur(3px)">${scalesSVG()}</div>
+    <div id="b3Shadow" class="abs" style="left:60px;top:560px;width:820px;height:330px;border-radius:50%;
+      background:radial-gradient(ellipse,rgba(40,30,15,.45),rgba(40,30,15,.15) 50%,rgba(40,30,15,0) 72%);filter:blur(10px)"></div>
+    <div id="bp3" class="persp" style="left:220px;top:280px;width:500px;height:690px;perspective:2200px;perspective-origin:250px -200px">${bookHTML('book3')}</div>
+    <div id="pen3" class="abs" style="left:230px;top:748px">
+      <div class="abs" style="left:30px;top:30px;width:520px;height:30px;border-radius:50%;background:radial-gradient(ellipse,rgba(10,10,20,.5),rgba(10,10,20,0) 70%);filter:blur(4px)"></div>${penSVG()}</div>
+    <div id="med3" class="medal" style="left:640px;top:640px">${medalHTML()}</div>
+  </div>
+  <div id="txt3" class="abs">
+    <div id="oo" style="display:flex;justify-content:center;margin-bottom:22px">${emblemSVG(74)}</div>
+    <div id="o1" class="o1">Chust tumani 25-maktab maʼmuriyati nomidan</div>
+    <div id="o2" class="o2">Eʼtiboringiz uchun</div>
+    <div id="o3" class="o3 goldtxt"></div>
+    <div id="odiv" class="divider" style="margin:18px auto 10px;width:520px;transform-origin:50% 50%"><span class="l" style="transform:scaleX(-1)"></span><span class="d"></span><span class="l"></span></div>
+    <div id="o4a" class="o4">Qonunni bilgan — haqini taniydi.</div>
+    <div id="o4b" class="o4" style="margin-top:0">Bilim yoʻlingiz doimo nurli boʻlsin!</div>
+    <div id="o5" class="o5">8-DEKABR — KONSTITUTSIYA KUNI MUBORAK!</div>
+  </div>`;
+  $('o3').innerHTML=[...'RAHMAT!'].map(c=>`<span class="goldtxt">${c}</span>`).join('');
+  $('o3').classList.remove('goldtxt');
+  $('medNum').textContent='34';
+}
+function seekOutro(t){
+  seekAtmos(t);
+  $('white').style.opacity=(1-eOut(lin(t,0,1.0))).toFixed(3);
+  $('black').style.opacity=eInOut(lin(t,9.0,9.9)).toFixed(3);
+  $('cred').style.opacity=(0.42*lin(t,1.0,2.0)).toFixed(3);
+  const s=mix(1.0,1.045,eSine(lin(t,0,10)));
+  cam($('cam3'),mix(900,940,eSine(lin(t,0,10))),540,s);
+  $('ros3').style.opacity=(0.32*eOut(lin(t,0.2,1.6))).toFixed(3);
+  $('ros3').style.transform=`rotate(${(-t*2).toFixed(2)}deg)`;
+  const pb=eOut(lin(t,0.1,1.8));
+  $('book3').style.transform=`translateY(${mix(40,0,pb).toFixed(1)}px) rotateX(${mix(70,64,pb).toFixed(2)}deg) rotateZ(${(mix(-24,-31,pb)+0.6*Math.sin(t*.4)).toFixed(2)}deg)`;
+  $('bp3').style.opacity=lin(t,0.05,0.8).toFixed(3);
+  $('b3Shadow').style.opacity=pb.toFixed(3);
+  const sh=$('book3').querySelector('.front .sheen');
+  sh.style.transform=`translateX(${mix(-75,75,eInOut(lin(t,1.4,3.0))).toFixed(1)}%)`;
+  $('scales3').style.opacity=(eOut(lin(t,0.3,1.6))*.85).toFixed(3);
+  setScales(2*Math.sin(t*1.1));
+  const pp=eOut(lin(t,0.7,1.7));
+  $('pen3').style.opacity=pp.toFixed(3);$('pen3').style.transform=`translate(${mix(-120,0,pp).toFixed(1)}px,${mix(-30,0,pp).toFixed(1)}px) rotate(-17deg)`;
+  const pm=lin(t,1.0,1.9);
+  $('med3').style.opacity=clamp(pm*3).toFixed(3);
+  $('med3').style.transform=`rotate(${mix(30,8,eOut(pm)).toFixed(2)}deg) scale(${(pm>0?mix(.4,.82,eBack(pm)):.4).toFixed(4)})`;
+  $('medSheen').style.background=`conic-gradient(from ${(t*40).toFixed(1)}deg,rgba(255,255,255,0),rgba(255,255,255,.55) 8%,rgba(255,255,255,0) 18%,rgba(0,0,0,.12) 30%,rgba(255,255,255,0) 45%,rgba(255,255,255,.45) 58%,rgba(255,255,255,0) 68%,rgba(0,0,0,.1) 85%,rgba(255,255,255,0))`;
+
+  rv($('oo'),t,0.6,.8,0,6);
+  rv($('o1'),t,0.95);
+  rv($('o2'),t,1.55,.9,30,12);
+  [...$('o3').children].forEach((sp,i)=>{
+    const p=lin(t,2.15+i*.08,2.15+i*.08+.8),e=eOut(p);
+    sp.style.opacity=clamp(p*1.8).toFixed(3);
+    sp.style.transform=`translateY(${(50*(1-e)).toFixed(1)}px) scale(${mix(1.3,1,e).toFixed(3)})`;
+    const sx=lin(t,3.5,4.9)*1.6-0.3, d=Math.abs(sx-i/6), g=clamp(1-d*4);
+    sp.style.filter=`${e<1?`blur(${(12*(1-e)).toFixed(1)}px) `:''}brightness(${(1+g*.55).toFixed(3)}) drop-shadow(0 3px 0 rgba(120,80,20,.25))`;
+  });
+  const pd=eOut(lin(t,3.4,4.2));$('odiv').style.transform=`scaleX(${pd.toFixed(3)})`;$('odiv').style.opacity=clamp(pd*3).toFixed(3);
+  rv($('o4a'),t,3.8);rv($('o4b'),t,4.35);
+  rv($('o5'),t,5.2,.9,0,6);
+}
+
+/* ---------- boot ---------- */
+async function boot(){
+  const faces=['700 20px PF','900 20px PF','italic 700 20px PF','500 20px CG','600 20px CG','italic 600 20px CG','italic 500 20px CG',
+    '300 20px MS','400 20px MS','500 20px MS','600 20px MS','700 20px MS','400 20px PF'];
+  await Promise.all(faces.map(f=>document.fonts.load(f,'OʻgʼZ')));
+  LEATHER=texLeather(); PAPERTEX=texPaper(600,792,123);
+  buildAtmos(SCENE==='intro'?11:21);
+  if(SCENE==='intro'){buildIntro();window.seek=seekIntro;window.DURATION=15.5}
+  else {buildOutro();window.seek=seekOutro;window.DURATION=10}
+  await document.fonts.ready;
+  window.seek(0);
+  window.__ready=true;
+}
+boot();
+</script>
+</body>
+</html>
