@@ -1,0 +1,53 @@
+{
+  "title": "This Village Raises 3 Million Snakes a Year",
+  "speed": 1.12,
+  "lines": [
+    "There's a village in China where snakes outnumber people... about five thousand to one.",
+    "Zisiqiao, eastern China.",
+    "In the 1980s, a local farmer named Yang Hongchang claimed something nobody believed: he could domesticate snakes.",
+    "His neighbors kept their distance.",
+    "But Yang started breeding them: in boxes, in sheds, behind his house.",
+    "Then the neighbors noticed something.",
+    "Yang was making more money than they were.",
+    "So they started breeding snakes too.",
+    "Today the village has more than a hundred snake farms.",
+    "And why?",
+    "Because in China there's a real market for snakes, as food and in traditional medicine.",
+    "Zisiqiao now breeds about three million snakes every year, a trade worth around twelve million dollars.",
+    "One man said he could tame snakes.",
+    "Turns out he didn't just tame them... he turned them into the whole village's harvest."
+  ],
+  "say": {
+    "Zisiqiao,": "Zuh-suh-chyow,",
+    "In the 1980s,": "In the nineteen eighties,",
+    "a local farmer named Yang Hongchang claimed something nobody believed:": "a local farmer named Yahng Hong-chahng claimed something nobody believed:",
+    "Zisiqiao now breeds about three million snakes every year,": "Zuh-suh-chyow now breeds about three million snakes every year,"
+  },
+  "pause_after": {"0": 0.3, "1": 0.15, "2": 0.25, "3": 0.15, "4": 0.2, "6": 0.2, "8": 0.25, "9": 0.15, "10": 0.2, "11": 0.35},
+  "highlight": "snakes|five|thousand|zisiqiao|1980s|domesticate|breeding|money|hundred|food|medicine|three|million|twelve|harvest|tame",
+  "cuts": [[0,0],[1,0],[2,0],[3,0],[4,0],[4,7],[4,9],[5,0],[7,0],[9,0],[10,0],[11,0],[12,0]],
+  "tag": [[0,7],[9,0]],
+  "music": [
+    {"at":[0,0], "kind":"pluck", "chords":["Am","Em","F","G"], "bpm":104},
+    {"at":[4,0], "kind":"groove", "chords":["Am","Em","F","G"], "bpm":104},
+    {"at":[9,0], "kind":"tense", "chords":["Am","F"], "bpm":90},
+    {"at":[10,0], "kind":"groove", "chords":["C","G","Am","F"], "bpm":108},
+    {"at":[12,0], "kind":"warm", "chords":["F","C","G","Am"], "bpm":76}
+  ],
+  "sfx": [
+    {"at":[0,0], "dt":0.1, "fx":"creak", "d":0.7},
+    {"at":[0,3], "fx":"hiss", "d":2.0, "v":0.9},
+    {"at":[0,10], "fx":"hiss", "d":1.2, "v":0.7},
+    {"at":[1,0], "fx":"birds", "d":3.0}, {"at":[1,0], "fx":"water", "d":2.0, "v":0.4},
+    {"at":[2,14], "fx":"crowd", "d":1.2, "v":0.8}, {"at":[2,15], "fx":"clink", "v":1.0},
+    {"at":[3,0], "fx":"step", "v":0.4}, {"at":[3,2], "fx":"step", "v":0.4}, {"at":[3,4], "fx":"step", "v":0.4},
+    {"at":[4,5], "fx":"knock", "v":0.6}, {"at":[4,7], "fx":"creak", "d":0.5}, {"at":[4,9], "fx":"thump", "v":0.5}, {"at":[4,9], "fx":"hiss", "d":0.6, "v":0.5},
+    {"at":[6,0], "fx":"engine", "d":2.2, "v":1.0},
+    {"at":[7,0], "fx":"hammer", "v":0.6}, {"at":[7,3], "fx":"pop"}, {"at":[7,5], "fx":"pop"}, {"at":[8,1], "fx":"pop"}, {"at":[8,4], "fx":"pop"}, {"at":[8,6], "fx":"pop"}, {"at":[8,8], "fx":"pop"},
+    {"at":[10,0], "fx":"crowd", "d":5.0, "v":0.7}, {"at":[10,7], "fx":"sizzle", "d":1.0, "v":0.8}, {"at":[10,12], "fx":"clink", "v":0.8},
+    {"at":[11,2], "fx":"thump", "v":0.6}, {"at":[11,4], "fx":"thump", "v":0.6}, {"at":[11,6], "fx":"thump", "v":0.6}, {"at":[11,8], "fx":"thump", "v":0.6},
+    {"at":[11,14], "fx":"kaching", "v":1.2},
+    {"at":[12,0], "fx":"crickets", "d":6.0}, {"at":[12,0], "fx":"water", "d":2.0, "v":0.3},
+    {"at":[13,8], "fx":"hiss", "d":0.8, "v":0.4}
+  ]
+}

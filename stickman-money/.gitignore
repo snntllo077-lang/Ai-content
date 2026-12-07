@@ -5,3 +5,4 @@ public/*.wav
 public/vo/
 public/short/*.wav
 __pycache__/
+public/odd/

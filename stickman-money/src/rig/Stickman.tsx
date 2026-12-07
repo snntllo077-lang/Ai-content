@@ -27,7 +27,8 @@ export type Face = {
 
 export type Look = {
   hair?: 'tuft' | 'slick' | 'ponytail' | 'bun' | 'none';
-  hat?: 'cap' | 'trucker';
+  hat?: 'cap' | 'trucker' | 'band' | 'wide' | 'kufi' | 'helmet' | 'fedora';
+  hairColor?: string; suitColor?: string; beard?: string; moustache?: string; robe?: string; coat?: string;
   capColor?: string;
   body?: string; // colored oval torso (toon style)
   headScale?: number;
@@ -115,7 +116,7 @@ export const Stickman: React.FC<StickProps> = ({
     <polyline points={poly([a, b, c])} fill="none" stroke={col} strokeWidth={w} strokeLinecap="round" strokeLinejoin="round" />
   );
   const backInk = look.ink ? ink : '#2c2d31';
-  const sleeve = look.suit ? '#2f333b' : look.hoodie;
+  const sleeve = look.suit ? look.suitColor ?? '#2f333b' : look.robe ?? look.coat ?? look.hoodie;
   const armWithSleeve = (A: { el: [number, number]; hd: [number, number] }, col: string) => (
     <>
       {limb(sh, A.el, A.hd, col)}
@@ -162,10 +163,11 @@ export const Stickman: React.FC<StickProps> = ({
     ? <ellipse cx={mx} cy={my + 1} rx={5 + mouthOpen * 1.5} ry={1.5 + mouthOpen * 6} fill={ink} />
     : <path d={`M${mx - 6},${my - sm * 2} Q${mx},${my + sm * 7} ${mx + 6},${my - sm * 2}`} stroke={ink} strokeWidth={2.6} fill="none" strokeLinecap="round" />;
 
+  const hc = look.hairColor ?? ink;
   const hairEl = (() => {
     switch (look.hair) {
       case 'tuft': return <path d="M-6,-25 l-3,-9 M1,-26 l1,-10 M8,-24 l5,-8" stroke={ink} strokeWidth={4} strokeLinecap="round" />;
-      case 'slick': return <path d={`M-24,-8 Q-26,-30 2,-28 Q22,-27 25,-12 Q12,-24 -4,-20 Q-16,-18 -24,-8Z`} fill={ink} />;
+      case 'slick': return <path d={`M-24,-8 Q-26,-30 2,-28 Q22,-27 25,-12 Q12,-24 -4,-20 Q-16,-18 -24,-8Z`} fill={hc} stroke={ink} strokeWidth={look.hairColor ? 2.5 : 0} />;
       case 'ponytail': {
         const sw = hairSwing;
         return <g>
@@ -184,6 +186,13 @@ export const Stickman: React.FC<StickProps> = ({
       {hairEl}
       {look.hat === 'trucker' && <g><path d="M-26,-6 Q-24,-36 2,-35 Q26,-34 26,-6Z" fill="#f4f2ec" stroke={ink} strokeWidth={4} /><path d="M-26,-6 Q-25,-20 -14,-28 L-10,-6Z" fill={look.capColor ?? '#d23a3a'} /><path d="M18,-9 L46,-6 Q42,-1 22,-2Z" fill={look.capColor ?? '#d23a3a'} stroke={ink} strokeWidth={4} strokeLinejoin="round" /><circle cx={2} cy={-34} r={3} fill={look.capColor ?? '#d23a3a'} /></g>}
       {look.hat === 'cap' && <g><path d="M-26,-6 Q-24,-34 2,-33 Q26,-32 26,-6Z" fill={look.capColor ?? '#35577f'} stroke={ink} strokeWidth={4} /><path d="M18,-9 L44,-6 Q40,-1 22,-2Z" fill={look.capColor ?? '#35577f'} stroke={ink} strokeWidth={4} strokeLinejoin="round" /></g>}
+      {look.hat === 'band' && <g><path d="M-26,-13 Q0,-24 26,-13 L26,-5 Q0,-16 -26,-5Z" fill={look.capColor ?? '#f4f2ec'} stroke={ink} strokeWidth={3} /><path d="M-24,-9 L-36,-2 L-30,4 Z" fill={look.capColor ?? '#f4f2ec'} stroke={ink} strokeWidth={3} strokeLinejoin="round" /></g>}
+      {look.hat === 'wide' && <g><path d="M-16,-18 Q-14,-42 2,-42 Q18,-42 20,-18Z" fill={look.capColor ?? '#b48a52'} stroke={ink} strokeWidth={4} /><ellipse cx={2} cy={-17} rx={48} ry={8} fill={look.capColor ?? '#b48a52'} stroke={ink} strokeWidth={4} /><path d="M-15,-24 Q2,-21 19,-24" stroke={ink} strokeWidth={4} fill="none" /></g>}
+      {look.hat === 'kufi' && <path d="M-24,-10 Q-22,-34 0,-34 Q22,-34 24,-10 Q0,-16 -24,-10Z" fill={look.capColor ?? '#f4f2ec'} stroke={ink} strokeWidth={4} />}
+      {look.hat === 'helmet' && <g><path d="M-26,-6 Q-26,-40 2,-40 Q28,-40 28,-6Z" fill={look.capColor ?? '#e8b520'} stroke={ink} strokeWidth={4} /><path d="M-38,-4 L32,-4 L28,2 L-34,4Z" fill={look.capColor ?? '#e8b520'} stroke={ink} strokeWidth={4} strokeLinejoin="round" /><path d="M2,-40 L2,-8" stroke={ink} strokeWidth={3} /></g>}
+      {look.hat === 'fedora' && <g><path d="M-18,-16 Q-18,-40 2,-38 Q20,-40 20,-16Z" fill={look.capColor ?? '#3a3330'} stroke={ink} strokeWidth={4} /><ellipse cx={1} cy={-15} rx={36} ry={6} fill={look.capColor ?? '#3a3330'} stroke={ink} strokeWidth={4} /><rect x={-17} y={-22} width={37} height={5} fill="#1a1a1a" /></g>}
+      {look.beard && <path d="M-14,6 Q-12,30 8,30 Q26,28 25,4 Q18,14 8,14 Q-4,14 -14,6Z" fill={look.beard} stroke={ink} strokeWidth={3} strokeLinejoin="round" />}
+      {look.moustache && <path d="M2,6 Q10,2 18,6 Q22,10 17,10 Q10,7 3,10 Q-2,10 2,6Z" fill={look.moustache} stroke={ink} strokeWidth={2} />}
       {face.dollar ? ex.map((cx, i) => <g key={i}><circle cx={cx} cy={-3} r={7.5} fill="#fff6c8" stroke={ink} strokeWidth={2} /><text x={cx} y={2} fontSize={12} textAnchor="middle" fontWeight={900} fontFamily="Montserrat, Arial" fill="#3d8a3a">$</text></g>)
         : face.glow ? ex.map((cx, i) => <g key={i}><circle cx={cx} cy={-3} r={11} fill={face.glow} opacity={0.35} /><circle cx={cx} cy={-3} r={5.5} fill={face.glow} stroke={ink} strokeWidth={1.5} /><circle cx={cx} cy={-3} r={2} fill="#fff" /></g>)
         : eyeEl}
@@ -220,7 +229,13 @@ export const Stickman: React.FC<StickProps> = ({
         })()}
         {look.chain && <path d={`M${sh[0] - 10},${sh[1] + 4} Q${sh[0]},${sh[1] + 26} ${sh[0] + 10},${sh[1] + 4}`} stroke="#e0b32e" strokeWidth={4} fill="none" />}
         {look.hoodie && garment(15, 13, look.hoodie)}
-        {look.suit && garment(12, 10, '#2f333b')}
+        {look.suit && garment(12, 10, look.suitColor ?? '#2f333b')}
+        {(look.robe || look.coat) && (() => {
+          const col = (look.robe ?? look.coat)!; const len = look.robe ? TH + SH * 0.8 : TH * 0.9;
+          const a = add(sh, perp, -15), b = add(sh, perp, 15);
+          const hemR = add(add(hip, dir(Math.max(pose.fh, pose.bh) * 0.5 + 6), len), perp, 10), hemL = add(add(hip, dir(Math.min(pose.fh, pose.bh) * 0.5 - 6), len), perp, -10);
+          return <polygon points={poly([a, b, add(hip, perp, 14), hemR, hemL, add(hip, perp, -14)])} fill={col} stroke={ink} strokeWidth={4} strokeLinejoin="round" />;
+        })()}
         {look.suit && (() => {
           const c = add(sh, dir(pose.lean), 2);
           const v = add(sh, dir(pose.lean), 30);
