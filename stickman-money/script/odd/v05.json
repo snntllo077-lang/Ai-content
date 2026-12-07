@@ -1,0 +1,53 @@
+{
+  "title": "He Buried His Bentley. The Internet Lost It.",
+  "speed": 1.16,
+  "lines": [
+    "In 2013, a Brazilian millionaire announced he was going to bury his Bentley.",
+    "So he could drive it... in the afterlife.",
+    "His name: Chiquinho Scarpa, a famous São Paulo socialite.",
+    "He said he'd been inspired by the pharaohs, who were buried with their treasures.",
+    "The internet exploded.",
+    "A car worth hundreds of thousands of dollars... thrown in a hole?",
+    "People called it obscene. Selfish. Insane.",
+    "On the big day, cameras surrounded his mansion.",
+    "The grave was dug. The car rolled toward the edge...",
+    "and Scarpa stopped everything.",
+    "It was never about the car.",
+    "It was a campaign for Brazil's organ-donation association.",
+    "His question: why is burying a car crazy, when people bury their hearts, kidneys, and lungs every day, organs that could save someone's life?",
+    "The car went home. The message didn't.",
+    "The most valuable thing you'll ever bury... is you."
+  ],
+  "say": {
+    "In 2013,": "In twenty thirteen,",
+    "Chiquinho Scarpa,": "Shee-keen-yo Scarpa,",
+    "a famous São Paulo socialite.": "a famous Sao Paulo socialite."
+  },
+  "pause_after": {"0": 0.1, "1": 0.3, "3": 0.2, "4": 0.1, "6": 0.3, "8": 0.45, "9": 0.35, "11": 0.25, "12": 0.4, "13": 0.3},
+  "highlight": "2013|bentley|afterlife|pharaohs|exploded|hole|obscene|selfish|insane|stopped|organ-donation|hearts|kidneys|lungs|save|life|you",
+  "cuts": [[0,0],[1,0],[2,0],[3,0],[4,0],[6,3],[6,4],[6,5],[7,0],[8,0],[8,4],[9,0],[10,0],[12,0],[12,18],[13,0],[14,0]],
+  "tag": [[0,11],[9,0]],
+  "music": [
+    {"at":[0,0], "kind":"groove", "chords":["Dm","G","C","A"], "bpm":110},
+    {"at":[4,0], "kind":"tense", "chords":["Dm","Bb","Gm","A"], "bpm":112},
+    {"at":[8,0], "kind":"tense", "chords":["Dm","Bb"], "bpm":120, "riser":2.0},
+    {"at":[9,0], "kind":"silence"},
+    {"at":[10,0], "kind":"warm", "chords":["F","C","Dm","Bb"], "bpm":72},
+    {"at":[13,0], "kind":"warm", "chords":["Bb","F","C","F"], "bpm":72}
+  ],
+  "sfx": [
+    {"at":[0,0], "fx":"creak", "d":1.2, "v":0.7}, {"at":[0,0], "fx":"clink", "v":0.6}, {"at":[0,0], "fx":"birds", "d":4.0},
+    {"at":[1,3], "fx":"rwhoosh", "d":1.0, "v":0.6},
+    {"at":[2,0], "fx":"shutter"}, {"at":[2,3], "fx":"shutter"}, {"at":[2,6], "fx":"shutter"},
+    {"at":[3,6], "fx":"rwhoosh", "d":0.8, "v":0.8}, {"at":[3,10], "fx":"hum", "d":2.0},
+    {"at":[4,0], "fx":"ping"}, {"at":[4,1], "fx":"ping"}, {"at":[4,2], "fx":"ping"}, {"at":[5,0], "fx":"ping"}, {"at":[5,4], "fx":"ping"}, {"at":[5,8], "fx":"ping"}, {"at":[4,0], "fx":"crowd", "d":5.0, "v":0.6},
+    {"at":[6,3], "fx":"thump", "v":1.2}, {"at":[6,4], "fx":"splash", "v":1.0}, {"at":[6,5], "fx":"thump", "v":1.0},
+    {"at":[7,0], "fx":"engine", "d":3.0, "v":0.4}, {"at":[7,0], "fx":"crowd", "d":3.0, "v":0.8}, {"at":[7,5], "fx":"shutter"},
+    {"at":[8,4], "fx":"tear", "d":1.5, "v":0.3}, {"at":[8,6], "fx":"thump", "v":0.4},
+    {"at":[9,0], "fx":"heartbeat", "v":1.4},
+    {"at":[10,0], "fx":"rwhoosh", "d":0.6, "v":0.9},
+    {"at":[12,10], "fx":"heartbeat", "v":0.8}, {"at":[12,14], "fx":"heartbeat", "v":0.8}, {"at":[12,19], "fx":"beep", "v":0.8}, {"at":[12,22], "fx":"beep", "v":0.8},
+    {"at":[13,0], "fx":"creak", "d":1.5, "v":0.5}, {"at":[13,4], "fx":"crowd", "d":1.5, "v":0.5},
+    {"at":[14,0], "fx":"birds", "d":4.0}, {"at":[14,8], "fx":"chime", "v":0.5}
+  ]
+}

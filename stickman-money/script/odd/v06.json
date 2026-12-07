@@ -1,0 +1,55 @@
+{
+  "title": "He Dug Holes in the Desert for 40 Years. Then a Forest Appeared.",
+  "speed": 1.08,
+  "lines": [
+    "In the 1980s, a farmer in Burkina Faso started digging holes in dead, rock-hard ground... in the dry season.",
+    "His neighbors thought he'd lost his mind.",
+    "Yacouba Sawadogo watched droughts turn his land into a crust.",
+    "Rain would hit the ground and simply run away.",
+    "Families were leaving.",
+    "So Yacouba revived an old trick called zaï.",
+    "Small pits, but he made them bigger and filled them with manure.",
+    "The manure attracted termites.",
+    "The termites tunneled through the hard soil.",
+    "And when the rain finally came, every pit caught water like a cup.",
+    "Seeds sprouted. Then trees.",
+    "Year after year, he kept digging.",
+    "And slowly a forest grew, around forty hectares, in a place where nothing grew.",
+    "The man they called crazy started teaching his method across the Sahel.",
+    "He didn't fight the desert. He just gave the rain somewhere to stay."
+  ],
+  "say": {
+    "In the 1980s,": "In the nineteen-eighties,",
+    "Yacouba Sawadogo watched droughts turn his land into a crust.": "Yah-koo-bah Sah-wah-doh-go watched droughts turn his land into a crust.",
+    "So Yacouba revived an old trick called zaï.": "So Yah-koo-bah revived an old trick called zah-ee."
+  },
+  "pause_after": {"0": 0.15, "1": 0.3, "3": 0.15, "4": 0.4, "6": 0.2, "8": 0.25, "9": 0.3, "10": 0.3, "11": 0.15, "12": 0.45, "13": 0.3},
+  "highlight": "1980s|holes|dry|season|mind|crust|run|away|leaving|zaï|bigger|manure|termites|tunneled|cup|trees|forest|forty|hectares|crazy|sahel|stay",
+  "cuts": [[0,0],[1,0],[2,0],[3,0],[4,0],[5,0],[7,0],[9,0],[10,0],[11,0],[12,0],[13,0],[14,0]],
+  "tag": [[0,10],[12,3]],
+  "music": [
+    {"at":[0,0], "kind":"pluck", "chords":["Am","G","Am","Em"], "bpm":92},
+    {"at":[2,0], "kind":"sad", "chords":["Am","F","Am","E"], "bpm":70},
+    {"at":[5,0], "kind":"groove", "chords":["Am","C","G","D"], "bpm":96},
+    {"at":[9,0], "kind":"warm", "chords":["C","G","Am","F"], "bpm":80},
+    {"at":[12,0], "kind":"airy", "chords":["F","C","G","Am"], "bpm":80, "hit":1},
+    {"at":[14,0], "kind":"warm", "chords":["F","G","C","C"], "bpm":72}
+  ],
+  "sfx": [
+    {"at":[0,0], "fx":"wind", "d":4.0, "v":0.8},
+    {"at":[0,9], "fx":"knock", "v":1.0}, {"at":[0,13], "fx":"knock", "v":1.0}, {"at":[0,16], "fx":"knock", "v":1.0},
+    {"at":[1,0], "fx":"crickets", "d":3.0, "v":0.8},
+    {"at":[2,0], "fx":"wind", "d":4.5, "v":1.0}, {"at":[2,8], "fx":"crackle", "d":1.2, "v":1.0},
+    {"at":[3,0], "fx":"rain", "d":3.5, "v":1.0}, {"at":[3,6], "fx":"water", "d":1.5, "v":0.9},
+    {"at":[4,0], "fx":"creak", "d":1.5, "v":0.7}, {"at":[4,0], "fx":"wind", "d":3.0},
+    {"at":[5,0], "fx":"thump", "v":0.7}, {"at":[5,3], "fx":"thump", "v":0.7}, {"at":[5,6], "fx":"thump", "v":0.7},
+    {"at":[6,0], "fx":"thump", "v":0.7}, {"at":[6,2], "fx":"thump", "v":0.7}, {"at":[6,7], "fx":"pop", "v":0.8}, {"at":[6,11], "fx":"pop", "v":1.0},
+    {"at":[7,0], "fx":"scratch", "d":1.5, "v":0.6}, {"at":[8,0], "fx":"scratch", "d":2.0, "v":0.7},
+    {"at":[9,0], "fx":"thunder", "d":2.5, "v":0.9}, {"at":[9,3], "fx":"rain", "d":4.0, "v":1.2}, {"at":[9,10], "fx":"drip", "v":1.0}, {"at":[9,12], "fx":"ping", "v":0.6},
+    {"at":[10,0], "fx":"pop"}, {"at":[10,1], "fx":"pop"}, {"at":[10,3], "fx":"pop", "v":1.2},
+    {"at":[11,0], "fx":"birds", "d":4.0}, {"at":[11,0], "fx":"step", "v":0.5}, {"at":[11,3], "fx":"step", "v":0.5},
+    {"at":[12,0], "fx":"birds", "d":6.0}, {"at":[12,0], "fx":"sweep", "d":2.0, "v":0.6},
+    {"at":[13,0], "fx":"crowd", "d":3.5, "v":0.5}, {"at":[13,8], "fx":"scribble", "d":0.8},
+    {"at":[14,0], "fx":"crickets", "d":5.0, "v":0.6}, {"at":[14,8], "fx":"drip", "v":1.2}
+  ]
+}
