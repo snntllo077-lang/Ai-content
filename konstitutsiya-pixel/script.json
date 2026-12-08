@@ -1,0 +1,60 @@
+{
+  "_note": "sp: S = Sardor (oq kiyim), B = Bexruzxon (to'q kiyim). text = ekrandagi subtitr; tts = ovoz uchun (raqamlar so'z bilan). emo = yuz ifodasi. pose = to'liq bo'yli poza.",
+  "scenes": [
+    {"id": "hovli", "title": "1-QISM · MAKTAB HOVLISI", "lines": [
+      {"sp": "S", "emo": "tabassum", "text": "Assalomu alaykum, Bexruzxon! Bugun nega bunchalik chiroyli kiyinib olding?"},
+      {"sp": "B", "emo": "kulgi", "text": "Vaalaykum assalom, Sardor! Bugun oddiy kun emas-da. Bugun 8-dekabr!", "tts": "Vaalaykum assalom, Sardor! Bugun oddiy kun emas-da. Bugun sakkizinchi dekabr!"},
+      {"sp": "S", "emo": "hayron", "text": "8-dekabr? Kimningdir tugʻilgan kunimi?", "tts": "Sakkizinchi dekabr? Kimningdir tug‘ilgan kunimi?"},
+      {"sp": "B", "emo": "qisish", "text": "Topding! Lekin bir odamning emas — butun xalqning bayrami. Bugun Konstitutsiya kuni!"},
+      {"sp": "S", "emo": "kulgi", "text": "Ha, rost-a! Unda yur, darsga kechikmaylik. Bugun huquq darsida aynan shu haqda gaplashamiz!"}
+    ]},
+    {"id": "sinf", "title": "2-QISM · SINFXONADA", "lines": [
+      {"sp": "B", "emo": "oddiy", "text": "Sardor, sen bilasanmi, Konstitutsiya oʻzi nima?"},
+      {"sp": "S", "emo": "tabassum", "text": "Albatta! Konstitutsiya — davlatimizning Asosiy qonuni. Boshqa barcha qonunlar unga mos boʻlishi shart."},
+      {"sp": "B", "emo": "tabassum", "text": "Xuddi uyning poydevoriga oʻxshaydi-da. Poydevor mustahkam boʻlsa, uy ham mustahkam turadi."},
+      {"sp": "S", "emo": "kulgi", "text": "Zoʻr oʻxshatish! Konstitutsiyamiz 1992-yil 8-dekabrda qabul qilingan.", "tts": "Zo‘r o‘xshatish! Konstitutsiyamiz bir ming to‘qqiz yuz to‘qson ikkinchi yil, sakkizinchi dekabrda qabul qilingan."},
+      {"sp": "B", "emo": "oddiy", "text": "2023-yil 30-aprelda esa butun xalq referendumda ovoz berib, uning yangi tahririni qabul qildi.", "tts": "Ikki ming yigirma uchinchi yil, o‘ttizinchi aprelda esa butun xalq referendumda ovoz berib, uning yangi tahririni qabul qildi."},
+      {"sp": "S", "emo": "oddiy", "text": "Yangi Konstitutsiya 155 ta moddadan iborat. Unda eng oliy qadriyat — inson, uning hayoti, erkinligi va qadr-qimmati ekani yozilgan.", "tts": "Yangi Konstitutsiya bir yuz ellik besh ta moddadan iborat. Unda eng oliy qadriyat — inson, uning hayoti, erkinligi va qadr-qimmati ekani yozilgan."},
+      {"sp": "B", "emo": "hayron", "text": "155 ta?! Hammasini yod olish kerakmi endi?", "tts": "Bir yuz ellik besh ta?! Hammasini yod olish kerakmi endi?"},
+      {"sp": "S", "emo": "kulgi", "text": "Yoʻq, oshna! Yod olish emas — tushunish va amal qilish kerak."}
+    ]},
+    {"id": "zakovat", "title": "3-QISM · MINI ZAKOVAT", "lines": [
+      {"sp": "B", "emo": "tabassum", "pose": "cool", "text": "Unda kichkina zakovat oʻynaymiz! Men savol beraman, sen javob berasan. Tayyormisan?"},
+      {"sp": "S", "emo": "oddiy", "text": "Tayyorman! Qani, boshla."},
+      {"sp": "B", "emo": "oddiy", "q": "1-SAVOL: Davlat tilimiz qaysi?", "text": "Birinchi savol: Oʻzbekiston Respublikasining davlat tili qaysi?"},
+      {"sp": "S", "emo": "tabassum", "ok": true, "text": "Oʻzbek tili! Bu Konstitutsiyada aniq yozib qoʻyilgan."},
+      {"sp": "B", "emo": "oddiy", "q": "2-SAVOL: Davlat ramzlarimiz qaysilar?", "text": "Toʻgʻri! Ikkinchi savol: davlatimizning ramzlari qaysilar?"},
+      {"sp": "S", "emo": "tabassum", "ok": true, "text": "Davlat bayrogʻi, Davlat gerbi va Davlat madhiyasi!"},
+      {"sp": "B", "emo": "oddiy", "q": "3-SAVOL: Taʼlim olish huquqi kimga tegishli?", "text": "Barakalla! Endi qiyinrogʻi: taʼlim olish huquqi kimga tegishli?"},
+      {"sp": "S", "emo": "kulgi", "ok": true, "text": "Har bir insonga! Bu — hammamizning huquqimiz."},
+      {"sp": "B", "emo": "hayron", "text": "Uchala savolga ham toʻgʻri javob! Sen haqiqiy zakovatchisan!"},
+      {"sp": "S", "emo": "til", "q": "SARDORNING SAVOLI: Yangi Konstitutsiya qachon kuchga kirgan?", "text": "Endi navbat menda! Bexruzxon, yangi Konstitutsiya qachon kuchga kirgan?"},
+      {"sp": "B", "emo": "xafa", "text": "Ee... Bir oʻylab koʻray-chi..."},
+      {"sp": "B", "emo": "kulgi", "ok": true, "text": "2023-yil 1-may! Toʻgʻrimi?", "tts": "Ikki ming yigirma uchinchi yil, birinchi may! To‘g‘rimi?"},
+      {"sp": "S", "emo": "tabassum", "pose": "thumbs", "text": "Mutlaqo toʻgʻri! Durang — ikkovimiz ham gʻolib!"}
+    ]},
+    {"id": "huquq", "title": "4-QISM · HUQUQ VA BURCH", "lines": [
+      {"sp": "B", "emo": "oddiy", "text": "Sardor, Konstitutsiya faqat kattalar uchunmi? Biz bolalarga ham tegishlimi?"},
+      {"sp": "S", "emo": "tabassum", "text": "Albatta tegishli! Bolalarning huquqlari davlat himoyasida. Bilim olish, sogʻlom oʻsish, tinch hayot — bularning barchasi bizning haqqimiz."},
+      {"sp": "B", "emo": "qisish", "text": "Huquq bor joyda burch ham bor-ku, toʻgʻrimi?"},
+      {"sp": "S", "emo": "oddiy", "text": "Ha! Qonunlarga rioya qilish, tabiatni asrash, tarixiy merosni avaylash — bular ham bizning burchimiz."},
+      {"sp": "B", "emo": "tabassum", "text": "Yana ota-onani hurmat qilish ham! Kattalarni hurmat qilish — bizning qonimizda bor."},
+      {"sp": "S", "emo": "kulgi", "text": "Toʻgʻri aytding. Yaxshi farzand, yaxshi oʻquvchi boʻlish — Vatanga eng katta sovgʻa!"}
+    ]},
+    {"id": "choy", "title": "5-QISM · BIR PIYOLA CHOY USTIDA", "lines": [
+      {"sp": "B", "emo": "tabassum", "text": "Kel, bir piyola choy ichib olaylik. Choy bilan suhbat yanada shirin boʻladi."},
+      {"sp": "S", "emo": "oddiy", "text": "Bilasanmi, men katta boʻlsam huquqshunos boʻlaman."},
+      {"sp": "B", "emo": "hayron", "text": "Huquqshunos? Nega aynan huquqshunos?"},
+      {"sp": "S", "emo": "tabassum", "text": "Chunki qonun oldida hamma teng. Men har bir insonning haqini himoya qilmoqchiman."},
+      {"sp": "B", "emo": "qisish", "pose": "cool", "text": "Unda men sen bilan birga ishlaydigan eng zoʻr advokat boʻlaman!"},
+      {"sp": "S", "emo": "kulgi", "text": "Kelishdik! Ikkovimiz zoʻr jamoa boʻlamiz!"}
+    ]},
+    {"id": "niyat", "title": "6-QISM · EZGU NIYAT", "lines": [
+      {"sp": "B", "emo": "oddiy", "text": "Keling, bugungi bayram kuni hammamiz bir ezgu niyat qilaylik."},
+      {"sp": "S", "emo": "oddiy", "pose": "pray", "text": "Yurtimiz doimo tinch, osmonimiz doimo musaffo boʻlsin."},
+      {"sp": "B", "emo": "oddiy", "pose": "pray", "text": "Konstitutsiyamiz har bir xonadonga baxt, har bir yurakka ishonch olib kirsin. Omin!"},
+      {"sp": "S", "emo": "kulgi", "pose": "thumbs", "text": "Konstitutsiya kuni muborak boʻlsin, aziz doʻstlar!"},
+      {"sp": "B", "emo": "kulgi", "pose": "peace", "text": "Bayramingiz qutlugʻ boʻlsin!"}
+    ]}
+  ]
+}
