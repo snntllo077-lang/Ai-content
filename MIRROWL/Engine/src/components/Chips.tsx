@@ -26,7 +26,7 @@ const Chip: React.FC<{ text: string; size: number; tone: 'source' | 'label' }> =
   >
     {tone === 'source' && <span style={{ color: C.goldAntique }}>Source</span>}
     {tone === 'source' && <span style={{ width: 4, height: 4, borderRadius: 2, background: C.goldAntique }} />}
-    <span>{text}</span>
+    <span>{tone === 'source' ? text.replace(/^\s*source\s*[·:|-]\s*/i, '') : text}</span>
   </div>
 );
 

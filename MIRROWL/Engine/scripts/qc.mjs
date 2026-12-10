@@ -31,6 +31,9 @@ if (fs.existsSync(rep)) {
 
 // 2. sources: any scene stating numbers or quotes needs a source chip
 for (const sc of sb.scenes) {
+  const chipText = (sc.source || '').replace(/^\s*source\s*[·:|-]\s*/i, '');
+  if (chipText.length > 26) add('WARN', `chip ${sc.id}`, `source chip "${chipText}" is ${chipText.length} chars: over 26 it is cut off with an ellipsis on Shorts`);
+  if ((sc.label || '').length > 46) add('WARN', `chip ${sc.id}`, `label "${sc.label}" is ${sc.label.length} chars: may be cut off`);
   const text = `${sc.narration ?? ''} ${sc.text?.value ?? ''}`;
   const needs = /\d/.test(text.replace(/\[[A-Z]+\d+\]/g, '')) || /["“”]/.test(text) || sc.text?.kind === 'number' || sc.text?.kind === 'quote';
   if (needs && !sc.source) add('FAIL', `source ${sc.id}`, 'number/quote on screen or in narration without `source`');

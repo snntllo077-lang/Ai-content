@@ -62,7 +62,7 @@ export const Captions: React.FC<{ chunks: Chunk[]; t: number; format: Format }> 
           right: 0,
           top: y - size * 2.6,
           height: size * 4.2,
-          background: 'radial-gradient(ellipse 70% 50% at 50% 50%, rgba(5,5,5,0.55) 0%, rgba(5,5,5,0.25) 55%, transparent 100%)',
+          background: 'radial-gradient(ellipse 70% 50% at 50% 50%, rgba(5,5,5,0.62) 0%, rgba(5,5,5,0.3) 55%, transparent 100%)',
           opacity: op,
         }}
       />
@@ -86,7 +86,9 @@ export const Captions: React.FC<{ chunks: Chunk[]; t: number; format: Format }> 
         {c.words.map((w, i) => {
           const spoken = t >= w.t0 - 0.03;
           return (
-            <span key={i} style={{ color: w.gold ? C.goldWarm : C.ivory, opacity: spoken ? 1 : 0.55 }}>
+            // upcoming words: translucent colour, not opacity, so the dark shadow stays at full strength
+            // and they still read on bright plates
+            <span key={i} style={{ color: spoken ? (w.gold ? C.goldWarm : C.ivory) : w.gold ? 'rgba(212,175,106,0.6)' : 'rgba(232,227,216,0.6)' }}>
               {w.w}
               {i < c.words.length - 1 ? ' ' : ''}
             </span>

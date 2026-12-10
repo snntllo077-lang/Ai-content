@@ -25,7 +25,7 @@ Working example: `Projects/channel-trailer/storyboard.json`. Blank start: `Templ
 | `duration` | seconds | only for scenes without narration |
 | `visual` | object | see below |
 | `text` | `{kind, value, sub?}` | `title` · `kicker` · `number` · `quote`. Max one per scene. |
-| `source` | string | **SOURCE chip**. Required (QC) whenever narration/text has a number or a quote. |
+| `source` | string | **SOURCE chip**. Required (QC) whenever narration/text has a number or a quote. Write only the source (`Federal Reserve History`): the engine adds the `SOURCE ·` prefix. Max 26 characters on Shorts (longer is cut off; QC warns). |
 | `label` | string | provenance chip: `ARCHIVAL · NYSE, 1930`, `ILLUSTRATION`, `AI RECONSTRUCTION` |
 | `keywords` | string[] | caption words set in gold (one per chunk max) |
 | `transition` | `cut` \| `fade` \| `mirror` \| `sweep` | into this scene. `mirror` = signature (max 2 per Short). |

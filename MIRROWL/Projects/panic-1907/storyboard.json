@@ -25,7 +25,7 @@
         ]
       },
       "label": "ARCHIVAL · J.P. MORGAN, 1903",
-      "source": "SOURCE · HISTORY.com",
+      "source": "HISTORY.com",
       "keywords": [
         "pay",
         "1907"
@@ -56,7 +56,7 @@
         "grade": "mono"
       },
       "label": "ARCHIVAL · CURB MARKET, NYC, 1907",
-      "source": "SOURCE · Federal Reserve History",
+      "source": "Federal Reserve History",
       "keywords": [
         "copper",
         "panic"
@@ -88,7 +88,7 @@
         "value": "$8M",
         "sub": "withdrawn in about three hours"
       },
-      "source": "SOURCE · Boston Fed · Federal Reserve History",
+      "source": "Boston Fed · Fed History",
       "keywords": [
         "$8"
       ],
@@ -114,7 +114,7 @@
         ]
       },
       "label": "ARCHIVAL · KNICKERBOCKER TRUST, 1905",
-      "source": "SOURCE · Boston Fed",
+      "source": "Boston Fed",
       "keywords": [
         "doors"
       ],
@@ -135,7 +135,7 @@
         "kind": "title",
         "value": "No central bank."
       },
-      "source": "SOURCE · HISTORY.com",
+      "source": "HISTORY.com",
       "keywords": [
         "central"
       ],
@@ -155,7 +155,7 @@
         ]
       },
       "label": "ARCHIVAL · J.P. MORGAN, 1903",
-      "source": "SOURCE · HISTORY.com",
+      "source": "HISTORY.com",
       "keywords": [
         "Morgan."
       ],
@@ -183,7 +183,7 @@
         ]
       },
       "label": "ARCHIVAL · MORGAN'S LIBRARY, 1908",
-      "source": "SOURCE · HISTORY.com / The Morgan Library",
+      "source": "HISTORY.com",
       "keywords": [
         "library."
       ],
@@ -205,7 +205,7 @@
         "grade": "nightGold"
       },
       "label": "TODAY · THE MORGAN LIBRARY",
-      "source": "SOURCE · HISTORY.com / The Morgan Library",
+      "source": "HISTORY.com",
       "keywords": [
         "locks"
       ],
@@ -227,7 +227,7 @@
         "value": "$25M",
         "sub": "to rescue the weaker trusts"
       },
-      "source": "SOURCE · Boston Fed",
+      "source": "Boston Fed",
       "keywords": [
         "$25"
       ],
@@ -248,7 +248,7 @@
         ]
       },
       "label": "ARCHIVAL · J.P. MORGAN, 1903",
-      "source": "SOURCE · Boston Fed",
+      "source": "Boston Fed",
       "keywords": [
         "night."
       ],
@@ -266,14 +266,15 @@
         "focus": [
           0.5,
           0.42
-        ]
+        ],
+        "grade": "nightGold"
       },
       "label": "ARCHIVAL · FEDERAL RESERVE BOARD (UNDATED)",
       "text": {
         "kind": "kicker",
         "value": "DECEMBER 1913"
       },
-      "source": "SOURCE · HISTORY.com",
+      "source": "HISTORY.com",
       "keywords": [
         "Reserve"
       ],
