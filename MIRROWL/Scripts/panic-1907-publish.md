@@ -28,7 +28,14 @@ In 1907, with no central bank, J.P. Morgan kept New York's bankers in his librar
 [C3, C4, C5, C8] Ellen Sheng, "The Financial Panic That Led to the Start of the Federal Reserve", HISTORY.com, A&E Television Networks, 2025 (updated 2026). https://www.history.com/articles/federal-reserve-bank-origins-history
 Note: the locked doors are stated by The Morgan Library & Museum's director (via HISTORY.com); the Boston Fed booklet says "according to some accounts". The famous "key in his pocket" detail is left out: we could not verify it at the source.
 
-{{MEDIA_CREDITS}}
+🖼 MEDIA CREDITS
+• Edward Steichen - Photographic portrait of Pierpont Morgan (1837-1913) (1903), Edward Steichen / Wikimedia Commons (Public domain). https://commons.wikimedia.org/wiki/File:Edward_Steichen_-_Photographic_portrait_of_Pierpont_Morgan_(1837-1913).jpg
+• J.P. Morgan's private library, New York, N.Y. (c. between 1908 and 1915), Detroit Publishing Co., copyright claimant, Detroit Publishing Co., publisher, Library of Congress, Prints & Photographs Division. https://www.loc.gov/item/2016814567/
+• Knickerbocker Trust Company, N.Y. City (1905), Library of Congress, Prints & Photographs Division. https://www.loc.gov/item/2025672286/
+• Knickerbocker Trust Co., exterior view, New York LCCN2014680464, Bain News Service, publisher / Wikimedia Commons (Public domain). https://commons.wikimedia.org/wiki/File:Knickerbocker_Trust_Co.,_exterior_view,_New_York_LCCN2014680464.jpg
+• Brokers signalling, curb market, New York City (between ca. 1907 and 1920), Library of Congress, Prints & Photographs Division. https://www.loc.gov/item/93508733/
+• East Room of the Morgan Library & Museum (2026-03-25), JLukz / Wikimedia Commons (CC0). https://commons.wikimedia.org/wiki/File:East_Room_of_the_Morgan_Library_%26_Museum.jpg
+• FEDERAL RESERVE BOARD (between 1905 and 1945), Harris & Ewing, photographer, Library of Congress, Prints & Photographs Division. https://www.loc.gov/item/2016858946/
 
 🎵 Music: original score (MIRROWL)
 🎙 Narration: synthetic voice (Qwen3-TTS, Apache-2.0)
