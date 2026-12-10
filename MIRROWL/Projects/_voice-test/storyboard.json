@@ -1,0 +1,26 @@
+{
+  "slug": "_voice-test",
+  "format": "short",
+  "voice": {
+    "id": "am_michael",
+    "speed": 1.0,
+    "leadIn": 0.25
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "narration": "Look closer. Every story you think you know has a second side.",
+      "pauseAfter": 0.4
+    },
+    {
+      "id": "body",
+      "narration": "Most people never see it, because nobody shows them where to look.",
+      "pauseAfter": 0.4
+    },
+    {
+      "id": "end",
+      "narration": "This is MIRROWL. Stay curious. Think deeper. Know more.",
+      "pauseAfter": 0.6
+    }
+  ]
+}

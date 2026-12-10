@@ -1,0 +1,167 @@
+{
+  "slug": "channel-trailer",
+  "title": "MIRROWL — channel trailer (pipeline test)",
+  "format": "short",
+  "voice": {
+    "id": "am_michael",
+    "speed": 0.95,
+    "leadIn": 0.35
+  },
+  "captions": true,
+  "endCard": true,
+  "scenes": [
+    {
+      "id": "hook",
+      "narration": "Every story you think you know has a second side.",
+      "pauseAfter": 0.35,
+      "visual": {
+        "type": "image",
+        "src": "apollo.jpg",
+        "origin": "archival",
+        "move": "pushIn",
+        "focus": [
+          0.5,
+          0.38
+        ]
+      },
+      "label": "ARCHIVAL · ROMAN, 1st C.",
+      "keywords": [
+        "second"
+      ],
+      "transition": "cut",
+      "sfx": [
+        "hit"
+      ],
+      "shot": {
+        "angle": "frontal close-up on the face",
+        "movement": "slow push-in to the smile",
+        "lighting": "museum key light, graded Night Gold",
+        "aiPrompt": "n/a (archival)"
+      }
+    },
+    {
+      "id": "room",
+      "narration": "Behind every deal, there is a room most people never see.",
+      "pauseAfter": 0.3,
+      "visual": {
+        "type": "image",
+        "src": "nyse.jpg",
+        "origin": "archival",
+        "move": "pushIn",
+        "focus": [
+          0.52,
+          0.42
+        ],
+        "grade": "mono"
+      },
+      "label": "ARCHIVAL · NYSE, 1930",
+      "keywords": [
+        "room"
+      ],
+      "transition": "cut",
+      "shot": {
+        "angle": "wide interior",
+        "movement": "push-in towards the board",
+        "lighting": "flat archival, warm mono tone"
+      }
+    },
+    {
+      "id": "crowd",
+      "narration": "Behind every rush, a crowd that never asked why.",
+      "pauseAfter": 0.3,
+      "visual": {
+        "type": "image",
+        "src": "curb.jpg",
+        "origin": "archival",
+        "move": "panRight",
+        "focus": [
+          0.5,
+          0.7
+        ],
+        "grade": "mono"
+      },
+      "label": "ARCHIVAL · NEW YORK, 1907",
+      "keywords": [
+        "why"
+      ],
+      "transition": "cut",
+      "shot": {
+        "angle": "high angle on the crowd",
+        "movement": "lateral pan across the hats",
+        "lighting": "daylight archival, warm mono tone"
+      }
+    },
+    {
+      "id": "face",
+      "narration": "And behind every face, a motive.",
+      "pauseAfter": 0.45,
+      "visual": {
+        "type": "image",
+        "src": "elder.jpg",
+        "origin": "archival",
+        "move": "pullOut",
+        "focus": [
+          0.5,
+          0.38
+        ]
+      },
+      "label": "ARCHIVAL · ROMAN, 40–20 BCE",
+      "keywords": [
+        "motive"
+      ],
+      "transition": "cut",
+      "shot": {
+        "angle": "frontal close-up",
+        "movement": "slow pull-out",
+        "lighting": "museum key light, graded Night Gold"
+      }
+    },
+    {
+      "id": "mirror",
+      "narration": "MIRROWL shows you the other side.",
+      "pauseAfter": 0.35,
+      "visual": {
+        "type": "split",
+        "src": "elder.jpg",
+        "origin": "archival",
+        "focus": [
+          0.5,
+          0.38
+        ]
+      },
+      "keywords": [
+        "other"
+      ],
+      "transition": "mirror",
+      "sfx": [
+        "hit"
+      ],
+      "shot": {
+        "movement": "mirror wipe out of the face, then the same face split gold | silver",
+        "notes": "brand metaphor: two sides of one face"
+      },
+      "label": "ARCHIVAL · ROMAN, 40–20 BCE"
+    },
+    {
+      "id": "promise",
+      "narration": "Real stories. Real sources. In every video.",
+      "pauseAfter": 0.6,
+      "visual": {
+        "type": "type",
+        "bg": "nyse.jpg"
+      },
+      "text": {
+        "kind": "title",
+        "value": "Every claim, sourced.",
+        "sub": "Sources in the description"
+      },
+      "keywords": [
+        "sources"
+      ],
+      "transition": "sweep",
+      "sfx": [
+        "shimmer"
+      ]
+    }
+  ]
+}

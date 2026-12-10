@@ -1,0 +1,22 @@
+# environment (rebuilt by setup.sh)
+.venv/
+.models/
+Engine/node_modules/
+Engine/out/
+Engine/public/
+Engine/src/generated/
+
+# regenerable media
+Audio/sfx/*.wav
+Audio/voice/samples/*.wav
+Projects/*/audio/*.wav
+Projects/*/qc/
+Projects/*/assets/*
+!Projects/*/assets/CREDITS.json
+
+# large renders: delivered directly, not versioned (brand stings are kept)
+Final_Exports/*
+!Final_Exports/brand/
+
+# python bytecode
+__pycache__/

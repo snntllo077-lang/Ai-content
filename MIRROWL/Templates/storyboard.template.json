@@ -1,0 +1,41 @@
+{
+  "slug": "my-topic",
+  "title": "Working title",
+  "format": "short",
+  "voice": { "id": "am_michael", "speed": 0.95, "leadIn": 0.3 },
+  "scenes": [
+    {
+      "id": "hook",
+      "narration": "One sentence that makes it impossible not to keep watching. [C1]",
+      "visual": { "type": "image", "src": "hero.jpg", "origin": "archival", "move": "pushIn", "focus": [0.5, 0.4] },
+      "source": "Publisher, Title (Year)",
+      "label": "ARCHIVAL · PLACE, YEAR",
+      "keywords": ["impossible"],
+      "transition": "cut",
+      "sfx": ["hit"],
+      "shot": { "angle": "", "movement": "", "lighting": "", "aiPrompt": "", "notes": "" }
+    },
+    {
+      "id": "number",
+      "narration": "The figure that changes everything. [C2]",
+      "visual": { "type": "type", "bg": "hero.jpg" },
+      "text": { "kind": "number", "value": "$0.0B", "sub": "what it means" },
+      "source": "Publisher, Title (Year)",
+      "transition": "sweep"
+    },
+    {
+      "id": "reveal",
+      "narration": "The other side of the story.",
+      "visual": { "type": "split", "src": "hero.jpg", "origin": "archival" },
+      "transition": "mirror",
+      "sfx": ["hit"]
+    },
+    {
+      "id": "ending",
+      "narration": "A line that reframes the hook.",
+      "visual": { "type": "image", "src": "closing.jpg", "origin": "archival", "move": "pullOut" },
+      "transition": "fade",
+      "pauseAfter": 0.6
+    }
+  ]
+}

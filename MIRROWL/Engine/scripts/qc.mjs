@@ -1,0 +1,78 @@
+// Automated QC gate for one project (Templates/QC_CHECKLIST.md, automated part).
+//   node scripts/qc.mjs ../Projects/<slug>
+// Exit code 1 if any check FAILS (WARN does not fail).
+import fs from 'node:fs';
+import path from 'node:path';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+
+const ENGINE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const proj = path.resolve(process.argv[2] ?? '');
+const sb = JSON.parse(fs.readFileSync(path.join(proj, 'storyboard.json'), 'utf8'));
+const fmt = sb.format ?? 'short';
+const results = [];
+const add = (status, check, detail = '') => results.push({ status, check, detail });
+
+// 1. narration: Whisper heard what the script says
+const rep = path.join(proj, 'qc/narration_report.txt');
+if (fs.existsSync(rep)) {
+  const lines = fs.readFileSync(rep, 'utf8').split('\n');
+  for (const l of lines) {
+    const m = l.match(/^(\S+)\s+[\d.]+s\s+match\s+([\d.]+)%/);
+    if (m && +m[2] < 95) add('WARN', `narration ${m[1]}`, `${m[2]}% matched; listen to this scene`);
+  }
+  const miss = lines.filter((l) => l.includes('NOT HEARD'));
+  if (!miss.length) add('PASS', 'narration', 'every script word heard');
+  else miss.forEach((l) => add('WARN', 'narration', l.trim()));
+} else add('FAIL', 'narration', 'no qc/narration_report.txt (run narrate.py)');
+
+// 2. sources: any scene stating numbers or quotes needs a source chip
+for (const sc of sb.scenes) {
+  const text = `${sc.narration ?? ''} ${sc.text?.value ?? ''}`;
+  const needs = /\d/.test(text.replace(/\[C\d+\]/g, '')) || /["“”]/.test(text) || sc.text?.kind === 'number' || sc.text?.kind === 'quote';
+  if (needs && !sc.source) add('FAIL', `source ${sc.id}`, 'number/quote on screen or in narration without `source`');
+}
+if (!results.some((r) => r.check.startsWith('source'))) add('PASS', 'sources', 'every number/quote scene has a source');
+
+// 3. media licences
+const credits = fs.existsSync(path.join(proj, 'assets/CREDITS.json')) ? JSON.parse(fs.readFileSync(path.join(proj, 'assets/CREDITS.json'), 'utf8')) : [];
+const own = new Set(sb.ownAssets ?? []);
+for (const sc of sb.scenes) {
+  const src = sc.visual?.src;
+  if (!src) continue;
+  if (!fs.existsSync(path.join(proj, 'assets', src))) add('FAIL', `asset ${sc.id}`, `missing assets/${src}`);
+  else if (!credits.some((c) => c.file === src) && !own.has(src) && sc.visual?.origin !== 'ai') add('FAIL', `licence ${sc.id}`, `${src} has no CREDITS.json entry`);
+  const c = credits.find((x) => x.file === src);
+  if (c && /CREDIT REQUIRED/.test(c.credit)) add('WARN', `credit ${sc.id}`, `${src}: CC-BY/SA, credit must appear in description`);
+  if (sc.visual?.origin === 'ai' && !/AI RECONSTRUCTION|ILLUSTRATION/.test(sc.label ?? '')) add('FAIL', `label ${sc.id}`, 'AI-generated shot without ILLUSTRATION / AI RECONSTRUCTION label');
+}
+if (!results.some((r) => /^(asset|licence|label)/.test(r.check) && r.status === 'FAIL')) add('PASS', 'media', 'every asset present, licensed and labelled');
+
+// 4. final file: specs, loudness, flashes
+const final = path.resolve(ENGINE, '../Final_Exports', sb.slug, `${sb.slug}-${fmt}.mp4`);
+if (fs.existsSync(final)) {
+  const pr = spawnSync('ffprobe', ['-v', 'error', '-show_entries', 'stream=codec_type,codec_name,width,height,r_frame_rate,pix_fmt,color_range,sample_rate', '-of', 'json', final], { encoding: 'utf8' });
+  const st = JSON.parse(pr.stdout).streams;
+  const v = st.find((s) => s.codec_type === 'video');
+  const a = st.find((s) => s.codec_type === 'audio');
+  const want = fmt === 'short' ? [1080, 1920] : [1920, 1080];
+  const okV = v && v.width === want[0] && v.height === want[1] && v.codec_name === 'h264' && v.pix_fmt === 'yuv420p' && v.r_frame_rate === '30/1';
+  add(okV ? 'PASS' : 'FAIL', 'video spec', v ? `${v.codec_name} ${v.width}x${v.height} ${v.r_frame_rate} ${v.pix_fmt} ${v.color_range ?? ''}` : 'no video stream');
+  add(a && a.sample_rate === '48000' ? 'PASS' : 'FAIL', 'audio spec', a ? `${a.codec_name} ${a.sample_rate} Hz` : 'no audio stream');
+  const eb = spawnSync('ffmpeg', ['-hide_banner', '-nostats', '-i', final, '-af', 'ebur128=peak=true', '-f', 'null', '-'], { encoding: 'utf8' }).stderr;
+  const I = +(eb.match(/I:\s+(-?[\d.]+) LUFS/g)?.pop().match(/-?[\d.]+/)[0]);
+  const TP = +(eb.match(/Peak:\s+(-?[\d.]+) dBFS/g)?.pop().match(/-?[\d.]+/)[0]);
+  add(Math.abs(I + 14) <= 1 ? 'PASS' : 'FAIL', 'loudness', `${I} LUFS (target -14 ±1)`);
+  add(TP <= -1 ? 'PASS' : 'FAIL', 'true peak', `${TP} dBTP (max -1)`);
+  const fl = spawnSync('node', [path.join(ENGINE, 'scripts/flash-check.mjs'), final], { encoding: 'utf8' });
+  add(fl.status === 0 ? 'PASS' : 'FAIL', 'flashes', fl.stdout.trim().split('\n')[0]);
+} else add('FAIL', 'final file', `not rendered: ${path.relative(path.resolve(ENGINE, '..'), final)}`);
+
+const icon = { PASS: '✔', WARN: '!', FAIL: '✘' };
+const report = results.map((r) => `${icon[r.status]} ${r.status.padEnd(4)} ${r.check.padEnd(22)} ${r.detail}`).join('\n');
+fs.mkdirSync(path.join(proj, 'qc'), { recursive: true });
+fs.writeFileSync(path.join(proj, 'qc/qc_report.txt'), report + '\n');
+console.log(report);
+const fails = results.filter((r) => r.status === 'FAIL').length;
+console.log(fails ? `\n${fails} FAIL - fix before publishing` : '\nQC passed (review WARN lines and do the human checklist)');
+process.exit(fails ? 1 : 0);

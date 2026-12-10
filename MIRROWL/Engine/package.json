@@ -1,0 +1,35 @@
+{
+  "name": "mirrowl-engine",
+  "version": "0.1.0",
+  "private": true,
+  "description": "MIRROWL video engine: Remotion compositions driven by Projects/<slug>/storyboard.json",
+  "scripts": {
+    "prepare-assets": "node scripts/prepare.mjs",
+    "studio": "node scripts/prepare.mjs && remotion studio src/index.ts",
+    "typecheck": "node scripts/prepare.mjs && tsc --noEmit",
+    "render:sting": "node scripts/prepare.mjs && remotion render src/index.ts Sting-16x9 ../Final_Exports/brand/mirrowl-sting-16x9.mp4 --codec=h264 --crf=16 --pixel-format=yuv420p --color-space=bt709 && remotion render src/index.ts Sting-9x16 ../Final_Exports/brand/mirrowl-sting-9x16.mp4 --codec=h264 --crf=16 --pixel-format=yuv420p --color-space=bt709",
+    "render": "node scripts/render.mjs",
+    "narrate": "../.venv/bin/python -I scripts/narrate.py",
+    "sound": "../.venv/bin/python -I scripts/sound.py project",
+    "qc": "node scripts/qc.mjs",
+    "stills": "node scripts/stills.mjs",
+    "archive": "../.venv/bin/python -I scripts/fetch_archive.py",
+    "flash-check": "node scripts/flash-check.mjs"
+  },
+  "dependencies": {
+    "@remotion/bundler": "4.0.545",
+    "@remotion/cli": "4.0.545",
+    "@remotion/fonts": "4.0.545",
+    "@remotion/renderer": "4.0.545",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.545"
+  },
+  "devDependencies": {
+    "@fontsource/cormorant-garamond": "5.1.0",
+    "@fontsource/montserrat": "5.1.0",
+    "@types/react": "18.3.12",
+    "tsx": "^4.19.2",
+    "typescript": "5.6.3"
+  }
+}

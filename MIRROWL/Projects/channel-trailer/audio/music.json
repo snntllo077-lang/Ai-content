@@ -1,0 +1,11 @@
+{
+ "key": "G minor",
+ "progression": [
+  "0m",
+  "3M",
+  "8M",
+  "5m"
+ ],
+ "bar_s": 8.0,
+ "pulse": true
+}

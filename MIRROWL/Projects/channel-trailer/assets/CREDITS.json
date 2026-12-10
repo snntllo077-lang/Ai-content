@@ -1,0 +1,46 @@
+[
+ {
+  "file": "apollo.jpg",
+  "source": "met",
+  "id": "255057",
+  "title": "Marble head of Apollo",
+  "creator": "Roman",
+  "date": "ca. 27 BCE–68 CE",
+  "licence": "CC0",
+  "url": "https://www.metmuseum.org/art/collection/search/255057",
+  "credit": "The Metropolitan Museum of Art (CC0)"
+ },
+ {
+  "file": "elder.jpg",
+  "source": "met",
+  "id": "257433",
+  "title": "Marble head of an elderly woman",
+  "creator": "Roman",
+  "date": "ca. 40–20 BCE",
+  "licence": "CC0",
+  "url": "https://www.metmuseum.org/art/collection/search/257433",
+  "credit": "The Metropolitan Museum of Art (CC0)"
+ },
+ {
+  "file": "curb.jpg",
+  "source": "loc",
+  "id": "93508733",
+  "title": "Brokers signalling, curb market, New York City",
+  "creator": "",
+  "date": "1907-01-01",
+  "licence": "No known restrictions",
+  "url": "https://www.loc.gov/item/93508733/",
+  "credit": "Library of Congress, Prints & Photographs Division"
+ },
+ {
+  "file": "nyse.jpg",
+  "source": "loc",
+  "id": "00650324",
+  "title": "New York Stock Exchange",
+  "creator": "Underhill, Irving, -1960, photographer",
+  "date": "1930",
+  "licence": "No known restrictions",
+  "url": "https://www.loc.gov/item/00650324/",
+  "credit": "Library of Congress, Prints & Photographs Division"
+ }
+]

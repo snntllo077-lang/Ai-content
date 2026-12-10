@@ -1,0 +1,15 @@
+{
+  "source": "source/youtube-banner-2560x1440.png",
+  "owl": {
+    "w": 337,
+    "h": 365,
+    "seamX": 168,
+    "seamRatio": 0.4985
+  },
+  "wordmark": {
+    "w": 945,
+    "h": 139,
+    "splitX": 500
+  },
+  "note": "Pixel-exact cut-outs. Native size is the maximum clean display size; do not upscale more than 1.25x."
+}
