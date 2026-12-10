@@ -67,8 +67,10 @@ MIRROWL — Look closer.
 - **Altered or synthetic content:** No. The narrator is a stock synthetic voice, not a real person's likeness, and every image is real archival or NASA material. YouTube asks for the label on realistic content that could be mistaken for real people, places or events (help page "Disclosing use of GenAI content", checked 2026-12-10). The description says the narration is synthetic anyway.
 - **Title A/B:** if Studio offers "Test & compare" for this upload, run title 1 against title 2.
 
-## Tags (disambiguation only)
-Hubble Space Telescope, Hubble mirror flaw, spherical aberration, Hubble 1990, STS-31, Servicing Mission 1, STS-61, COSTAR, WFPC2, Allen Report, Perkin-Elmer, null corrector, M100 before and after, NASA history, MIRROWL
+## Tags (upload this)
+Hubble, Hubble Space Telescope, Hubble mirror flaw, spherical aberration, NASA, space history, MIRROWL
+
+Extended list (optional): Hubble Space Telescope, Hubble mirror flaw, spherical aberration, Hubble 1990, STS-31, Servicing Mission 1, STS-61, COSTAR, WFPC2, Allen Report, Perkin-Elmer, null corrector, M100 before and after, NASA history, MIRROWL
 
 ## Query test
 | Query a person types | In title? | In first 2 description lines? |

@@ -65,8 +65,10 @@ MIRROWL — Look closer.
 - **Altered or synthetic content:** No. The narrator is a stock synthetic voice, not a real person's likeness, and every image is real archival or NASA material. YouTube asks for the label on realistic content that could be mistaken for real people, places or events (help page "Disclosing use of GenAI content", checked 2026-12-10). The description says the narration is synthetic anyway.
 - **Title A/B:** if Studio offers "Test & compare" for this upload, run title 1 against title 2.
 
-## Tags (disambiguation only)
-Panic of 1907, J.P. Morgan, JP Morgan, Pierpont Morgan, Knickerbocker Trust, Federal Reserve history, Federal Reserve Act 1913, bank run, financial crisis history, Wall Street history, Morgan Library, central bank, MIRROWL
+## Tags (upload this)
+Panic of 1907, JP Morgan, J.P. Morgan, Federal Reserve, bank run, Wall Street history, financial crisis, MIRROWL
+
+Extended list (optional): Panic of 1907, J.P. Morgan, JP Morgan, Pierpont Morgan, Knickerbocker Trust, Federal Reserve history, Federal Reserve Act 1913, bank run, financial crisis history, Wall Street history, Morgan Library, central bank, MIRROWL
 
 ## Query test
 | Query a person types | In title? | In first 2 description lines? |

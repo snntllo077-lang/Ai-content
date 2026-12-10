@@ -48,5 +48,7 @@ Look closer.
 - **Subtitles:** upload `captions.srt` from `Final_Exports/channel-trailer/` as English.
 - **Altered or synthetic content:** No (stock synthetic narrator, real museum and Library of Congress images; see the note in `hubble-mirror-publish.md`).
 
-## Tags (disambiguation only)
-MIRROWL, history documentary, history shorts, true stories, primary sources, Wall Street history, space history, documentary shorts
+## Tags (upload this)
+MIRROWL, history documentary, true stories, documentary shorts, history
+
+Extended list (optional): MIRROWL, history documentary, history shorts, true stories, primary sources, Wall Street history, space history, documentary shorts

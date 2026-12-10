@@ -65,8 +65,10 @@ MIRROWL — Look closer.
 - **Altered or synthetic content:** Yes (the conservative choice). The Mars limb at 0:36–0:46 is a computer render built from real Viking data, and it looks photographic. It's labelled ILLUSTRATION on screen. YouTube asks for the label on realistic content that could be taken for real footage of a place or event (help page "Disclosing use of GenAI content", checked 2026-12-10). For a non-sensitive topic the label appears in the expanded description, so it costs nothing and fits the channel's sourcing promise.
 - **Title A/B:** if Studio offers "Test & compare", run title 1 against title 2.
 
-## Tags (disambiguation only)
-Mars Climate Orbiter, Mars Climate Orbiter 1999, NASA metric mistake, metric vs imperial, unit conversion error, pound-force newton, newton-seconds, Mishap Investigation Board, JPL, Mars Surveyor 98, NASA history, space history, engineering failure, software error, MIRROWL
+## Tags (upload this)
+Mars Climate Orbiter, NASA, metric vs imperial, unit conversion error, Mars, space history, engineering failure, MIRROWL
+
+Extended list (optional): Mars Climate Orbiter, Mars Climate Orbiter 1999, NASA metric mistake, metric vs imperial, unit conversion error, pound-force newton, newton-seconds, Mishap Investigation Board, JPL, Mars Surveyor 98, NASA history, space history, engineering failure, software error, MIRROWL
 
 ## Query test
 | Query a person types | In title? | In first 2 description lines? |
