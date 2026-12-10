@@ -1,0 +1,11 @@
+{
+ "key": "D minor",
+ "progression": [
+  "0m",
+  "8M",
+  "5m",
+  "7sus"
+ ],
+ "bar_s": 7.5,
+ "pulse": false
+}

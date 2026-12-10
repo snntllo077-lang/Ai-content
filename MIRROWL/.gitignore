@@ -22,3 +22,6 @@ Final_Exports/*
 
 # python bytecode
 __pycache__/
+
+# source footage kept out of assets/ (cut clips live in assets/)
+Projects/*/raw/
