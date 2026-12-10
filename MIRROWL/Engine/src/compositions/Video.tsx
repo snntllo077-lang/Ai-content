@@ -98,7 +98,7 @@ export const Video: React.FC = () => {
       <Atmosphere dust={format === 'short' ? 22 : 30} seed={`v-${sc?.id ?? 'end'}`} />
       {sc && tr === 'sweep' && trP < 1 && <LightSweepCut p={trP} />}
       {sc?.text && (
-        <TextLayer layer={sc.text} t={t} t0={sc.t0} t1={sc.t1} format={format} cue={sc.text.kind === 'scale' ? wordTime(sc, sc.text.word, 0.9) : undefined} />
+        <TextLayer layer={sc.text} t={t} t0={sc.t0} t1={sc.t1} format={format} scene={sc} cue={sc.text.kind === 'scale' ? wordTime(sc, sc.text.word, 0.9) : undefined} />
       )}
       {sc && <Chips source={sc.source} label={sc.label} t={t} t0={sc.t0} t1={sc.t1} format={format} />}
       {showCaptions && <Captions chunks={chunks} t={t} format={format} />}

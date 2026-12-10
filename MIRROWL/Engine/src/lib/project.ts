@@ -4,6 +4,7 @@ import { FPS, Format } from './brand';
 
 export type Move = 'pushIn' | 'pullOut' | 'panLeft' | 'panRight' | 'rise' | 'fall' | 'static';
 export type Grade = 'nightGold' | 'mono' | 'natural';
+export type ParallaxMove = 'dolly' | 'pull' | 'truckLeft' | 'truckRight' | 'rise' | 'fall' | 'orbit';
 
 /** Where the picture comes from. 'ai' requires label ILLUSTRATION / AI RECONSTRUCTION (QC enforces it). */
 export type Origin = 'archival' | 'ai' | 'own' | 'stock';
@@ -12,7 +13,21 @@ export type Origin = 'archival' | 'ai' | 'own' | 'stock';
 export type Pull = { word?: string; at?: number; blur?: number };
 
 export type Visual =
-  | { type: 'image'; src: string; origin?: Origin; move?: Move; focus?: [number, number]; grade?: Grade; fit?: 'cover' | 'contain'; pull?: Pull }
+  | {
+      type: 'image';
+      src: string;
+      origin?: Origin;
+      move?: Move;
+      focus?: [number, number];
+      grade?: Grade;
+      fit?: 'cover' | 'contain';
+      pull?: Pull;
+      zoom?: number; // extra magnification on top of the camera move (e.g. a tiny raw frame)
+      pixelated?: boolean; // enlarge pixels as blocks, never smooth them: honest for a tiny original
+      /** 2.5D: the still with a depth-separated camera move, pre-rendered by scripts/parallax.py to
+       *  assets/px/<scene id>.mp4 (played instead of the still; grade, spotlight and pull still apply). */
+      parallax?: { move?: ParallaxMove; amount?: number };
+    }
   | {
       type: 'video';
       src: string;
@@ -65,7 +80,22 @@ export type TextLayer =
   | { kind: 'number'; value: string; sub?: string; count?: boolean; focusIn?: boolean } // count: digits run up from 0; focusIn: arrives out of focus
   /** Kinetic scale: a wide band (`big`, e.g. a human hair) beside a line `ratio` times its width (`small`, the error). */
   | { kind: 'scale'; value: string; sub?: string; ratio: number; big: string; small: string; word?: string }
-  | { kind: 'quote'; value: string; sub?: string };
+  | { kind: 'quote'; value: string; sub?: string }
+  /** Ratio bars: the first bar is the reference; on `word` the last one stretches to its value while
+   *  `value` (e.g. "×4.45") counts up from ×1. */
+  | { kind: 'bars'; value: string; sub?: string; bars: { label: string; value: number }[]; word?: string }
+  /** Altitudes over the rendered limb (scripts/planet.py): each line is drawn `km` above the surface at
+   *  true scale, left to right, on its narrated `word`. kmPx / limbY / radiusKm must match the render. */
+  | {
+      kind: 'pass';
+      lines: { km: number; label: string; word?: string; at?: number; tone?: 'gold' | 'silver' | 'ivory' }[];
+      kmPx?: number;
+      limbY?: number;
+      radiusKm?: number;
+    }
+  /** Telemetry trace that flatlines on `word`; `note` appears after the loss. `clock` counts to the
+   *  documented time of loss (UTC) at the cue. */
+  | { kind: 'signal'; word?: string; at?: number; note?: string; clock?: string; label?: string };
 
 export type Scene = {
   id: string;
@@ -83,7 +113,7 @@ export type Scene = {
   shot?: { angle?: string; movement?: string; lighting?: string; aiPrompt?: string; notes?: string };
 };
 
-type Sfx = 'hit' | 'whoosh' | 'shimmer' | 'riser';
+type Sfx = 'hit' | 'whoosh' | 'shimmer' | 'riser' | 'drop'; // drop: a carrier tone cut dead on its @word
 export type Word = { w: string; t0: number; t1: number };
 export type TimedScene = Scene & { t0: number; t1: number; words: Word[] };
 

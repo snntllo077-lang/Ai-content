@@ -24,18 +24,18 @@ Working example: `Projects/channel-trailer/storyboard.json`. Blank start: `Templ
 | `pauseAfter` | seconds | silence after the line (default 0.35) |
 | `duration` | seconds | only for scenes without narration |
 | `visual` | object | see below |
-| `text` | `{kind, value, sub?}` | `title` · `kicker` · `number` · `quote` · `scale`. Max one per scene. `number` also takes `count: true` (digits run up from 0) and `focusIn: true` (arrives out of focus). `scale`: `{value, sub, ratio, big, small, word}`: a wide band labelled `big` (a human hair) with a line `ratio` as wide labelled `small` (the error) striking beside it on the narrated `word`. |
+| `text` | `{kind, value, sub?}` | `title` · `kicker` · `number` · `quote` · `scale` · `bars` · `pass` · `signal`. Max one per scene. `number` also takes `count: true` (digits run up from 0) and `focusIn: true` (arrives out of focus). `scale`: `{value, sub, ratio, big, small, word}`: a wide band labelled `big` (a human hair) with a line `ratio` as wide labelled `small` (the error) striking beside it on the narrated `word`. `bars`: `{value, sub, bars: [{label, value}], word}`: a ratio as bars, the last one stretching from the first's length to its own on `word` while `value` ("×4.45") counts up from ×1. `pass`: `{lines: [{km, label, word, tone}]}` (tone `gold` | `silver` (dashed: a threshold) | `ivory`; anything else falls back to gold): altitude lines drawn at true scale over a `planet.py` limb (same `kmPx`/`limbY`/`radiusKm`), each on its word. `signal`: `{word, note, clock, label}`: a telemetry trace that flatlines on `word`; `clock` ("09:04:52") counts to the documented UTC time of loss at that word. |
 | `source` | string | **SOURCE chip**. Required (QC) whenever narration/text has a number or a quote. Write only the source (`Federal Reserve History`): the engine adds the `SOURCE ·` prefix. Max 26 characters on Shorts (longer is cut off; QC warns). |
 | `label` | string | provenance chip: `ARCHIVAL · NYSE, 1930`, `ILLUSTRATION`, `AI RECONSTRUCTION` |
 | `keywords` | string[] | caption words set in gold (one per chunk max) |
 | `transition` | `cut` \| `fade` \| `mirror` \| `sweep` | into this scene. `mirror` = signature (max 2 per Short). |
-| `sfx` | (`hit` \| `whoosh` \| `shimmer` \| `riser`)[] | at the scene start; `"shimmer@glasses"` fires on that narrated word instead. Mirror adds a whoosh |
+| `sfx` | (`hit` \| `whoosh` \| `shimmer` \| `riser` \| `drop`)[] | at the scene start; `"shimmer@glasses"` fires on that narrated word instead. `"drop@vanished"`: a telemetry carrier tone from the scene start that cuts dead on the word. Mirror adds a whoosh |
 | `shot` | `{angle, movement, lighting, aiPrompt, notes}` | production notes (not rendered) |
 
 ## Visuals
 | `type` | Fields | Use |
 |---|---|---|
-| `image` | `src`, `origin`, `move` (`pushIn` `pullOut` `panLeft` `panRight` `rise` `fall` `static`), `focus` [x,y] 0–1, `grade` (`nightGold` `mono` `natural`), `fit`, `pull` `{word, at?, blur?}` | archival photos, art, stills. `pull` = rack focus: soft until the narrated word, then sharp (a camera effect: never on data such as telescope images) |
+| `image` | `src`, `origin`, `move` (`pushIn` `pullOut` `panLeft` `panRight` `rise` `fall` `static`), `focus` [x,y] 0–1, `grade` (`nightGold` `mono` `natural`), `fit`, `pull` `{word, at?, blur?}`, `zoom`, `pixelated`, `parallax` `{move, amount}` | archival photos, art, stills. `pull` = rack focus: soft until the narrated word, then sharp (a camera effect: never on data such as telescope images). `parallax` = 2.5D: a real depth-separated camera move (`dolly` `pull` `truckLeft` `truckRight` `rise` `fall` `orbit`, `amount` 0.03–0.10) pre-rendered by `parallax.py` to `assets/px/<id>.mp4`; every pixel stays an original pixel. `pixelated`: enlarge a tiny original as blocks instead of smoothing it |
 | `video` | `src`, `origin`, `grade`, `startFrom` (s), `rate`, `muted`, `fit` (`contain` = whole frame over its own blurred fill), `zoom` (contain: >1 crops the sides), `move`, `focus` | footage. Cut clips to their own files (`ffmpeg -ss … -t …`) and keep source videos out of `assets/` (e.g. `raw/`): every file in `assets/` is copied for render. SD 4:3 archive: `fit: contain`, `zoom` 1.3–1.6 |
 | `compare` | `before`, `after`, `origin`, `grade` (default `natural`), `focus`, `word` / `at`, `hold`, `labels` | before/after: the mirror seam enters from the right on `word`, holds with both halves side by side, then completes. Align the two images first (same framing) |
 | `document` | `src`, `origin`, `zoom`, `zoomTo`, `focus`, `focusTo`, `tone` (`paper` \| `photo`), `marks` `[{boxes, word \| at}]` | the receipt: a scanned page or figure as paper on the dark plate, gold marker sweeping over the quoted lines on the narrated word. `boxes` are 0–1 of the image (get them from `pdftotext -bbox`); `at: -1` = already marked |
@@ -52,6 +52,8 @@ Portrait images in 16:9 (statues, portraits) crop to a narrow band: use `fit: "c
 .venv/bin/python -I Engine/scripts/fetch_archive.py get met 255057 Projects/<slug> --as apollo.jpg
 .venv/bin/python -I Engine/scripts/narrate.py Projects/<slug>      # voice + word timings + narration QC
 .venv/bin/python -I Engine/scripts/sound.py project Projects/<slug> # music bed (ducked) + sfx
+.venv-qwen/bin/python -I Engine/scripts/parallax.py Projects/<slug>  # 2.5D clips for every `parallax` scene (after narration: uses scene lengths)
+.venv/bin/python -I Engine/scripts/planet.py Projects/<slug> --dur 10  # optional: Mars limb plate at true scale for `pass`
 cd Engine
 node scripts/prepare.mjs ../Projects/<slug> && SCALE=0.4 COLS=4 node scripts/stills.mjs Video scenes   # look first
 node scripts/render.mjs ../Projects/<slug>                         # → Final_Exports/<slug>/

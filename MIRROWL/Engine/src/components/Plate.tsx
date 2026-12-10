@@ -66,11 +66,33 @@ export const Plate: React.FC<{ scene: TimedScene; t: number }> = ({ scene, t }) 
   const { width: FW, height: FH } = useVideoConfig();
   const v = scene.visual;
   const p = (t - scene.t0) / Math.max(0.1, scene.t1 - scene.t0);
+  if (v.type === 'image' && v.parallax) {
+    // the depth move is baked into the clip (scripts/parallax.py); only grade, focus pull and light remain
+    const grade = v.grade ?? 'nightGold';
+    const pl = pullAt(scene, v.pull, t);
+    return (
+      <AbsoluteFill style={{ background: C.black, overflow: 'hidden' }}>
+        <Sequence from={Math.round(scene.t0 * FPS)} layout="none">
+          <AbsoluteFill style={{ transform: `scale(${pl.breathe})` }}>
+            <OffthreadVideo
+              src={asset(`px/${scene.id}.mp4`)}
+              muted
+              style={{ width: '100%', height: '100%', objectFit: 'cover', filter: `${FILTER[grade]}${pl.blur > 0.05 ? ` blur(${pl.blur.toFixed(2)}px)` : ''}` }}
+            />
+          </AbsoluteFill>
+        </Sequence>
+        <GradeOverlay grade={grade} />
+        {grade !== 'natural' && <Spotlight focus={[0.5, 0.45]} />}
+      </AbsoluteFill>
+    );
+  }
   if (v.type === 'image') {
     const grade = v.grade ?? 'nightGold';
-    const cam = cameraFor(v.move ?? 'pushIn', p, v.focus ?? [0.5, 0.45]);
+    const cam0 = cameraFor(v.move ?? 'pushIn', p, v.focus ?? [0.5, 0.45]);
+    const cam = { ...cam0, s: cam0.s * (v.zoom ?? 1) };
     const fit = v.fit ?? 'cover';
     const pl = pullAt(scene, v.pull, t);
+    const pix: React.CSSProperties = v.pixelated ? { imageRendering: 'pixelated' } : {};
     return (
       <AbsoluteFill style={{ background: C.black, overflow: 'hidden' }}>
         {fit === 'contain' && (
@@ -87,7 +109,7 @@ export const Plate: React.FC<{ scene: TimedScene; t: number }> = ({ scene, t }) 
         >
           <Img
             src={staticFile(`project/assets/${v.src}`)}
-            style={{ width: '100%', height: '100%', objectFit: fit, objectPosition: `${(v.focus?.[0] ?? 0.5) * 100}% ${(v.focus?.[1] ?? 0.45) * 100}%`, filter: `${FILTER[grade]}${pl.blur > 0.05 ? ` blur(${pl.blur.toFixed(2)}px)` : ''}` }}
+            style={{ ...pix, width: '100%', height: '100%', objectFit: fit, objectPosition: `${(v.focus?.[0] ?? 0.5) * 100}% ${(v.focus?.[1] ?? 0.45) * 100}%`, filter: `${FILTER[grade]}${pl.blur > 0.05 ? ` blur(${pl.blur.toFixed(2)}px)` : ''}` }}
           />
         </AbsoluteFill>
         <GradeOverlay grade={grade} />

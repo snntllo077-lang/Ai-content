@@ -55,8 +55,12 @@ if (projArg) {
   for (const sub of ['assets', 'audio']) {
     const dir = path.join(proj, sub);
     if (!fs.existsSync(dir)) continue;
+    // one level of subfolders too: assets/px/ holds the pre-rendered parallax clips (scripts/parallax.py)
     for (const f of fs.readdirSync(dir)) {
-      if (fs.statSync(path.join(dir, f)).isFile()) cp(path.join(dir, f), path.join(PUB, 'project', sub, f));
+      const fp = path.join(dir, f);
+      if (fs.statSync(fp).isFile()) cp(fp, path.join(PUB, 'project', sub, f));
+      else if (fs.statSync(fp).isDirectory())
+        for (const g of fs.readdirSync(fp)) if (fs.statSync(path.join(fp, g)).isFile()) cp(path.join(fp, g), path.join(PUB, 'project', sub, f, g));
     }
   }
   gen.music = fs.existsSync(path.join(proj, 'audio/music.wav')) ? 'project/audio/music.wav' : null;

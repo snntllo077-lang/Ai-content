@@ -1,0 +1,109 @@
+[
+ {
+  "file": "approach.jpg",
+  "source": "nasa",
+  "id": "PIA02330",
+  "title": "Mars Climate Orbiter MARCI Approach Image",
+  "creator": "NASA/JPL/MSSS",
+  "date": "1999-09-10",
+  "licence": "NASA media (generally not copyrighted; check description)",
+  "url": "https://images.nasa.gov/details/PIA02330",
+  "credit": "NASA/JPL/MSSS",
+  "notes": "First view of Mars by MCO MARCI, 7 Sept 1999, ~4.5 million km (Photojournal PIA02330). Original is 200x200 px; shown whole, pixels enlarged, not upscaled."
+ },
+ {
+  "file": "launch-a.jpg",
+  "source": "nasa",
+  "id": "KSC-98pc1838",
+  "title": "KSC-98pc1838",
+  "creator": "KSC",
+  "date": "1998-12-11",
+  "licence": "NASA media (generally not copyrighted; check description)",
+  "url": "https://images.nasa.gov/details/KSC-98pc1838",
+  "credit": "NASA",
+  "notes": "KENNEDY SPACE CENTER, FLA. -- A Boeing Delta II expendable launch vehicle lifts off with NASA's Mars Climate Orbiter at 1:45:51 p.m. EST, on Dec. 11, 1998, from Launch Complex 17A, Cape Canaveral Air Station. The launch was delayed one day when personnel detected a battery-related software problem in the spacecraft. The problem was corrected and the launch was rescheduled for the next day. The fir"
+ },
+ {
+  "file": "check.jpg",
+  "source": "nasa",
+  "id": "KSC-98pc1084",
+  "title": "KSC-98pc1084",
+  "creator": "KSC",
+  "date": "1998-09-14",
+  "licence": "NASA media (generally not copyrighted; check description)",
+  "url": "https://images.nasa.gov/details/KSC-98pc1084",
+  "credit": "NASA",
+  "notes": "Technicians check the connections on the workstand holding the Mars Climate Orbiter in the Spacecraft Assembly and Encapsulation Facility-2 (SAEF-2). The Mars Climate Orbiter is heading for Mars where it will primarily support its companion Mars Polar Lander spacecraft, planned for launch on Jan. 3, 1999. After that, the Mars Climate Orbiter's instruments will monitor the Martian atmosphere and im"
+ },
+ {
+  "file": "pair.jpg",
+  "source": "nasa",
+  "id": "KSC-98pc1352",
+  "title": "KSC-98pc1352",
+  "creator": "KSC",
+  "date": "1998-10-16",
+  "licence": "NASA media (generally not copyrighted; check description)",
+  "url": "https://images.nasa.gov/details/KSC-98pc1352",
+  "credit": "NASA",
+  "notes": "In the Spacecraft Assembly and Encapsulation Facility-2 (SAEF-2), the Mars Climate Orbiter (foreground) and the Mars Polar Lander are on display for the media. The scheduled launch date for the Mars Climate Orbiter is Dec. 10, 1998, aboard a Boeing Delta II rocket. It is heading for Mars where it will primarily support its companion Mars Polar Lander spacecraft, planned for launch on Jan. 3, 1999."
+ },
+ {
+  "file": "mars-map.jpg",
+  "source": "commons",
+  "id": "File:Mars Viking MDIM21 ClrMosaic 1km.jpg",
+  "title": "Mars Viking MDIM21 ClrMosaic 1km",
+  "creator": "NASA / Jet Propulsion Lab / USGS",
+  "date": "2014-03-06",
+  "licence": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:Mars_Viking_MDIM21_ClrMosaic_1km.jpg",
+  "credit": "NASA / Jet Propulsion Lab / USGS / Wikimedia Commons (Public domain)"
+ },
+ {
+  "source": "nasa",
+  "creator": "NASA Mars Climate Orbiter Mishap Investigation Board",
+  "date": "1999-11-10",
+  "licence": "NASA media (generally not copyrighted; check description)",
+  "url": "https://llis.nasa.gov/llis_lib/pdf/1009464main1_0641-mr.pdf",
+  "credit": "NASA",
+  "file": "report-p17.png",
+  "id": "MCO MIB Phase I Report p.17",
+  "title": "Mars Climate Orbiter Mishap Investigation Board Phase I Report, p. 17 (Contributing Cause No. 1)",
+  "notes": "PDF page rendered at 220 dpi with pdftoppm, cropped to the SIS paragraph; text unaltered"
+ },
+ {
+  "source": "nasa",
+  "creator": "NASA Mars Climate Orbiter Mishap Investigation Board",
+  "date": "1999-11-10",
+  "licence": "NASA media (generally not copyrighted; check description)",
+  "url": "https://llis.nasa.gov/llis_lib/pdf/1009464main1_0641-mr.pdf",
+  "credit": "NASA",
+  "file": "report-p22.png",
+  "id": "MCO MIB Phase I Report p.22",
+  "title": "Mars Climate Orbiter Mishap Investigation Board Phase I Report, p. 22 (Contributing Cause No. 5)",
+  "notes": "PDF page rendered at 220 dpi with pdftoppm, cropped; text unaltered"
+ },
+ {
+  "file": "approach-frame.png",
+  "source": "nasa",
+  "id": "PIA02330",
+  "title": "Mars Climate Orbiter MARCI Approach Image",
+  "creator": "NASA/JPL/MSSS",
+  "date": "1999-09-10",
+  "licence": "NASA media (generally not copyrighted; check description)",
+  "url": "https://images.nasa.gov/details/PIA02330",
+  "credit": "NASA/JPL/MSSS",
+  "notes": "Derived from PIA02330 (200x200 px original): 2 px white frame removed, pixels enlarged 10x as blocks (nearest neighbour, no interpolation, no AI), placed on a 1080x1920 black canvas."
+ },
+ {
+  "file": "px/mars-limb.mp4",
+  "source": "own render",
+  "id": "Engine/scripts/planet.py",
+  "title": "Mars's limb at true scale (2.6 px/km), rendered for this video",
+  "creator": "MIRROWL render from NASA/USGS Viking MDIM 2.1 colour mosaic",
+  "date": "2026-12-10",
+  "licence": "Public domain source data (NASA/JPL/USGS); render is our own",
+  "url": "https://trek.nasa.gov/tiles/Mars/EQ/Mars_Viking_MDIM21_ClrMosaic_global_232m/1.0.0/WMTSCapabilities.xml",
+  "credit": "Surface: NASA/JPL/USGS Viking MDIM 2.1 (via NASA Mars Trek and Wikimedia Commons)",
+  "notes": "Sphere of Mars mean radius 3,389.5 km; surface texture sampled from the Viking colour mosaic; lighting and atmosphere glow are illustrative."
+ }
+]

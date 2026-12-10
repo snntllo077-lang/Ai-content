@@ -25,3 +25,6 @@ __pycache__/
 
 # source footage kept out of assets/ (cut clips live in assets/)
 Projects/*/raw/
+
+# build output: 2.5D parallax clips and rendered plates (Engine/scripts/parallax.py, planet.py)
+Projects/*/assets/px/

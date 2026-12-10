@@ -7,7 +7,8 @@ Project mode reads timeline.json + storyboard.json:
   music.wav  dark ambient bed, different per video (key, progression, pulse chosen from the slug),
              ducked -12 dB under narration (envelope follower on audio/narration.wav)
   sfx.wav    scene events: storyboard `sfx` list at each scene start ("shimmer@glasses" fires on that
-             narrated word instead); mirror transitions get a whoosh
+             narrated word instead); mirror transitions get a whoosh. "drop@vanished": a telemetry
+             carrier tone from the scene start that cuts dead on that word (loss of signal)
 Final loudness (-14 LUFS / -1 dBTP) is applied after the render (Engine/scripts/render.mjs).
 """
 import hashlib
@@ -138,6 +139,18 @@ def riser(dur=2.5):
     tone = np.sin(2 * np.pi * np.cumsum(110 * 2 ** (2 * p)) / SR) * 0.25
     sig = lo * (1 - p) + hi * p + tone
     return pan(sig * p ** 2.5 * 0.8, 0)
+
+
+def carrier(dur):
+    """Telemetry carrier: a soft tone with a slow data ripple. No fade-out: the cut is the effect."""
+    t = t_axis(dur)
+    ripple = 0.55 + 0.45 * np.sin(2 * np.pi * 3.2 * t) ** 2
+    tone = np.sin(2 * np.pi * 740 * t) * ripple + 0.25 * np.sin(2 * np.pi * 1480 * t)
+    hiss = fft_filter(rng_global.standard_normal(len(t)), lo=2000, hi=8000) * 0.08
+    x = (tone * 0.25 + hiss) * np.clip(t / 0.25, 0, 1)
+    r = int(0.004 * SR)  # 4 ms, only so the cut does not click
+    x[-r:] *= np.linspace(1, 0, r)
+    return pan(x, 0)
 
 
 def sting():
@@ -301,7 +314,11 @@ def project(proj):
                 hit_w = next((w for w in times[sc['id']].get('words', []) if key(w['w']).startswith(key(cue))), None)
                 if hit_w:
                     t0 = hit_w['t0']
-            if e == 'hit':
+            if e == 'drop':
+                # the carrier plays from the scene start and cuts dead on the cue word
+                start = times[sc['id']]['t0']
+                place(sfx, carrier(max(0.3, t0 - start)) * 0.55, start)
+            elif e == 'hit':
                 place(sfx, hit_low() * 0.7, t0)
             elif e == 'whoosh':
                 w = whoosh(0.8)

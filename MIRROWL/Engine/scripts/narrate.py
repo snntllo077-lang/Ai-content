@@ -199,6 +199,26 @@ def tighten(x: np.ndarray, max_gap: float = MAX_GAP, keep: float = KEEP_GAP) -> 
     return np.concatenate(parts)
 
 
+def said_len(token: str) -> int:
+    """Words a token takes to say: Whisper writes "226" as one token, the voice says four words."""
+    t = token.strip('.,;:!?\'"$%').replace(',', '')
+    if not any(c.isdigit() for c in t):
+        return 1
+    whole, _, frac = t.partition('.')
+    if not whole.isdigit():
+        return max(1, len(t))
+    n = int(whole)
+    if n < 20 or (n < 100 and n % 10 == 0):
+        k = 1
+    elif n < 100:
+        k = 2
+    elif n < 1000:
+        k = 2 + (said_len(str(n % 100)) if n % 100 else 0)
+    else:
+        k = 3                          # years and thousands: "nineteen ninety-nine"
+    return k + (1 + len(frac) if frac.isdigit() else 0)
+
+
 def take_issues(spoken: str, heard: list, audio: np.ndarray) -> list:
     """Problems the word match cannot see: junk before the first word, a dragged read, a question
     where the script has a statement."""
@@ -208,8 +228,9 @@ def take_issues(spoken: str, heard: list, audio: np.ndarray) -> list:
     if heard[0]['t0'] > MAX_LEAD:
         issues.append(f"{heard[0]['t0']:.1f}s of sound before the first word")
     span = heard[-1]['t1'] - heard[0]['t0']
-    if len(heard) >= 3 and len(heard) / max(span, 0.1) < MIN_WPS:
-        issues.append(f"slow read ({len(heard) / max(span, 0.1):.1f} words/s)")
+    said = sum(said_len(w['w']) for w in heard)
+    if len(heard) >= 3 and said / max(span, 0.1) < MIN_WPS:
+        issues.append(f"slow read ({said / max(span, 0.1):.1f} words/s)")
     if spoken.rstrip().endswith(('.', '!')) and heard[-1]['w'].endswith('?'):
         issues.append('sounds like a question')
     return issues
@@ -246,6 +267,22 @@ def extras(script_words, heard) -> list:
     sm = difflib.SequenceMatcher(a=a, b=b, autojunk=False)
     return [heard[j]['w'] for tag, i0, i1, j0, j1 in sm.get_opcodes() if tag == 'insert' for j in range(j0, j1)
             if b[j] and b[j] not in unit]
+
+
+def parts(words: list) -> list:
+    """Script words with hyphenated compounds split: ["pound-seconds"] -> ["pound", "seconds"]."""
+    return [p for w in words for p in re.split(r'(?<=\w)-(?=\w)', w) if p]
+
+
+def split_heard(heard: list) -> list:
+    """The same split for what Whisper heard, sharing each compound's time evenly between its parts."""
+    out = []
+    for h in heard:
+        ps = parts([h['w']])
+        n = len(ps)
+        for k, q in enumerate(ps):
+            out.append({'w': q, 't0': h['t0'] + (h['t1'] - h['t0']) * k / n, 't1': h['t0'] + (h['t1'] - h['t0']) * (k + 1) / n})
+    return out
 
 
 def align(script_words, heard):
@@ -335,8 +372,9 @@ def main():
         for take in range(1, (MAX_TAKES if engine == 'qwen' else 1) + 1):
             audio = synth(spoken, seed=take, scene_style=sc.get('style', ''))
             heard = whisper_words(audio)
-            _, misses, rate = align(spoken.split(), heard)    # QC: did the voice say what it was given?
-            extra = extras(spoken.split(), heard)              # ...and nothing else?
+            # compared hyphen-split: "newton-seconds" matches whether Whisper writes it joined or as two words
+            _, misses, rate = align(parts(spoken.split()), split_heard(heard))  # QC: did the voice say what it was given?
+            extra = extras(parts(spoken.split()), split_heard(heard))           # ...and nothing else?
             issues = take_issues(spoken, heard, audio)          # ...and in a usable way?
             score = rate - 0.05 * len(extra) - 0.1 * len(issues)
             if best is None or score > best[0]:

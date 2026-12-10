@@ -1,0 +1,440 @@
+{
+  "slug": "mars-climate-orbiter",
+  "title": "The Spacecraft Was Right",
+  "format": "short",
+  "voice": {
+    "engine": "qwen",
+    "id": "ryan",
+    "leadIn": 0.2
+  },
+  "captions": true,
+  "endCard": true,
+  "scenes": [
+    {
+      "id": "hook",
+      "narration": "You'd never guess what lost NASA a Mars orbiter. [M0]",
+      "pauseAfter": 0.1,
+      "visual": {
+        "type": "image",
+        "src": "launch-a.jpg",
+        "origin": "archival",
+        "focus": [
+          0.47,
+          0.36
+        ],
+        "parallax": {
+          "move": "dolly",
+          "amount": 0.09
+        }
+      },
+      "text": {
+        "kind": "kicker",
+        "value": "Lost at Mars · 1999"
+      },
+      "label": "ARCHIVAL · ORBITER LAUNCH, DEC 11, 1998",
+      "source": "NASA / KSC",
+      "keywords": [
+        "lost",
+        "Mars"
+      ],
+      "transition": "cut",
+      "sfx": [
+        "hit"
+      ],
+      "shot": {
+        "angle": "Delta II clearing the tower; the tower sign reads MARS SURVEYOR 98 CLIMATE ORBITER",
+        "movement": "2.5D dolly-in (depth parallax on the archival still)",
+        "lighting": "archival, Night Gold"
+      }
+    },
+    {
+      "id": "onboard",
+      "narration": "Its own computer had the right numbers. [M4]",
+      "pauseAfter": 0.25,
+      "visual": {
+        "type": "image",
+        "src": "check.jpg",
+        "origin": "archival",
+        "focus": [
+          0.52,
+          0.42
+        ],
+        "parallax": {
+          "move": "orbit",
+          "amount": 0.08
+        },
+        "pull": {
+          "word": "right",
+          "blur": 20
+        }
+      },
+      "label": "ARCHIVAL · THE ORBITER AT KENNEDY, SEPT 1998",
+      "source": "NASA / KSC",
+      "keywords": [
+        "right",
+        "numbers"
+      ],
+      "transition": "cut",
+      "sfx": [
+        "shimmer@right"
+      ],
+      "shot": {
+        "angle": "the orbiter under its NASA / JPL / Lockheed Martin cover, technicians at its base",
+        "movement": "2.5D orbit, rack focus onto 'right'"
+      }
+    },
+    {
+      "id": "bursts",
+      "narration": "Small thruster bursts kept it steady on the way. Each was logged for the navigators. [M2] [M3]",
+      "pauseAfter": 0.2,
+      "visual": {
+        "type": "image",
+        "src": "pair.jpg",
+        "origin": "archival",
+        "focus": [
+          0.3,
+          0.55
+        ],
+        "parallax": {
+          "move": "truckLeft",
+          "amount": 0.09
+        }
+      },
+      "label": "ARCHIVAL · MARS CLIMATE ORBITER, OCT 1998",
+      "source": "NASA / KSC",
+      "keywords": [
+        "thruster",
+        "logged"
+      ],
+      "transition": "fade",
+      "shot": {
+        "angle": "the orbiter itself, foil and thrusters, foreground of the clean room",
+        "movement": "2.5D truck left"
+      }
+    },
+    {
+      "id": "spec",
+      "narration": "The spec said newton-seconds. The ground software wrote pound-seconds. [M5]",
+      "pauseAfter": 0.25,
+      "visual": {
+        "type": "document",
+        "src": "report-p17.png",
+        "origin": "archival",
+        "zoom": 1.75,
+        "focus": [
+          0.66,
+          0.24
+        ],
+        "focusTo": [
+          0.34,
+          0.6
+        ],
+        "zoomTo": 1.8,
+        "marks": [
+          {
+            "boxes": [
+              [
+                0.6094,
+                0.1404,
+                0.8633,
+                0.2449
+              ]
+            ],
+            "word": "newton"
+          },
+          {
+            "boxes": [
+              [
+                0.0492,
+                0.5585,
+                0.5525,
+                0.6631
+              ]
+            ],
+            "word": "pound"
+          }
+        ]
+      },
+      "label": "NASA MISHAP INVESTIGATION BOARD, NOV 1999",
+      "source": "NASA mishap report, 1999",
+      "keywords": [
+        "newton-seconds.",
+        "pound-seconds."
+      ],
+      "transition": "cut",
+      "sfx": [
+        "hit@pound"
+      ]
+    },
+    {
+      "id": "factor",
+      "narration": "So the pushes were underestimated, by a factor of 4.45. [M6]",
+      "pauseAfter": 0.25,
+      "visual": {
+        "type": "type"
+      },
+      "text": {
+        "kind": "bars",
+        "value": "×4.45",
+        "sub": "1 pound-force = 4.45 newtons",
+        "bars": [
+          {
+            "label": "What the navigators modeled",
+            "value": 1
+          },
+          {
+            "label": "What the thrusters did",
+            "value": 4.45
+          }
+        ],
+        "word": "factor"
+      },
+      "source": "NASA mishap report, 1999",
+      "keywords": [
+        "underestimated,",
+        "4.45."
+      ],
+      "transition": "cut",
+      "sfx": [
+        "hit@factor"
+      ]
+    },
+    {
+      "id": "warning",
+      "narration": "By April, the numbers looked off. Concerns went by email, and slipped through the cracks. [M7] [M8]",
+      "pauseAfter": 0.25,
+      "visual": {
+        "type": "document",
+        "src": "report-p22.png",
+        "origin": "archival",
+        "zoom": 1.75,
+        "focus": [
+          0.3,
+          0.6
+        ],
+        "focusTo": [
+          0.4,
+          0.86
+        ],
+        "zoomTo": 1.85,
+        "marks": [
+          {
+            "boxes": [
+              [
+                0.022,
+                0.5628,
+                0.4963,
+                0.6681
+              ]
+            ],
+            "word": "email"
+          },
+          {
+            "boxes": [
+              [
+                0.8296,
+                0.7735,
+                0.9353,
+                0.8788
+              ],
+              [
+                0.022,
+                0.8797,
+                0.2444,
+                0.9851
+              ]
+            ],
+            "word": "slipped"
+          }
+        ]
+      },
+      "label": "NASA MISHAP BOARD · CONTRIBUTING CAUSE NO. 5",
+      "source": "NASA mishap report, 1999",
+      "keywords": [
+        "email,",
+        "cracks."
+      ],
+      "transition": "mirror"
+    },
+    {
+      "id": "correct",
+      "narration": "On board, the same math was done in metric. Correctly. [M4]",
+      "pauseAfter": 0.3,
+      "visual": {
+        "type": "document",
+        "src": "report-p17.png",
+        "origin": "archival",
+        "zoom": 1.6,
+        "focus": [
+          0.3,
+          0.6
+        ],
+        "focusTo": [
+          0.5,
+          0.38
+        ],
+        "zoomTo": 1.75,
+        "marks": [
+          {
+            "boxes": [
+              [
+                0.6094,
+                0.1404,
+                0.8633,
+                0.2449
+              ]
+            ],
+            "at": -1
+          },
+          {
+            "boxes": [
+              [
+                0.0492,
+                0.5585,
+                0.5525,
+                0.6631
+              ]
+            ],
+            "at": -1
+          },
+          {
+            "boxes": [
+              [
+                0.8009,
+                0.2458,
+                0.9191,
+                0.3504
+              ],
+              [
+                0.022,
+                0.3494,
+                0.8985,
+                0.454
+              ],
+              [
+                0.022,
+                0.4549,
+                0.1108,
+                0.5594
+              ]
+            ],
+            "word": "metric"
+          }
+        ]
+      },
+      "label": "SAME PAGE · THE LINE IN BETWEEN",
+      "source": "NASA mishap report, 1999",
+      "keywords": [
+        "metric.",
+        "Correctly."
+      ],
+      "transition": "cut",
+      "sfx": [
+        "shimmer@correctly"
+      ]
+    },
+    {
+      "id": "arrival",
+      "narration": "The plan: pass Mars at 226 kilometers. The survivable minimum: 80. Actual: about 57. [M9]",
+      "pauseAfter": 0.2,
+      "visual": {
+        "type": "video",
+        "src": "px/mars-limb.mp4",
+        "origin": "own",
+        "grade": "natural"
+      },
+      "text": {
+        "kind": "pass",
+        "lines": [
+          {
+            "km": 226,
+            "label": "Planned",
+            "word": "226",
+            "tone": "ivory"
+          },
+          {
+            "km": 80,
+            "label": "Survivable minimum",
+            "word": "80",
+            "tone": "silver"
+          },
+          {
+            "km": 57,
+            "label": "Actual, estimated",
+            "word": "57",
+            "tone": "gold"
+          }
+        ]
+      },
+      "label": "ILLUSTRATION · ALTITUDES TO SCALE",
+      "source": "NASA mishap report, 1999",
+      "keywords": [
+        "226",
+        "80.",
+        "57."
+      ],
+      "transition": "fade",
+      "sfx": [
+        "riser"
+      ],
+      "shot": {
+        "angle": "Mars's limb rendered from the Viking colour mosaic, 2.2 px per km",
+        "notes": "altitude lines drawn at true scale against the rendered planet"
+      }
+    },
+    {
+      "id": "signal",
+      "narration": "The signal vanished 49 seconds early, and never came back. [M10]",
+      "pauseAfter": 0.45,
+      "visual": {
+        "type": "image",
+        "src": "approach-frame.png",
+        "origin": "archival",
+        "fit": "cover",
+        "pixelated": true,
+        "grade": "natural",
+        "move": "pushIn",
+        "focus": [
+          0.5,
+          0.333
+        ]
+      },
+      "text": {
+        "kind": "signal",
+        "word": "vanished",
+        "note": "49 seconds early",
+        "clock": "09:04:52",
+        "label": "Carrier signal"
+      },
+      "label": "ITS FIRST PHOTO OF MARS · SEPT 7, 1999",
+      "source": "NASA / JPL / MSSS",
+      "keywords": [
+        "vanished",
+        "never"
+      ],
+      "transition": "cut",
+      "sfx": [
+        "drop@vanished"
+      ]
+    },
+    {
+      "id": "close",
+      "narration": "The right numbers were on board the whole time. [A1]",
+      "pauseAfter": 0.4,
+      "visual": {
+        "type": "type",
+        "bg": "check.jpg"
+      },
+      "text": {
+        "kind": "title",
+        "value": "Look closer.",
+        "sub": "Sources in the description"
+      },
+      "keywords": [
+        "right",
+        "board"
+      ],
+      "transition": "mirror"
+    }
+  ]
+}
