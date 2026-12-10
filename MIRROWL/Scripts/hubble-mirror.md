@@ -1,6 +1,6 @@
 # Script — hubble-mirror
 
-**Format:** Short (≈100 words). Rendered: see the render log in the publish pack.
+**Format:** Short (112 words). Rendered: 55.4 s narration + 4.5 s end card = 59.9 s (1,797 frames)
 **Voice:** Qwen3-TTS `ryan`, narrator style (DECISIONS D7)  **Claim ledger:** `Research/hubble-mirror.md`
 **Written with:** youtube-agent `yt-script` (hooks scored by `hookscore.py`), `yt-package` (`title.py`), `yt-seo`
 

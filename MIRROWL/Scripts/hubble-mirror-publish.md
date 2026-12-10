@@ -1,5 +1,7 @@
 # Publish pack — hubble-mirror (YouTube Short)
 
+**File:** `Final_Exports/hubble-mirror/hubble-mirror-short.mp4`: 1080×1920, H.264 CRF 16, 30 fps, 1,797 frames (59.9 s; the container reports 60.0 s), −14 LUFS, −1.3 dBTP. QC: all PASS (narration word-match 100 % on all 13 lines with no added words; sources; licences; spec; loudness; flashes, worst 2/s). Captions: `captions.srt` next to the MP4.
+
 Written with youtube-agent `yt-package` (`title.py`) and `yt-seo`. Nothing here is published automatically.
 
 ## Titles (10 written, ranked by `title.py`; top 3 shown)
@@ -28,7 +30,14 @@ Hubble's main mirror was ground too flat at the edge by 2.2 microns, about 1/50 
 [H1, eye] Guinness World Records, "Smallest visible object" (eye resolution ≈ 100 microns at 25 cm). https://www.guinnessworldrecords.com/world-records/smallest-visible-object
 Note: the two warning tests were discounted by the contractor, Perkin-Elmer. The report says NASA managers were "unaware that discrepant data existed", so the video does not say "NASA ignored the warnings". No cost figure is given because none appears in these sources.
 
-{MEDIA CREDITS: paste Final_Exports/hubble-mirror/description-credits.txt}
+🖼 MEDIA CREDITS (all NASA)
+• Hubble's primary mirror being ground at Perkin-Elmer (1979), NASA/MSFC. https://images.nasa.gov/details/7995584
+• Engineers inspecting Hubble's primary mirror (1981), NASA/MSFC. https://images.nasa.gov/details/8109563
+• M100 before (WF/PC) and after (WFPC2) the first servicing mission, NASA/MSFC. https://images.nasa.gov/details/9408670
+• STS-31 launch footage, from "Hubble 20th anniversary" (KSC-10-S-00043), NASA/KSC. https://images.nasa.gov/details/ksc_042310_hubble
+• Servicing Mission 1 archival footage, from "Hubble Tool Time Episode 2" (2019), NASA Goddard. https://images.nasa.gov/details/GSFC_20190423_HST_m13176_TTSM1
+• Akers and Thornton installing COSTAR (8 Dec 1993), NASA/JSC. https://images.nasa.gov/details/STS061-94-059
+• Page iv and Figures 7-3 and 7-4 of "The Hubble Space Telescope Optical Systems Failure Report", NASA TM-103443 (Nov 1990). https://ntrs.nasa.gov/citations/19910003124
 
 🎵 Music: original score (MIRROWL)
 🎙 Narration: synthetic voice (Qwen3-TTS, Apache-2.0)
