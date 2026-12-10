@@ -226,6 +226,10 @@ def whisper_words(audio: np.ndarray):
     for s in segs:
         for w in s.words or []:
             for part in w.word.strip().split():
+                # Whisper splits decimals into two tokens ("2" + ".2"): join them back into "2.2"
+                if out and re.match(r'^[.,]\d', part) and re.search(r'\d$', out[-1]['w']):
+                    out[-1] = {**out[-1], 'w': out[-1]['w'] + part, 't1': float(w.end)}
+                    continue
                 out.append({'w': part, 't0': float(w.start), 't1': float(w.end)})
     return out
 
