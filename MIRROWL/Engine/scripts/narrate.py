@@ -219,6 +219,22 @@ def said_len(token: str) -> int:
     return k + (1 + len(frac) if frac.isdigit() else 0)
 
 
+TEMPO_GAP = (0.36, 0.24)  # with voice.tempo: pauses inside a line longer than 0.36 s are cut to 0.24 s
+
+
+def stretch(x: np.ndarray, tempo: float) -> np.ndarray:
+    """Speed a take up (tempo > 1) without changing the voice's pitch or formants (ffmpeg rubberband).
+    Applied after the take is chosen, so the cached takes and their word checks stay valid."""
+    if abs(tempo - 1.0) < 1e-3:
+        return x
+    p = subprocess.run(
+        ['ffmpeg', '-v', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', 'pipe:0',
+         '-af', f'rubberband=tempo={tempo:.4f}:pitchq=quality:formant=preserved:transients=smooth',
+         '-f', 'f32le', '-ar', str(SR), '-ac', '1', 'pipe:1'],
+        input=np.ascontiguousarray(x, dtype=np.float32).tobytes(), capture_output=True, check=True)
+    return np.frombuffer(p.stdout, dtype=np.float32).copy()
+
+
 def take_issues(spoken: str, heard: list, audio: np.ndarray) -> list:
     """Problems the word match cannot see: junk before the first word, a dragged read, a question
     where the script has a statement."""
@@ -331,6 +347,7 @@ def main():
     voice = args.voice or (sv.get('id') if same_engine else None) or DEFAULT_VOICE[engine]
     speed = args.speed or sv.get('speed', 1.0)
     lead = float(sb.get('voice', {}).get('leadIn', 0.25))
+    tempo = float(sv.get('tempo', 1.0))  # > 1: faster read, same voice (rubberband time-stretch per line)
     (proj / 'audio').mkdir(exist_ok=True)
     (proj / 'qc').mkdir(exist_ok=True)
 
@@ -360,7 +377,7 @@ def main():
     scenes, report = [], []
     for sc in sb['scenes']:
         text = CLAIM_ID.sub('', sc.get('narration', '')).strip()
-        pause = float(sc.get('pauseAfter', 0.35))
+        pause = float(sc.get('pauseAfter', 0.35)) / tempo
         if not text:
             dur = float(sc.get('duration', 2.0))
             track.append(np.zeros(int(dur * SR), np.float32))
@@ -371,6 +388,9 @@ def main():
         best = None
         for take in range(1, (MAX_TAKES if engine == 'qwen' else 1) + 1):
             audio = synth(spoken, seed=take, scene_style=sc.get('style', ''))
+            if tempo != 1.0:
+                # sped up before it is heard: the take is chosen, checked and timed as it will be used
+                audio = tighten(stretch(audio, tempo), *TEMPO_GAP)
             heard = whisper_words(audio)
             # compared hyphen-split: "newton-seconds" matches whether Whisper writes it joined or as two words
             _, misses, rate = align(parts(spoken.split()), split_heard(heard))  # QC: did the voice say what it was given?
@@ -415,7 +435,7 @@ def main():
     peak = float(np.abs(out).max()) or 1.0
     out = out / peak * 10 ** (-3 / 20)  # peak -3 dBFS; loudness is set at the final mix
     sf.write(proj / 'audio' / 'narration.wav', out, SR, subtype='PCM_24')
-    timeline = {'engine': engine, 'voice': voice, 'speed': speed if engine != 'qwen' else None,
+    timeline = {'engine': engine, 'voice': voice, 'speed': speed if engine != 'qwen' else None, 'tempo': tempo,
                 'style': style if engine == 'qwen' else None, 'duration': round(t, 3), 'scenes': scenes}
     (proj / 'timeline.json').write_text(json.dumps(timeline, indent=1))
     (proj / 'qc' / 'narration_report.txt').write_text('\n'.join(report) + '\n')

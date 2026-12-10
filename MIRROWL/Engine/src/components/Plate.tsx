@@ -4,16 +4,36 @@ import { C, FONT, FPS } from '../lib/brand';
 import { clamp, ease, lerp } from '../lib/motion';
 import { wordTime } from '../lib/project';
 import type { Grade, Move, Pull, TimedScene } from '../lib/project';
+import { A, FILM } from '../lib/look';
 
 const FILTER: Record<Grade, string> = {
   nightGold: 'saturate(0.7) contrast(1.08) brightness(0.9) sepia(0.16)',
   mono: 'grayscale(1) sepia(0.14) contrast(1.12) brightness(0.92)',
   natural: 'contrast(1.03) brightness(0.96)',
+  // full colour, split-toned by the #film-grade SVG filter (FilmDefs): teal shadows, warm highlights
+  film: 'url(#film-grade) saturate(1.22) contrast(1.06) brightness(1.02)',
 };
+const DEFAULT_GRADE: Grade = FILM ? 'film' : 'nightGold';
+
+/** The film look's colour curves, referenced by CSS `filter: url(#film-grade)`. Mounted once per composition. */
+export const FilmDefs: React.FC = () =>
+  FILM ? (
+    <svg width={0} height={0} style={{ position: 'absolute' }} aria-hidden>
+      <defs>
+        <filter id="film-grade" colorInterpolationFilters="sRGB">
+          <feComponentTransfer>
+            <feFuncR type="table" tableValues="0 0.13 0.31 0.52 0.73 0.89 1" />
+            <feFuncG type="table" tableValues="0.01 0.15 0.32 0.51 0.7 0.86 0.97" />
+            <feFuncB type="table" tableValues="0.05 0.2 0.35 0.5 0.64 0.78 0.9" />
+          </feComponentTransfer>
+        </filter>
+      </defs>
+    </svg>
+  ) : null;
 
 /** "Night Gold" grade layers over any plate: warm highlights, bronze shadows. */
 const GradeOverlay: React.FC<{ grade: Grade }> = ({ grade }) =>
-  grade === 'natural' ? null : (
+  grade === 'natural' || grade === 'film' ? null : (
     <>
       <AbsoluteFill style={{ background: C.goldWarm, mixBlendMode: 'soft-light', opacity: grade === 'mono' ? 0.12 : 0.22 }} />
       <AbsoluteFill style={{ background: C.bronze, mixBlendMode: 'multiply', opacity: 0.18 }} />
@@ -68,7 +88,7 @@ export const Plate: React.FC<{ scene: TimedScene; t: number }> = ({ scene, t }) 
   const p = (t - scene.t0) / Math.max(0.1, scene.t1 - scene.t0);
   if (v.type === 'image' && v.parallax) {
     // the depth move is baked into the clip (scripts/parallax.py); only grade, focus pull and light remain
-    const grade = v.grade ?? 'nightGold';
+    const grade = v.grade ?? DEFAULT_GRADE;
     const pl = pullAt(scene, v.pull, t);
     return (
       <AbsoluteFill style={{ background: C.black, overflow: 'hidden' }}>
@@ -87,7 +107,7 @@ export const Plate: React.FC<{ scene: TimedScene; t: number }> = ({ scene, t }) 
     );
   }
   if (v.type === 'image') {
-    const grade = v.grade ?? 'nightGold';
+    const grade = v.grade ?? DEFAULT_GRADE;
     const cam0 = cameraFor(v.move ?? 'pushIn', p, v.focus ?? [0.5, 0.45]);
     const cam = { ...cam0, s: cam0.s * (v.zoom ?? 1) };
     const fit = v.fit ?? 'cover';
@@ -256,7 +276,7 @@ export const Plate: React.FC<{ scene: TimedScene; t: number }> = ({ scene, t }) 
     const cy = FH * (FH > FW ? 0.4375 : 0.45); // centre of interest: above the captions
     const paper = (v.tone ?? 'paper') === 'paper';
     return (
-      <AbsoluteFill style={{ background: `radial-gradient(ellipse 75% 55% at 50% 44%, ${C.charcoal} 0%, ${C.black} 75%)`, overflow: 'hidden' }}>
+      <AbsoluteFill style={{ background: `radial-gradient(ellipse 75% 55% at 50% 44%, ${A.bg0} 0%, ${A.bg1} 75%)`, overflow: 'hidden' }}>
         <div
           style={{
             position: 'absolute',
@@ -268,7 +288,7 @@ export const Plate: React.FC<{ scene: TimedScene; t: number }> = ({ scene, t }) 
             boxShadow: '0 40px 90px rgba(0,0,0,0.75)',
           }}
         >
-          <Img src={asset(v.src)} style={{ display: 'block', width: '100%', height: 'auto', filter: paper ? 'sepia(0.32) brightness(0.88) contrast(1.1)' : 'contrast(1.04) brightness(0.95)' }} />
+          <Img src={asset(v.src)} style={{ display: 'block', width: '100%', height: 'auto', filter: paper ? A.paper : 'contrast(1.04) brightness(0.95)' }} />
           {(v.marks ?? []).map((m, i) => {
             const cue = m.at !== undefined && m.at < 0 ? -1e9 : wordTime(scene, m.word, m.at ?? 0.6);
             return m.boxes.map(([x0, y0, x1, y1], j) => {
@@ -282,7 +302,7 @@ export const Plate: React.FC<{ scene: TimedScene; t: number }> = ({ scene, t }) 
                     top: `${y0 * 100}%`,
                     width: `${(x1 - x0) * 100 * e}%`,
                     height: `${(y1 - y0) * 100}%`,
-                    background: 'rgba(212,175,106,0.62)',
+                    background: A.marker,
                     mixBlendMode: 'multiply',
                     borderRadius: 3,
                   }}
@@ -298,10 +318,10 @@ export const Plate: React.FC<{ scene: TimedScene; t: number }> = ({ scene, t }) 
   // 'type' and 'logo': the dark plate with a faint warm pool of light (+ optional darkened image)
   const bg = v.type === 'type' ? v.bg : undefined;
   return (
-    <AbsoluteFill style={{ background: `radial-gradient(ellipse 70% 55% at 50% 42%, ${C.charcoal} 0%, ${C.black} 70%)` }}>
+    <AbsoluteFill style={{ background: `radial-gradient(ellipse 70% 55% at 50% 42%, ${A.bg0} 0%, ${A.bg1} 70%)` }}>
       {bg && (
-        <AbsoluteFill style={{ transform: `scale(${lerp(1.04, 1.1, ease.inOutSine(clamp(p)))})`, opacity: 0.22 }}>
-          <Img src={staticFile(`project/assets/${bg}`)} style={{ width: '100%', height: '100%', objectFit: 'cover', filter: 'grayscale(1) sepia(0.3) blur(3px) brightness(0.7)' }} />
+        <AbsoluteFill style={{ transform: `scale(${lerp(1.04, 1.1, ease.inOutSine(clamp(p)))})`, opacity: A.typeBgOpacity }}>
+          <Img src={staticFile(`project/assets/${bg}`)} style={{ width: '100%', height: '100%', objectFit: 'cover', filter: A.typeBg }} />
         </AbsoluteFill>
       )}
       {bg && <Spotlight focus={[0.5, 0.45]} />}

@@ -1,6 +1,7 @@
 import React from 'react';
 import { AbsoluteFill, useVideoConfig } from 'remotion';
 import { C, FONT, Format, SAFE, TYPE } from '../lib/brand';
+import { A, FILM } from '../lib/look';
 import { clamp, ease, lerp, noise1, textEnv } from '../lib/motion';
 import { wordTime } from '../lib/project';
 import type { TextLayer as TL, TimedScene } from '../lib/project';
@@ -111,7 +112,7 @@ const Bars: React.FC<{ layer: Extract<TL, { kind: 'bars' }>; t: number; t0: numb
   return (
     <AbsoluteFill style={{ pointerEvents: 'none', opacity: out }}>
       <div style={{ position: 'absolute', top: 300, left: 0, right: 0, textAlign: 'center', opacity: numIn, filter: `blur(${(1 - numIn) * 14}px)` }}>
-        <div style={{ fontFamily: FONT.serif, fontWeight: 700, fontSize: 210, lineHeight: 1, color: C.goldWarm, textShadow: SHADOW, fontVariantNumeric: 'lining-nums tabular-nums' }}>{shown}</div>
+        <div style={{ fontFamily: FONT.serif, fontWeight: 700, fontSize: 210, lineHeight: 1, color: A.hi, textShadow: SHADOW, fontVariantNumeric: 'lining-nums tabular-nums' }}>{shown}</div>
       </div>
       {layer.bars.map((b, i) => {
         const appear = ease.outExpo(clamp((t - t0 - 0.3 - i * 0.25) / 0.8));
@@ -121,7 +122,7 @@ const Bars: React.FC<{ layer: Extract<TL, { kind: 'bars' }>; t: number; t0: numb
         const y = top0 + i * gap;
         return (
           <React.Fragment key={i}>
-            <div style={{ position: 'absolute', top: y - 46, left: X0, ...smallCaps(24, gold ? C.goldWarm : C.logoSilver), opacity: appear }}>{b.label}</div>
+            <div style={{ position: 'absolute', top: y - 46, left: X0, ...smallCaps(24, gold ? A.hot : A.cool), opacity: appear }}>{b.label}</div>
             <div
               style={{
                 position: 'absolute',
@@ -130,18 +131,18 @@ const Bars: React.FC<{ layer: Extract<TL, { kind: 'bars' }>; t: number; t0: numb
                 width: w,
                 height: 58,
                 borderRadius: 3,
-                background: gold ? `linear-gradient(90deg, ${C.goldAntique}, ${C.logoGold})` : `linear-gradient(90deg, #8f8c88, ${C.logoSilver})`,
-                boxShadow: gold ? `0 0 ${20 + 50 * flash}px rgba(229,167,63,${0.45 + 0.4 * flash})` : '0 0 18px rgba(0,0,0,0.6)',
+                background: gold ? (FILM ? `linear-gradient(90deg, ${A.hotDeep}, ${A.hot})` : `linear-gradient(90deg, ${C.goldAntique}, ${C.logoGold})`) : `linear-gradient(90deg, ${A.coolDeep}, ${A.cool})`,
+                boxShadow: gold ? `0 0 ${20 + 50 * flash}px ${FILM ? `rgba(255,106,61,${0.45 + 0.4 * flash})` : `rgba(229,167,63,${0.45 + 0.4 * flash})`}` : '0 0 18px rgba(0,0,0,0.6)',
               }}
             />
-            <div style={{ position: 'absolute', top: y + 4, left: X0 + w + 18, fontFamily: FONT.serif, fontWeight: 700, fontSize: 46, lineHeight: 1, color: gold ? C.goldWarm : C.logoSilver, opacity: appear, textShadow: SHADOW, whiteSpace: 'nowrap' }}>
+            <div style={{ position: 'absolute', top: y + 4, left: X0 + w + 18, fontFamily: FONT.serif, fontWeight: 700, fontSize: 46, lineHeight: 1, color: gold ? A.hot : A.cool, opacity: appear, textShadow: SHADOW, whiteSpace: 'nowrap' }}>
               {v.toFixed(dec)}
             </div>
           </React.Fragment>
         );
       })}
       {layer.sub && (
-        <div style={{ position: 'absolute', top: top0 + layer.bars.length * gap - 30, left: 0, right: 0, textAlign: 'center', ...smallCaps(26, C.goldAntique), opacity: ease.outExpo(clamp((t - cue - 0.6) / 0.6)) }}>
+        <div style={{ position: 'absolute', top: top0 + layer.bars.length * gap - 30, left: 0, right: 0, textAlign: 'center', ...smallCaps(26, A.hiSoft), opacity: ease.outExpo(clamp((t - cue - 0.6) / 0.6)) }}>
           {layer.sub}
         </div>
       )}
@@ -149,7 +150,7 @@ const Bars: React.FC<{ layer: Extract<TL, { kind: 'bars' }>; t: number; t0: numb
   );
 };
 
-const TONE = { gold: C.goldWarm, silver: C.logoSilver, ivory: C.ivory } as const;
+const TONE = { gold: C.goldWarm, silver: C.logoSilver, ivory: C.ivory, cool: A.cool, hot: A.hot } as const;
 const tone = (k?: string) => TONE[k as keyof typeof TONE] ?? C.goldWarm; // unknown tone: gold, never invisible
 
 /** Altitude lines over the rendered limb, at true scale: each is drawn left to right on its word. */
@@ -248,7 +249,7 @@ const Signal: React.FC<{ layer: Extract<TL, { kind: 'signal' }>; t: number; t0: 
     const floor = 1.2 * noise1(x / 5 + t * 30, 'floor');
     pts.push(`${x},${(Y + (amp * live + floor) * env).toFixed(1)}`);
   }
-  const col = lost > 0.5 ? C.logoSilver : C.goldWarm;
+  const col = lost > 0.5 ? C.logoSilver : FILM ? A.cool : C.goldWarm;
   // clock: "09:04:52" reached exactly at the cue word
   let clock: string | null = null;
   if (layer.clock) {
@@ -263,7 +264,7 @@ const Signal: React.FC<{ layer: Extract<TL, { kind: 'signal' }>; t: number; t0: 
   const noteIn = ease.outExpo(clamp((t - cue - 0.9) / 0.6));
   return (
     <AbsoluteFill style={{ pointerEvents: 'none', opacity: out * inn }}>
-      <div style={{ position: 'absolute', bottom: 1920 - (Y - 90), left: x0, maxWidth: x1 - x0 - (clock ? 300 : 0), ...smallCaps(24, C.goldAntique), whiteSpace: 'normal', lineHeight: 1.5 }}>{layer.label ?? 'Carrier signal'}</div>
+      <div style={{ position: 'absolute', bottom: 1920 - (Y - 90), left: x0, maxWidth: x1 - x0 - (clock ? 300 : 0), ...smallCaps(24, FILM ? A.cool : C.goldAntique), whiteSpace: 'normal', lineHeight: 1.5 }}>{layer.label ?? 'Carrier signal'}</div>
       {clock && <div style={{ position: 'absolute', bottom: 1920 - (Y - 86), right: W - x1, fontFamily: FONT.sans, fontWeight: 600, fontSize: 28, letterSpacing: '0.08em', color: lost > 0.5 ? C.logoSilver : C.ivory, fontVariantNumeric: 'tabular-nums', textShadow: SHADOW }}>{clock}</div>}
       <svg width={W} height={1920} style={{ position: 'absolute', inset: 0 }}>
         <polyline points={pts.join(' ')} fill="none" stroke={col} strokeWidth={9} opacity={0.35 * (1 - 0.6 * lost)} style={{ filter: 'blur(6px)' }} />
@@ -273,7 +274,7 @@ const Signal: React.FC<{ layer: Extract<TL, { kind: 'signal' }>; t: number; t0: 
         <div style={{ fontFamily: FONT.serif, fontWeight: 600, fontSize: 70, lineHeight: 1, color: C.ivory, textShadow: SHADOW }}>Loss of signal</div>
       </div>
       {layer.note && (
-        <div style={{ position: 'absolute', top: Y + 172, left: 0, right: 0, textAlign: 'center', opacity: noteIn, ...smallCaps(28, C.goldWarm) }}>{layer.note}</div>
+        <div style={{ position: 'absolute', top: Y + 172, left: 0, right: 0, textAlign: 'center', opacity: noteIn, ...smallCaps(28, FILM ? A.hot : C.goldWarm) }}>{layer.note}</div>
       )}
     </AbsoluteFill>
   );
@@ -314,7 +315,7 @@ export const TextLayer: React.FC<{ layer: TL; t: number; t0: number; t1: number;
   };
   const sub = (txt?: string) =>
     txt ? (
-      <div style={{ fontFamily: FONT.sans, fontWeight: 600, fontSize: T.kicker, letterSpacing: '0.22em', textTransform: 'uppercase', color: C.goldAntique, textShadow: '0 2px 14px rgba(0,0,0,0.95), 0 0 3px rgba(0,0,0,0.85)' }}>
+      <div style={{ fontFamily: FONT.sans, fontWeight: 600, fontSize: T.kicker, letterSpacing: '0.22em', textTransform: 'uppercase', color: A.hiSoft, textShadow: '0 2px 14px rgba(0,0,0,0.95), 0 0 3px rgba(0,0,0,0.85)' }}>
         {txt}
       </div>
     ) : null;
@@ -333,7 +334,7 @@ export const TextLayer: React.FC<{ layer: TL; t: number; t0: number; t1: number;
     body = (
       <>
         <Rule width={(s.x1 - s.x0) * 0.3} p={ruleP} />
-        <div style={{ fontFamily: FONT.sans, fontWeight: 700, fontSize: T.kicker * 1.25, letterSpacing: '0.24em', textTransform: 'uppercase', color: C.goldWarm, textShadow: shadow }}>
+        <div style={{ fontFamily: FONT.sans, fontWeight: 700, fontSize: T.kicker * 1.25, letterSpacing: '0.24em', textTransform: 'uppercase', color: A.hi, textShadow: shadow }}>
           {layer.value}
         </div>
         <Rule width={(s.x1 - s.x0) * 0.3} p={ruleP} />
@@ -367,9 +368,9 @@ export const TextLayer: React.FC<{ layer: TL; t: number; t0: number; t1: number;
     body = (
       <>
         <div style={{ fontFamily: FONT.serif, fontStyle: 'italic', fontWeight: 600, fontSize: T.quote, lineHeight: 1.12, color: C.ivory, textShadow: shadow }}>
-          <span style={{ color: C.goldAntique }}>“</span>
+          <span style={{ color: A.hiSoft }}>“</span>
           {layer.value}
-          <span style={{ color: C.goldAntique }}>”</span>
+          <span style={{ color: A.hiSoft }}>”</span>
         </div>
         <Rule width={(s.x1 - s.x0) * 0.25} p={ruleP} />
         {sub(layer.sub)}

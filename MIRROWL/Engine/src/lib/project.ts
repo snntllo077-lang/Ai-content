@@ -3,7 +3,7 @@ import gen from '../generated/project.json';
 import { FPS, Format } from './brand';
 
 export type Move = 'pushIn' | 'pullOut' | 'panLeft' | 'panRight' | 'rise' | 'fall' | 'static';
-export type Grade = 'nightGold' | 'mono' | 'natural';
+export type Grade = 'nightGold' | 'mono' | 'natural' | 'film';
 export type ParallaxMove = 'dolly' | 'pull' | 'truckLeft' | 'truckRight' | 'rise' | 'fall' | 'orbit';
 
 /** Where the picture comes from. 'ai' requires label ILLUSTRATION / AI RECONSTRUCTION (QC enforces it). */
@@ -88,7 +88,7 @@ export type TextLayer =
    *  true scale, left to right, on its narrated `word`. kmPx / limbY / radiusKm must match the render. */
   | {
       kind: 'pass';
-      lines: { km: number; label: string; word?: string; at?: number; tone?: 'gold' | 'silver' | 'ivory' }[];
+      lines: { km: number; label: string; word?: string; at?: number; tone?: 'gold' | 'silver' | 'ivory' | 'cool' | 'hot' }[];
       kmPx?: number;
       limbY?: number;
       radiusKm?: number;
@@ -130,7 +130,7 @@ export const wordTime = (scene: TimedScene, word?: string, at = 0) => {
 type Gen = {
   slug: string | null;
   format: Format;
-  storyboard: { slug: string; title?: string; format: Format; endCard?: boolean; captions?: boolean; scenes: Scene[] } | null;
+  storyboard: { slug: string; title?: string; format: Format; endCard?: boolean; look?: 'brand' | 'film'; captions?: boolean; scenes: Scene[] } | null;
   timeline: { duration: number; scenes: { id: string; t0: number; t1: number; words: Word[] }[] } | null;
   music: string | null;
   narration?: string | null;

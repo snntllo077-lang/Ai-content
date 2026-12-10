@@ -29,7 +29,11 @@ Why hook 2: it states the paradox the video resolves. A spacecraft was lost whil
 | TWIST | On board, the same math was done in metric. Correctly. | M4 | **Back to p. 17**. The two wrong phrases are still marked, and the camera rises to the line between them: "The AMD software installed on the spacecraft used metric units for the computation and was correct." It is marked on *metric* · shimmer |
 | ARRIVAL | The plan: pass Mars at 226 kilometers. The survivable minimum: 80. Actual: about 57. | M9 | **Mars's limb rendered at true scale** (Viking colour mosaic, 2.6 px per km, slowly turning). Each altitude line draws across the planet on its number: 226 ivory, 80 silver dashed, 57 gold. ILLUSTRATION · ALTITUDES TO SCALE · riser |
 | LOSS | The signal vanished 49 seconds early, and never came back. | M10 | The orbiter's own first photo of Mars (Sept 7, 1999, 200 px original, pixels enlarged as blocks). A gold carrier trace runs while a UTC clock reaches **09:04:52**, then it flatlines on *vanished*: **Loss of signal** · **49 seconds early**. The carrier tone cuts dead with it |
-| CLOSE | The right numbers were on board the whole time. | A1 | Mirror wipe → **Look closer.** / "Sources in the description" over the orbiter, dimmed · owl end card |
+| CLOSE | The right numbers were on board the whole time. | A1 | Fade → the orbiter at Kennedy again (bookend of beat 2), now as a 2.5D pull-back in full colour |
+| TWIST 2 | An emergency burn could have lifted it higher. It was discussed just before arrival, and never made. | M11 | Mirror wipe → **report p. 19**: marker on the TCM-5 emergency-manoeuvre sentence on *emergency*, then on "discussed verbally shortly before the MOI … but was never executed" on *discussed* · hit on *never* |
+| ASK | Would you have fired it? | — | Fade → Mars's limb; **Would you have fired it?** / "Sources in the description". The last 0.4 s dips to black and the Short loops (no logo end card) |
+
+**v2, film cut (2026-12-10, owner request):** no brand end card, a faster read (tempo 1.12), full colour (`look: film`). The ending now lands on a decision the viewer can argue about. The TCM-5 burn is real, it was discussed, and it was never flown [MIB p. 19], so the closing question has a true answer to debate rather than a call to subscribe.
 
 Close = the hook answered: the "right numbers" from the hook were on the spacecraft all along. The receipt (p. 17) proves it in the board's own words.
 

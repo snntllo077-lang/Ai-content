@@ -6,7 +6,7 @@ import { Chips } from '../components/Chips';
 import { useBrandFonts } from '../components/Fonts';
 import { Grain } from '../components/Grain';
 import { LogoReveal } from '../components/LogoReveal';
-import { Plate } from '../components/Plate';
+import { FilmDefs, Plate } from '../components/Plate';
 import { TextLayer } from '../components/TextLayer';
 import { C } from '../lib/brand';
 import { clamp, ease } from '../lib/motion';
@@ -70,7 +70,7 @@ const LightSweepCut: React.FC<{ p: number }> = ({ p }) => {
 export const Video: React.FC = () => {
   useBrandFonts();
   const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
+  const { fps, durationInFrames } = useVideoConfig();
   const t = frame / fps;
   const format = PROJECT.format;
   const scenes = useMemo(() => timedScenes(), []);
@@ -88,6 +88,7 @@ export const Video: React.FC = () => {
 
   return (
     <AbsoluteFill style={{ background: C.black }}>
+      <FilmDefs />
       {sc && <Plate scene={sc} t={t} />}
       {sc && prev && tr === 'fade' && trP < 1 && (
         <AbsoluteFill style={{ opacity: 1 - ease.inOutSine(trP) }}>
@@ -116,8 +117,10 @@ export const Video: React.FC = () => {
         </AbsoluteFill>
       )}
       <Grain />
+      {/* no end card: the last 0.4 s dips to black, so the Short's loop restarts from a clean frame */}
+      {!hasEnd && <AbsoluteFill style={{ background: '#000', opacity: ease.in(clamp((t - (endStart - 0.4)) / 0.4)) }} />}
       {PROJECT.narration && <Audio src={staticFile(PROJECT.narration)} />}
-      {PROJECT.music && <Audio src={staticFile(PROJECT.music)} />}
+      {PROJECT.music && <Audio src={staticFile(PROJECT.music)} volume={(f) => (hasEnd ? 1 : clamp((durationInFrames - f) / (0.9 * fps)))} />}
       {PROJECT.sfx && <Audio src={staticFile(PROJECT.sfx)} />}
       {hasEnd && PROJECT.stingAudio && (
         <Sequence from={Math.round(endStart * fps)}>

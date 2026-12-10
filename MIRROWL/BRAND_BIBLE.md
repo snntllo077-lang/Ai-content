@@ -161,3 +161,7 @@ Regenerate cut-outs: `python3 Brand_Assets/tools/cut_logo.py`
 | Length | 30–60 s | 20–45 s | 8–15 min |
 | Export | H.264 High, CRF 16, yuv420p, AAC 320k 48 kHz | same | same, or ProRes for the archive |
 | Captions | burned in | burned in | `.srt` upload + burned key phrases |
+
+## Approved variant: the film look (2026-12-10)
+The owner asked for a full-colour, short-film treatment of the Mars Climate Orbiter Short, without the logo end card. It is a per-video option (`"look": "film"` in the storyboard), not a change to the identity: the default stays Night Gold. Fonts, chips, captions and the sourcing rules are unchanged. Colours: amber `#FFC24B` for highlights, Mars orange `#FF6A3D` for the value that matters, telemetry cyan `#5AD7FF` for reference data, deep navy `#0E1B33` → `#03060C` for plates. Archival photos keep their real colour under a teal-shadow / warm-highlight grade. Make it the default only with the owner's approval.
+

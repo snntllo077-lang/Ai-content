@@ -1,6 +1,7 @@
 import React from 'react';
 import { AbsoluteFill } from 'remotion';
 import { C, FONT, Format, SAFE, TYPE } from '../lib/brand';
+import { A } from '../lib/look';
 import { clamp } from '../lib/motion';
 import type { TimedScene, Word } from '../lib/project';
 
@@ -88,7 +89,7 @@ export const Captions: React.FC<{ chunks: Chunk[]; t: number; format: Format }> 
           return (
             // upcoming words: translucent colour, not opacity, so the dark shadow stays at full strength
             // and they still read on bright plates
-            <span key={i} style={{ color: spoken ? (w.gold ? C.goldWarm : C.ivory) : w.gold ? 'rgba(212,175,106,0.6)' : 'rgba(232,227,216,0.6)' }}>
+            <span key={i} style={{ color: spoken ? (w.gold ? A.hi : C.ivory) : w.gold ? A.hiDim : 'rgba(232,227,216,0.6)' }}>
               {w.w}
               {i < c.words.length - 1 ? ' ' : ''}
             </span>

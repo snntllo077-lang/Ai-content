@@ -1,5 +1,6 @@
 import React from 'react';
 import { C, FONT, Format, SAFE, TYPE } from '../lib/brand';
+import { A } from '../lib/look';
 import { textEnv } from '../lib/motion';
 
 const Chip: React.FC<{ text: string; size: number; tone: 'source' | 'label' }> = ({ text, size, tone }) => (
@@ -17,15 +18,15 @@ const Chip: React.FC<{ text: string; size: number; tone: 'source' | 'label' }> =
       fontSize: size,
       letterSpacing: '0.16em',
       textTransform: 'uppercase',
-      color: tone === 'source' ? C.goldWarm : C.ivory,
+      color: tone === 'source' ? A.hi : C.ivory,
       whiteSpace: 'nowrap',
       maxWidth: '100%',
       overflow: 'hidden',
       textOverflow: 'ellipsis',
     }}
   >
-    {tone === 'source' && <span style={{ color: C.goldAntique }}>Source</span>}
-    {tone === 'source' && <span style={{ width: 4, height: 4, borderRadius: 2, background: C.goldAntique }} />}
+    {tone === 'source' && <span style={{ color: A.hiSoft }}>Source</span>}
+    {tone === 'source' && <span style={{ width: 4, height: 4, borderRadius: 2, background: A.hiSoft }} />}
     <span>{tone === 'source' ? text.replace(/^\s*source\s*[·:|-]\s*/i, '') : text}</span>
   </div>
 );

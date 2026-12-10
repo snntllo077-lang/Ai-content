@@ -5,10 +5,11 @@
   "voice": {
     "engine": "qwen",
     "id": "ryan",
-    "leadIn": 0.2
+    "leadIn": 0.2,
+    "tempo": 1.12
   },
   "captions": true,
-  "endCard": true,
+  "endCard": false,
   "scenes": [
     {
       "id": "hook",
@@ -44,7 +45,7 @@
       "shot": {
         "angle": "Delta II clearing the tower; the tower sign reads MARS SURVEYOR 98 CLIMATE ORBITER",
         "movement": "2.5D dolly-in (depth parallax on the archival still)",
-        "lighting": "archival, Night Gold"
+        "lighting": "archival colour, film grade (teal shadows, warm highlights)"
       }
     },
     {
@@ -350,7 +351,7 @@
             "km": 226,
             "label": "Planned",
             "word": "226",
-            "tone": "ivory"
+            "tone": "cool"
           },
           {
             "km": 80,
@@ -362,7 +363,7 @@
             "km": 57,
             "label": "Actual, estimated",
             "word": "57",
-            "tone": "gold"
+            "tone": "hot"
           }
         ]
       },
@@ -420,21 +421,132 @@
     {
       "id": "close",
       "narration": "The right numbers were on board the whole time. [A1]",
-      "pauseAfter": 0.4,
+      "pauseAfter": 0.3,
       "visual": {
-        "type": "type",
-        "bg": "check.jpg"
-      },
-      "text": {
-        "kind": "title",
-        "value": "Look closer.",
-        "sub": "Sources in the description"
+        "type": "image",
+        "src": "check.jpg",
+        "origin": "archival",
+        "focus": [
+          0.52,
+          0.42
+        ],
+        "parallax": {
+          "move": "pull",
+          "amount": 0.08
+        }
       },
       "keywords": [
         "right",
         "board"
       ],
-      "transition": "mirror"
+      "transition": "fade",
+      "label": "ARCHIVAL · THE ORBITER AT KENNEDY, SEPT 1998",
+      "source": "NASA / KSC"
+    },
+    {
+      "id": "burn",
+      "narration": "An emergency burn could have lifted it higher. It was discussed just before arrival, and never made. [M11]",
+      "pauseAfter": 0.35,
+      "visual": {
+        "type": "document",
+        "src": "report-p19.png",
+        "origin": "archival",
+        "zoom": 1.7,
+        "zoomTo": 1.8,
+        "focus": [
+          0.62,
+          0.68
+        ],
+        "focusTo": [
+          0.36,
+          0.9
+        ],
+        "marks": [
+          {
+            "word": "emergency",
+            "boxes": [
+              [
+                0.3229,
+                0.587,
+                0.9798,
+                0.6826
+              ],
+              [
+                0.0179,
+                0.6877,
+                0.9832,
+                0.7833
+              ],
+              [
+                0.0179,
+                0.787,
+                0.1054,
+                0.8826
+              ]
+            ]
+          },
+          {
+            "word": "discussed",
+            "boxes": [
+              [
+                0.1121,
+                0.787,
+                0.952,
+                0.8826
+              ],
+              [
+                0.0179,
+                0.8877,
+                0.6359,
+                0.9833
+              ]
+            ]
+          }
+        ]
+      },
+      "label": "NASA MISHAP BOARD · CONTRIBUTING CAUSE NO. 3",
+      "source": "NASA mishap report, 1999",
+      "keywords": [
+        "emergency",
+        "never"
+      ],
+      "transition": "mirror",
+      "sfx": [
+        "hit@never"
+      ],
+      "shot": {
+        "angle": "MIB report p. 19: the TCM-5 paragraph",
+        "movement": "slow drift down the page as the marker sweeps the two sentences"
+      }
+    },
+    {
+      "id": "ask",
+      "narration": "Would you have fired it?",
+      "pauseAfter": 1.3,
+      "visual": {
+        "type": "video",
+        "src": "px/mars-limb.mp4",
+        "origin": "own",
+        "grade": "natural"
+      },
+      "text": {
+        "kind": "title",
+        "value": "Would you have fired it?",
+        "sub": "Sources in the description"
+      },
+      "label": "ILLUSTRATION · MARS AT ARRIVAL ALTITUDE",
+      "keywords": [
+        "fired"
+      ],
+      "transition": "fade",
+      "sfx": [
+        "hit"
+      ],
+      "shot": {
+        "angle": "the rendered limb of Mars, the question over black sky",
+        "notes": "replaces the brand end card (owner request, 2026-12-10); the last 0.4 s dips to black for a clean loop"
+      }
     }
-  ]
+  ],
+  "look": "film"
 }
