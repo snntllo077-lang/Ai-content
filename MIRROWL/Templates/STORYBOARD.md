@@ -24,19 +24,21 @@ Working example: `Projects/channel-trailer/storyboard.json`. Blank start: `Templ
 | `pauseAfter` | seconds | silence after the line (default 0.35) |
 | `duration` | seconds | only for scenes without narration |
 | `visual` | object | see below |
-| `text` | `{kind, value, sub?}` | `title` · `kicker` · `number` · `quote`. Max one per scene. |
+| `text` | `{kind, value, sub?}` | `title` · `kicker` · `number` · `quote` · `scale`. Max one per scene. `number` also takes `count: true` (digits run up from 0) and `focusIn: true` (arrives out of focus). `scale`: `{value, sub, ratio, big, small, word}`: a wide band labelled `big` (a human hair) with a line `ratio` as wide labelled `small` (the error) striking beside it on the narrated `word`. |
 | `source` | string | **SOURCE chip**. Required (QC) whenever narration/text has a number or a quote. Write only the source (`Federal Reserve History`): the engine adds the `SOURCE ·` prefix. Max 26 characters on Shorts (longer is cut off; QC warns). |
 | `label` | string | provenance chip: `ARCHIVAL · NYSE, 1930`, `ILLUSTRATION`, `AI RECONSTRUCTION` |
 | `keywords` | string[] | caption words set in gold (one per chunk max) |
 | `transition` | `cut` \| `fade` \| `mirror` \| `sweep` | into this scene. `mirror` = signature (max 2 per Short). |
-| `sfx` | (`hit` \| `whoosh` \| `shimmer` \| `riser`)[] | at the scene start; mirror adds a whoosh |
+| `sfx` | (`hit` \| `whoosh` \| `shimmer` \| `riser`)[] | at the scene start; `"shimmer@glasses"` fires on that narrated word instead. Mirror adds a whoosh |
 | `shot` | `{angle, movement, lighting, aiPrompt, notes}` | production notes (not rendered) |
 
 ## Visuals
 | `type` | Fields | Use |
 |---|---|---|
-| `image` | `src`, `origin`, `move` (`pushIn` `pullOut` `panLeft` `panRight` `rise` `fall` `static`), `focus` [x,y] 0–1, `grade` (`nightGold` `mono` `natural`), `fit` | archival photos, art, stills |
-| `video` | `src`, `origin`, `grade`, `startFrom` (frames), `muted` | footage, AI clips |
+| `image` | `src`, `origin`, `move` (`pushIn` `pullOut` `panLeft` `panRight` `rise` `fall` `static`), `focus` [x,y] 0–1, `grade` (`nightGold` `mono` `natural`), `fit`, `pull` `{word, at?, blur?}` | archival photos, art, stills. `pull` = rack focus: soft until the narrated word, then sharp (a camera effect: never on data such as telescope images) |
+| `video` | `src`, `origin`, `grade`, `startFrom` (s), `rate`, `muted`, `fit` (`contain` = whole frame over its own blurred fill), `zoom` (contain: >1 crops the sides), `move`, `focus` | footage. Cut clips to their own files (`ffmpeg -ss … -t …`) and keep source videos out of `assets/` (e.g. `raw/`): every file in `assets/` is copied for render. SD 4:3 archive: `fit: contain`, `zoom` 1.3–1.6 |
+| `compare` | `before`, `after`, `origin`, `grade` (default `natural`), `focus`, `word` / `at`, `hold`, `labels` | before/after: the mirror seam enters from the right on `word`, holds with both halves side by side, then completes. Align the two images first (same framing) |
+| `document` | `src`, `origin`, `zoom`, `zoomTo`, `focus`, `focusTo`, `tone` (`paper` \| `photo`), `marks` `[{boxes, word \| at}]` | the receipt: a scanned page or figure as paper on the dark plate, gold marker sweeping over the quoted lines on the narrated word. `boxes` are 0–1 of the image (get them from `pdftotext -bbox`); `at: -1` = already marked |
 | `split` | `src`, `origin`, `focus` | the mirror metaphor: one image, left half gold, right half silver |
 | `type` | `bg` (optional image, darkened) | typographic moments |
 

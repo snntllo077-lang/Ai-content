@@ -60,7 +60,10 @@ const cr = path.join(proj, 'assets/CREDITS.json');
 if (fs.existsSync(cr)) {
   const list = JSON.parse(fs.readFileSync(cr, 'utf8'));
   const day = (d) => String(d || '').replace(/[ T]\d\d:\d\d(:\d\d)?.*$/, ''); // drop upload times
-  const lines = list.map((c) => {
+  // only media the storyboard uses, once per original item (crops and cuts share their source's URL)
+  const used = new Set(sb.scenes.flatMap((s) => [s.visual?.src, s.visual?.before, s.visual?.after, s.visual?.bg]).filter(Boolean));
+  const seen = new Set();
+  const lines = list.filter((c) => used.has(c.file) && !seen.has(c.url) && seen.add(c.url)).map((c) => {
     const who = c.creator && !String(c.credit).includes(c.creator) ? `${c.creator}, ` : '';
     return `• ${c.title}${c.date ? ` (${day(c.date)})` : ''}, ${who}${c.credit}. ${c.url}`;
   });

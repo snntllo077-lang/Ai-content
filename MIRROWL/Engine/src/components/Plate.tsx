@@ -1,8 +1,9 @@
 import React from 'react';
-import { AbsoluteFill, Img, OffthreadVideo, staticFile } from 'remotion';
-import { C } from '../lib/brand';
+import { AbsoluteFill, Img, OffthreadVideo, Sequence, staticFile, useVideoConfig } from 'remotion';
+import { C, FONT, FPS } from '../lib/brand';
 import { clamp, ease, lerp } from '../lib/motion';
-import type { Grade, Move, TimedScene } from '../lib/project';
+import { wordTime } from '../lib/project';
+import type { Grade, Move, Pull, TimedScene } from '../lib/project';
 
 const FILTER: Record<Grade, string> = {
   nightGold: 'saturate(0.7) contrast(1.08) brightness(0.9) sepia(0.16)',
@@ -50,14 +51,26 @@ const cameraFor = (move: Move, p: number, focus: [number, number]) => {
   }
 };
 
+/** Rack focus: blur (px) and a slight lens-breathing scale, reaching sharp 0.15 s after the cue word starts. */
+const pullAt = (scene: TimedScene, pull: Pull | undefined, t: number) => {
+  if (!pull) return { blur: 0, breathe: 1 };
+  const cue = wordTime(scene, pull.word, pull.at ?? 0.8) + 0.15;
+  const e = ease.outQuint(clamp((t - (cue - 0.55)) / 0.55));
+  return { blur: (pull.blur ?? 22) * (1 - e), breathe: 1 + 0.035 * (1 - e) };
+};
+
+const asset = (f: string) => staticFile(`project/assets/${f}`);
+
 /** The picture of one scene at time t (seconds, absolute). */
 export const Plate: React.FC<{ scene: TimedScene; t: number }> = ({ scene, t }) => {
+  const { width: FW, height: FH } = useVideoConfig();
   const v = scene.visual;
   const p = (t - scene.t0) / Math.max(0.1, scene.t1 - scene.t0);
   if (v.type === 'image') {
     const grade = v.grade ?? 'nightGold';
     const cam = cameraFor(v.move ?? 'pushIn', p, v.focus ?? [0.5, 0.45]);
     const fit = v.fit ?? 'cover';
+    const pl = pullAt(scene, v.pull, t);
     return (
       <AbsoluteFill style={{ background: C.black, overflow: 'hidden' }}>
         {fit === 'contain' && (
@@ -68,13 +81,13 @@ export const Plate: React.FC<{ scene: TimedScene; t: number }> = ({ scene, t }) 
         )}
         <AbsoluteFill
           style={{
-            transform: `translate(${cam.x}%, ${cam.y}%) scale(${cam.s})`,
+            transform: `translate(${cam.x}%, ${cam.y}%) scale(${cam.s * pl.breathe})`,
             transformOrigin: `${cam.ox * 100}% ${cam.oy * 100}%`,
           }}
         >
           <Img
             src={staticFile(`project/assets/${v.src}`)}
-            style={{ width: '100%', height: '100%', objectFit: fit, objectPosition: `${(v.focus?.[0] ?? 0.5) * 100}% ${(v.focus?.[1] ?? 0.45) * 100}%`, filter: FILTER[grade] }}
+            style={{ width: '100%', height: '100%', objectFit: fit, objectPosition: `${(v.focus?.[0] ?? 0.5) * 100}% ${(v.focus?.[1] ?? 0.45) * 100}%`, filter: `${FILTER[grade]}${pl.blur > 0.05 ? ` blur(${pl.blur.toFixed(2)}px)` : ''}` }}
           />
         </AbsoluteFill>
         <GradeOverlay grade={grade} />
@@ -109,10 +122,154 @@ export const Plate: React.FC<{ scene: TimedScene; t: number }> = ({ scene, t }) 
   }
   if (v.type === 'video') {
     const grade = v.grade ?? 'nightGold';
+    const fit = v.fit ?? 'cover';
+    const f = v.focus ?? [0.5, 0.5];
+    const cam = cameraFor(v.move ?? 'static', p, f);
+    const clip = (style: React.CSSProperties) => (
+      <OffthreadVideo
+        src={asset(v.src)}
+        muted={v.muted ?? true}
+        playbackRate={v.rate ?? 1}
+        trimBefore={Math.round((v.startFrom ?? 0) * FPS)}
+        style={style}
+      />
+    );
+    const zoom = v.zoom ?? 1;
     return (
-      <AbsoluteFill style={{ background: C.black }}>
-        <OffthreadVideo src={staticFile(`project/assets/${v.src}`)} muted={v.muted ?? true} startFrom={v.startFrom ?? 0} style={{ width: '100%', height: '100%', objectFit: 'cover', filter: FILTER[grade] }} />
+      <AbsoluteFill style={{ background: C.black, overflow: 'hidden' }}>
+        {/* the clip's clock starts with the scene, not with the composition */}
+        <Sequence from={Math.round(scene.t0 * FPS)} layout="none">
+          {fit === 'contain' && (
+            <AbsoluteFill style={{ transform: 'scale(1.25)' }}>
+              {clip({ width: '100%', height: '100%', objectFit: 'cover', filter: `${FILTER[grade]} blur(36px) brightness(0.42)` })}
+            </AbsoluteFill>
+          )}
+          <AbsoluteFill
+            style={{
+              transform: `translate(${cam.x}%, ${cam.y}%) scale(${cam.s * (fit === 'contain' ? zoom : 1)})`,
+              transformOrigin: `${cam.ox * 100}% ${cam.oy * 100}%`,
+            }}
+          >
+            {clip({ width: '100%', height: '100%', objectFit: fit, objectPosition: `${f[0] * 100}% ${f[1] * 100}%`, filter: FILTER[grade] })}
+          </AbsoluteFill>
+        </Sequence>
         <GradeOverlay grade={grade} />
+        {fit === 'contain' && (
+          // soft top/bottom edges where the frame meets its own blurred fill
+          <AbsoluteFill style={{ background: 'linear-gradient(180deg, rgba(5,5,5,0.55) 0%, transparent 22%, transparent 78%, rgba(5,5,5,0.6) 100%)' }} />
+        )}
+      </AbsoluteFill>
+    );
+  }
+  if (v.type === 'compare') {
+    const grade = v.grade ?? 'natural';
+    const f = v.focus ?? [0.5, 0.5];
+    const cam = cameraFor('pushIn', p, f);
+    const start = wordTime(scene, v.word, v.at ?? 0.5);
+    const hold = v.hold ?? 1.2;
+    // seam x (fraction of width from the left): 1 -> 0.5 (enter), hold, 0.5 -> 0 (complete)
+    const enter = ease.outExpo(clamp((t - start) / 0.9));
+    const exit = ease.inOutQuart(clamp((t - start - 0.9 - hold) / 0.9));
+    const x = 1 - 0.5 * enter - 0.5 * exit;
+    const seamOn = clamp((t - start) / 0.15) * (1 - clamp((t - start - 1.8 - hold) / 0.25));
+    const [lb, la] = v.labels ?? ['BEFORE', 'AFTER'];
+    const labelOp = (Math.min(enter, 1) * (1 - exit)) ** 1.5;
+    const img = (src: string) => (
+      <AbsoluteFill style={{ transform: `scale(${cam.s})`, transformOrigin: `${f[0] * 100}% ${f[1] * 100}%` }}>
+        <Img src={asset(src)} style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: `${f[0] * 100}% ${f[1] * 100}%`, filter: FILTER[grade] }} />
+      </AbsoluteFill>
+    );
+    const tag = (txt: string, cx: number, color: string): React.ReactNode => (
+      <div
+        style={{
+          position: 'absolute',
+          top: FH * 0.61,
+          left: `${cx * 100}%`,
+          transform: 'translateX(-50%)',
+          fontFamily: FONT.sans,
+          fontWeight: 700,
+          fontSize: 30,
+          letterSpacing: '0.3em',
+          color,
+          opacity: labelOp,
+          textShadow: '0 2px 18px rgba(0,0,0,0.9)',
+          whiteSpace: 'nowrap',
+        }}
+      >
+        {txt}
+      </div>
+    );
+    return (
+      <AbsoluteFill style={{ background: C.black, overflow: 'hidden' }}>
+        {img(v.before)}
+        <AbsoluteFill style={{ clipPath: `inset(0 0 0 ${x * 100}%)` }}>{img(v.after)}</AbsoluteFill>
+        <GradeOverlay grade={grade} />
+        <div
+          style={{
+            position: 'absolute',
+            top: 0,
+            bottom: 0,
+            left: `${x * 100}%`,
+            width: 3,
+            marginLeft: -1.5,
+            opacity: seamOn,
+            background: `linear-gradient(180deg, transparent 0%, ${C.goldWarm} 18%, ${C.logoGold} 45%, ${C.logoSilver} 75%, transparent 100%)`,
+            boxShadow: '0 0 22px rgba(212,175,106,0.75), 0 0 60px rgba(212,175,106,0.35)',
+          }}
+        />
+        {tag(lb, 0.25, C.logoSilver)}
+        {tag(la, 0.75, C.goldWarm)}
+      </AbsoluteFill>
+    );
+  }
+  if (v.type === 'document') {
+    const e = ease.inOutSine(clamp(p));
+    const f0 = v.focus ?? [0.5, 0.5];
+    const f1 = v.focusTo ?? f0;
+    const fx = lerp(f0[0], f1[0], e);
+    const fy = lerp(f0[1], f1[1], e);
+    const z0 = v.zoom ?? 1;
+    const zoom = lerp(z0, v.zoomTo ?? z0 * 1.07, e);
+    const s = 1;
+    const cy = FH * (FH > FW ? 0.4375 : 0.45); // centre of interest: above the captions
+    const paper = (v.tone ?? 'paper') === 'paper';
+    return (
+      <AbsoluteFill style={{ background: `radial-gradient(ellipse 75% 55% at 50% 44%, ${C.charcoal} 0%, ${C.black} 75%)`, overflow: 'hidden' }}>
+        <div
+          style={{
+            position: 'absolute',
+            left: FW / 2,
+            top: cy,
+            width: FW * zoom,
+            transform: `translate(${-fx * 100}%, ${-fy * 100}%) scale(${s})`,
+            transformOrigin: `${fx * 100}% ${fy * 100}%`,
+            boxShadow: '0 40px 90px rgba(0,0,0,0.75)',
+          }}
+        >
+          <Img src={asset(v.src)} style={{ display: 'block', width: '100%', height: 'auto', filter: paper ? 'sepia(0.32) brightness(0.88) contrast(1.1)' : 'contrast(1.04) brightness(0.95)' }} />
+          {(v.marks ?? []).map((m, i) => {
+            const cue = m.at !== undefined && m.at < 0 ? -1e9 : wordTime(scene, m.word, m.at ?? 0.6);
+            return m.boxes.map(([x0, y0, x1, y1], j) => {
+              const e = ease.outQuint(clamp((t - cue - j * 0.32) / 0.42));
+              return (
+                <div
+                  key={`${i}-${j}`}
+                  style={{
+                    position: 'absolute',
+                    left: `${x0 * 100}%`,
+                    top: `${y0 * 100}%`,
+                    width: `${(x1 - x0) * 100 * e}%`,
+                    height: `${(y1 - y0) * 100}%`,
+                    background: 'rgba(212,175,106,0.62)',
+                    mixBlendMode: 'multiply',
+                    borderRadius: 3,
+                  }}
+                />
+              );
+            });
+          })}
+        </div>
+        <Spotlight focus={[0.5, cy / FH]} />
       </AbsoluteFill>
     );
   }

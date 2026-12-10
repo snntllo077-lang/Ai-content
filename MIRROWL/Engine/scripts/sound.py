@@ -6,11 +6,13 @@
 Project mode reads timeline.json + storyboard.json:
   music.wav  dark ambient bed, different per video (key, progression, pulse chosen from the slug),
              ducked -12 dB under narration (envelope follower on audio/narration.wav)
-  sfx.wav    scene events: storyboard `sfx` list at each scene start; mirror transitions get a whoosh
+  sfx.wav    scene events: storyboard `sfx` list at each scene start ("shimmer@glasses" fires on that
+             narrated word instead); mirror transitions get a whoosh
 Final loudness (-14 LUFS / -1 dBTP) is applied after the render (Engine/scripts/render.mjs).
 """
 import hashlib
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -291,6 +293,14 @@ def project(proj):
         if sc.get('transition') == 'mirror' and 'whoosh' not in ev:
             ev.append('whoosh')
         for e in ev:
+            # "name@word": fire on that narrated word instead of at the scene start
+            e, _, cue = e.partition('@')
+            t0 = times[sc['id']]['t0']
+            if cue:
+                key = lambda s: re.sub(r'[^a-z0-9]', '', s.lower())
+                hit_w = next((w for w in times[sc['id']].get('words', []) if key(w['w']).startswith(key(cue))), None)
+                if hit_w:
+                    t0 = hit_w['t0']
             if e == 'hit':
                 place(sfx, hit_low() * 0.7, t0)
             elif e == 'whoosh':

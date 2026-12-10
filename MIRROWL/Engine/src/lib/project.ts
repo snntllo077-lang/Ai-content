@@ -8,17 +8,63 @@ export type Grade = 'nightGold' | 'mono' | 'natural';
 /** Where the picture comes from. 'ai' requires label ILLUSTRATION / AI RECONSTRUCTION (QC enforces it). */
 export type Origin = 'archival' | 'ai' | 'own' | 'stock';
 
+/** Rack focus: the shot starts out of focus and snaps sharp on a narrated word (or `at` s into the scene). */
+export type Pull = { word?: string; at?: number; blur?: number };
+
 export type Visual =
-  | { type: 'image'; src: string; origin?: Origin; move?: Move; focus?: [number, number]; grade?: Grade; fit?: 'cover' | 'contain' }
-  | { type: 'video'; src: string; origin?: Origin; grade?: Grade; startFrom?: number; muted?: boolean }
+  | { type: 'image'; src: string; origin?: Origin; move?: Move; focus?: [number, number]; grade?: Grade; fit?: 'cover' | 'contain'; pull?: Pull }
+  | {
+      type: 'video';
+      src: string;
+      origin?: Origin;
+      grade?: Grade;
+      startFrom?: number; // seconds into the clip
+      muted?: boolean;
+      rate?: number; // playback rate, e.g. 0.8 for a slower, heavier move
+      fit?: 'cover' | 'contain'; // contain: whole frame over a blurred fill of itself (for 4:3 / SD archive)
+      zoom?: number; // contain only: >1 enlarges the frame (crops its sides), 1 = full width
+      move?: Move;
+      focus?: [number, number];
+    }
+  /** Before/after: `before` fills the frame, then the mirror seam enters from the right and reveals `after`.
+   *  It holds at the centre (before | after side by side), then completes. Both images get the same grade. */
+  | {
+      type: 'compare';
+      before: string;
+      after: string;
+      origin?: Origin;
+      grade?: Grade;
+      focus?: [number, number];
+      word?: string; // start the seam on this narrated word (default: `at`)
+      at?: number; // seconds into the scene (default 0.5)
+      hold?: number; // seconds at the centre (default 1.2)
+      labels?: [string, string]; // default ['BEFORE', 'AFTER']
+    }
   | { type: 'split'; src: string; origin?: Origin; focus?: [number, number] } // one image, left half gold / right half silver: the mirror
+  /** A page or figure from a document, shown as paper on the dark plate, with gold marker highlights.
+   *  `focus` is the point of the image (0..1) brought to the frame's centre of interest; `zoom` is the
+   *  image width as a multiple of the frame width. Each mark's boxes (0..1 of the image) are swept in
+   *  order, starting on `word` (or `at` s into the scene; a negative `at` means already marked). */
+  | {
+      type: 'document';
+      src: string;
+      origin?: Origin;
+      focus?: [number, number];
+      zoom?: number;
+      focusTo?: [number, number]; // camera travels focus -> focusTo over the scene
+      zoomTo?: number; // and zoom -> zoomTo (default: a 7% push)
+      tone?: 'paper' | 'photo';
+      marks?: { boxes: [number, number, number, number][]; word?: string; at?: number }[];
+    }
   | { type: 'type'; bg?: string } // typographic scene on the dark plate (optional darkened image behind)
   | { type: 'logo' };
 
 export type TextLayer =
   | { kind: 'title'; value: string; sub?: string }
   | { kind: 'kicker'; value: string }
-  | { kind: 'number'; value: string; sub?: string }
+  | { kind: 'number'; value: string; sub?: string; count?: boolean; focusIn?: boolean } // count: digits run up from 0; focusIn: arrives out of focus
+  /** Kinetic scale: a wide band (`big`, e.g. a human hair) beside a line `ratio` times its width (`small`, the error). */
+  | { kind: 'scale'; value: string; sub?: string; ratio: number; big: string; small: string; word?: string }
   | { kind: 'quote'; value: string; sub?: string };
 
 export type Scene = {
@@ -33,12 +79,23 @@ export type Scene = {
   label?: 'ILLUSTRATION' | 'AI RECONSTRUCTION' | 'ARCHIVAL' | string;
   keywords?: string[];    // caption words to set in gold
   transition?: 'cut' | 'fade' | 'mirror' | 'sweep';
-  sfx?: ('hit' | 'whoosh' | 'shimmer' | 'riser')[];
+  sfx?: (Sfx | `${Sfx}@${string}`)[]; // "shimmer@glasses": on that narrated word, not at the scene start
   shot?: { angle?: string; movement?: string; lighting?: string; aiPrompt?: string; notes?: string };
 };
 
+type Sfx = 'hit' | 'whoosh' | 'shimmer' | 'riser';
 export type Word = { w: string; t0: number; t1: number };
 export type TimedScene = Scene & { t0: number; t1: number; words: Word[] };
+
+/** Absolute time of the first narrated word starting with `word` (case and punctuation ignored); else t0 + at. */
+export const wordTime = (scene: TimedScene, word?: string, at = 0) => {
+  const k = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
+  if (word) {
+    const w = scene.words.find((x) => k(x.w).startsWith(k(word)));
+    if (w) return w.t0;
+  }
+  return scene.t0 + at;
+};
 
 type Gen = {
   slug: string | null;

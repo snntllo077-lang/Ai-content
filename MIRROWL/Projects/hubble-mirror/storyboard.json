@@ -1,0 +1,468 @@
+{
+ "slug": "hubble-mirror",
+ "title": "Hubble's 2.2-Micron Mistake",
+ "format": "short",
+ "voice": {
+  "engine": "qwen",
+  "id": "ryan",
+  "leadIn": 0.3
+ },
+ "captions": true,
+ "endCard": true,
+ "scenes": [
+  {
+   "id": "hook",
+   "narration": "Your eye can't see a 2.2 micron mistake. [H1]",
+   "pauseAfter": 0.2,
+   "visual": {
+    "type": "image",
+    "src": "grinding.jpg",
+    "origin": "archival",
+    "move": "pushIn",
+    "focus": [
+     0.5,
+     0.5
+    ]
+   },
+   "text": {
+    "kind": "number",
+    "value": "2.2 µm",
+    "sub": "too small to see",
+    "count": true,
+    "focusIn": true
+   },
+   "label": "ARCHIVAL · HUBBLE'S MIRROR, PERKIN-ELMER, 1979",
+   "source": "NASA Science",
+   "keywords": [
+    "2.2",
+    "mistake"
+   ],
+   "transition": "cut",
+   "sfx": [
+    "hit"
+   ],
+   "shot": {
+    "angle": "the 2.4 m mirror on the grinding rig",
+    "movement": "slow push-in",
+    "lighting": "archival, Night Gold"
+   }
+  },
+  {
+   "id": "blurred",
+   "narration": "But it blurred Hubble. And two tests caught it before launch. [H1]",
+   "pauseAfter": 0.3,
+   "visual": {
+    "type": "video",
+    "src": "launch-1990.mp4",
+    "origin": "archival",
+    "fit": "contain",
+    "zoom": 1.6,
+    "rate": 0.85,
+    "grade": "nightGold"
+   },
+   "label": "ARCHIVAL · STS-31 LAUNCH, APRIL 24, 1990",
+   "source": "NASA failure report, 1990",
+   "keywords": [
+    "blurred",
+    "tests"
+   ],
+   "transition": "cut",
+   "sfx": [
+    "whoosh"
+   ],
+   "shot": {
+    "angle": "Discovery clearing the tower with Hubble aboard",
+    "movement": "real footage, slowed to 85%",
+    "notes": "SD 4:3 archive shown whole over its own blurred fill, not upscaled 4x"
+   }
+  },
+  {
+   "id": "launch",
+   "narration": "April 24, 1990. NASA launches the Hubble Space Telescope. [C1]",
+   "pauseAfter": 0.3,
+   "visual": {
+    "type": "image",
+    "src": "deploy.jpg",
+    "origin": "archival",
+    "move": "pushIn",
+    "focus": [
+     0.5,
+     0.5
+    ]
+   },
+   "label": "ARCHIVAL · HUBBLE DEPLOYED, APRIL 25, 1990",
+   "source": "NASA",
+   "keywords": [
+    "Hubble"
+   ],
+   "transition": "fade"
+  },
+  {
+   "id": "flawed",
+   "narration": "Two months later, NASA announces it's flawed. Its images are blurry. [C2]",
+   "pauseAfter": 0.35,
+   "visual": {
+    "type": "image",
+    "src": "m100-before.jpg",
+    "origin": "archival",
+    "move": "pushIn",
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "grade": "natural"
+   },
+   "label": "NASA · GALAXY M100, BEFORE THE FIX",
+   "source": "NASA Science",
+   "keywords": [
+    "flawed",
+    "blurry"
+   ],
+   "transition": "mirror"
+  },
+  {
+   "id": "edge",
+   "narration": "The main mirror was ground too flat at the edge. [C3]",
+   "pauseAfter": 0.15,
+   "visual": {
+    "type": "image",
+    "src": "inspect.jpg",
+    "origin": "archival",
+    "move": "panRight",
+    "focus": [
+     0.5,
+     0.5
+    ]
+   },
+   "label": "ARCHIVAL · INSPECTING THE MIRROR, 1981",
+   "source": "NASA Science",
+   "keywords": [
+    "flat",
+    "edge"
+   ],
+   "transition": "cut"
+  },
+  {
+   "id": "hair",
+   "narration": "By about one-fiftieth the thickness of a human hair. [C4]",
+   "pauseAfter": 0.4,
+   "visual": {
+    "type": "type"
+   },
+   "text": {
+    "kind": "scale",
+    "value": "1/50",
+    "sub": "of a human hair",
+    "ratio": 0.02,
+    "big": "HUMAN HAIR",
+    "small": "2.2 µm",
+    "word": "one"
+   },
+   "source": "NASA Science",
+   "keywords": [
+    "hair"
+   ],
+   "transition": "cut",
+   "sfx": [
+    "hit@one"
+   ]
+  },
+  {
+   "id": "device",
+   "narration": "The device that tested its curve was set up wrong. [C5]",
+   "pauseAfter": 0.15,
+   "visual": {
+    "type": "image",
+    "src": "report-rnc.jpg",
+    "origin": "archival",
+    "move": "pushIn",
+    "focus": [
+     0.5,
+     0.3
+    ],
+    "grade": "natural"
+   },
+   "label": "NASA REPORT FIG. 7-3 · THE TEST DEVICE",
+   "source": "NASA Science",
+   "keywords": [
+    "wrong"
+   ],
+   "transition": "cut"
+  },
+  {
+   "id": "lens",
+   "narration": "One lens sat 1.3 millimeters out of place. [C5]",
+   "pauseAfter": 0.35,
+   "visual": {
+    "type": "document",
+    "src": "report-fig74.png",
+    "origin": "archival",
+    "zoom": 1.15,
+    "zoomTo": 1.35,
+    "focus": [
+     0.48,
+     0.4
+    ],
+    "focusTo": [
+     0.47,
+     0.33
+    ],
+    "marks": [
+     {
+      "boxes": [
+       [
+        0.4284,
+        0.3113,
+        0.5138,
+        0.3463
+       ]
+      ],
+      "word": "1.3"
+     }
+    ]
+   },
+   "label": "NASA FAILURE REPORT, FIG. 7-4, 1990",
+   "source": "NASA failure report, 1990",
+   "keywords": [
+    "1.3"
+   ],
+   "transition": "cut",
+   "sfx": [
+    "hit@1.3"
+   ]
+  },
+  {
+   "id": "warned",
+   "narration": "Two other tests showed the error clearly. [C6]",
+   "pauseAfter": 0.15,
+   "visual": {
+    "type": "document",
+    "src": "report-p5.png",
+    "origin": "archival",
+    "zoom": 1.75,
+    "zoomTo": 1.55,
+    "focus": [
+     0.7,
+     0.55
+    ],
+    "focusTo": [
+     0.52,
+     0.72
+    ],
+    "marks": [
+     {
+      "boxes": [
+       [
+        0.6003,
+        0.497,
+        0.8799,
+        0.5839
+       ]
+      ],
+      "word": "showed"
+     },
+     {
+      "boxes": [
+       [
+        0.72,
+        0.6627,
+        0.9772,
+        0.7496
+       ],
+       [
+        0.0468,
+        0.7496,
+        0.3984,
+        0.8366
+       ]
+      ],
+      "word": "error"
+     }
+    ]
+   },
+   "label": "NASA FAILURE REPORT, 1990, P. IV",
+   "source": "NASA failure report, 1990",
+   "keywords": [
+    "two",
+    "clearly"
+   ],
+   "transition": "cut"
+  },
+  {
+   "id": "dismissed",
+   "narration": "Both were dismissed as flawed themselves. [C6]",
+   "pauseAfter": 0.45,
+   "visual": {
+    "type": "document",
+    "src": "report-p5.png",
+    "origin": "archival",
+    "zoom": 1.55,
+    "zoomTo": 1.25,
+    "focus": [
+     0.52,
+     0.72
+    ],
+    "focusTo": [
+     0.5,
+     0.78
+    ],
+    "marks": [
+     {
+      "boxes": [
+       [
+        0.6003,
+        0.497,
+        0.8799,
+        0.5839
+       ]
+      ],
+      "at": -1
+     },
+     {
+      "boxes": [
+       [
+        0.72,
+        0.6627,
+        0.9772,
+        0.7496
+       ],
+       [
+        0.0468,
+        0.7496,
+        0.3984,
+        0.8366
+       ]
+      ],
+      "at": -1
+     },
+     {
+      "boxes": [
+       [
+        0.4054,
+        0.7496,
+        0.9339,
+        0.8366
+       ],
+       [
+        0.0468,
+        0.8339,
+        0.4221,
+        0.9208
+       ]
+      ],
+      "word": "dismissed"
+     }
+    ]
+   },
+   "label": "NASA FAILURE REPORT, 1990, P. IV",
+   "source": "NASA failure report, 1990",
+   "keywords": [
+    "dismissed"
+   ],
+   "transition": "cut",
+   "sfx": [
+    "hit@dismissed"
+   ]
+  },
+  {
+   "id": "eva",
+   "narration": "December 1993. Astronauts make five spacewalks to repair it. [C7]",
+   "pauseAfter": 0.3,
+   "visual": {
+    "type": "video",
+    "src": "eva-1993.mp4",
+    "origin": "archival",
+    "fit": "contain",
+    "zoom": 1.55,
+    "grade": "nightGold"
+   },
+   "label": "ARCHIVAL · SERVICING MISSION 1, DEC 1993",
+   "source": "NASA Science",
+   "keywords": [
+    "five",
+    "spacewalks"
+   ],
+   "transition": "cut",
+   "sfx": [
+    "whoosh"
+   ]
+  },
+  {
+   "id": "glasses",
+   "narration": "They install corrective optics that work like a pair of glasses. [C8]",
+   "pauseAfter": 0.35,
+   "visual": {
+    "type": "image",
+    "src": "costar.jpg",
+    "origin": "archival",
+    "move": "pushIn",
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "pull": {
+     "word": "glasses",
+     "blur": 22
+    }
+   },
+   "label": "ARCHIVAL · INSTALLING COSTAR, DEC 8, 1993",
+   "source": "NASA Science",
+   "keywords": [
+    "glasses"
+   ],
+   "transition": "cut",
+   "sfx": [
+    "shimmer@glasses"
+   ],
+   "shot": {
+    "movement": "rack focus: soft until the word 'glasses', then sharp",
+    "notes": "camera effect on an astronaut photo; telescope data is never blurred or sharpened"
+   }
+  },
+  {
+   "id": "compare",
+   "narration": "Same galaxy. Before. After. [C9]",
+   "pauseAfter": 2.0,
+   "visual": {
+    "type": "compare",
+    "before": "m100-before.jpg",
+    "after": "m100-after.jpg",
+    "origin": "archival",
+    "word": "After",
+    "hold": 0.8,
+    "focus": [
+     0.5,
+     0.5
+    ]
+   },
+   "label": "NASA · GALAXY M100, WF/PC VS WFPC2",
+   "source": "NASA Science",
+   "keywords": [
+    "Before",
+    "After"
+   ],
+   "transition": "cut",
+   "sfx": [
+    "shimmer@After"
+   ]
+  },
+  {
+   "id": "close",
+   "narration": "The mistake was tiny. The warnings weren't. [A1]",
+   "pauseAfter": 0.8,
+   "visual": {
+    "type": "type",
+    "bg": "m100-after.jpg"
+   },
+   "text": {
+    "kind": "title",
+    "value": "Look closer.",
+    "sub": "Sources in the description"
+   },
+   "keywords": [
+    "warnings"
+   ],
+   "transition": "mirror"
+  }
+ ]
+}

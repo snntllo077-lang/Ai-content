@@ -44,13 +44,14 @@ if (!results.some((r) => r.check.startsWith('source'))) add('PASS', 'sources', '
 const credits = fs.existsSync(path.join(proj, 'assets/CREDITS.json')) ? JSON.parse(fs.readFileSync(path.join(proj, 'assets/CREDITS.json'), 'utf8')) : [];
 const own = new Set(sb.ownAssets ?? []);
 for (const sc of sb.scenes) {
-  const src = sc.visual?.src;
-  if (!src) continue;
-  if (!fs.existsSync(path.join(proj, 'assets', src))) add('FAIL', `asset ${sc.id}`, `missing assets/${src}`);
-  else if (!credits.some((c) => c.file === src) && !own.has(src) && sc.visual?.origin !== 'ai') add('FAIL', `licence ${sc.id}`, `${src} has no CREDITS.json entry`);
-  const c = credits.find((x) => x.file === src);
-  if (c && /CREDIT REQUIRED/.test(c.credit)) add('WARN', `credit ${sc.id}`, `${src}: CC-BY/SA, credit must appear in description`);
-  if (sc.visual?.origin === 'ai' && !/AI RECONSTRUCTION|ILLUSTRATION/.test(sc.label ?? '')) add('FAIL', `label ${sc.id}`, 'AI-generated shot without ILLUSTRATION / AI RECONSTRUCTION label');
+  const v = sc.visual ?? {};
+  for (const src of [v.src, v.before, v.after, v.bg].filter(Boolean)) {
+    if (!fs.existsSync(path.join(proj, 'assets', src))) add('FAIL', `asset ${sc.id}`, `missing assets/${src}`);
+    else if (!credits.some((c) => c.file === src) && !own.has(src) && v.origin !== 'ai') add('FAIL', `licence ${sc.id}`, `${src} has no CREDITS.json entry`);
+    const c = credits.find((x) => x.file === src);
+    if (c && /CREDIT REQUIRED/.test(c.credit)) add('WARN', `credit ${sc.id}`, `${src}: CC-BY/SA, credit must appear in description`);
+  }
+  if (v.origin === 'ai' && !/AI RECONSTRUCTION|ILLUSTRATION/.test(sc.label ?? '')) add('FAIL', `label ${sc.id}`, 'AI-generated shot without ILLUSTRATION / AI RECONSTRUCTION label');
 }
 if (!results.some((r) => /^(asset|licence|label)/.test(r.check) && r.status === 'FAIL')) add('PASS', 'media', 'every asset present, licensed and labelled');
 

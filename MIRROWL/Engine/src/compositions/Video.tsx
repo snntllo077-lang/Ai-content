@@ -10,7 +10,7 @@ import { Plate } from '../components/Plate';
 import { TextLayer } from '../components/TextLayer';
 import { C } from '../lib/brand';
 import { clamp, ease } from '../lib/motion';
-import { endCardSeconds, PROJECT, timedScenes, TimedScene } from '../lib/project';
+import { endCardSeconds, PROJECT, timedScenes, TimedScene, wordTime } from '../lib/project';
 
 const TRANS = { mirror: 0.6, fade: 0.5, sweep: 0.7, cut: 0 } as const;
 
@@ -97,7 +97,9 @@ export const Video: React.FC = () => {
       {sc && prev && tr === 'mirror' && trP < 1 && <MirrorWipe prev={prev} t={t} p={trP} />}
       <Atmosphere dust={format === 'short' ? 22 : 30} seed={`v-${sc?.id ?? 'end'}`} />
       {sc && tr === 'sweep' && trP < 1 && <LightSweepCut p={trP} />}
-      {sc?.text && <TextLayer layer={sc.text} t={t} t0={sc.t0} t1={sc.t1} format={format} />}
+      {sc?.text && (
+        <TextLayer layer={sc.text} t={t} t0={sc.t0} t1={sc.t1} format={format} cue={sc.text.kind === 'scale' ? wordTime(sc, sc.text.word, 0.9) : undefined} />
+      )}
       {sc && <Chips source={sc.source} label={sc.label} t={t} t0={sc.t0} t1={sc.t1} format={format} />}
       {showCaptions && <Captions chunks={chunks} t={t} format={format} />}
       {hasEnd && t >= endStart && (
