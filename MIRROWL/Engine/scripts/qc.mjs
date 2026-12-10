@@ -31,7 +31,7 @@ if (fs.existsSync(rep)) {
 // 2. sources: any scene stating numbers or quotes needs a source chip
 for (const sc of sb.scenes) {
   const text = `${sc.narration ?? ''} ${sc.text?.value ?? ''}`;
-  const needs = /\d/.test(text.replace(/\[C\d+\]/g, '')) || /["“”]/.test(text) || sc.text?.kind === 'number' || sc.text?.kind === 'quote';
+  const needs = /\d/.test(text.replace(/\[[A-Z]+\d+\]/g, '')) || /["“”]/.test(text) || sc.text?.kind === 'number' || sc.text?.kind === 'quote';
   if (needs && !sc.source) add('FAIL', `source ${sc.id}`, 'number/quote on screen or in narration without `source`');
 }
 if (!results.some((r) => r.check.startsWith('source'))) add('PASS', 'sources', 'every number/quote scene has a source');

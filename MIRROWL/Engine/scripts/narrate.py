@@ -54,6 +54,9 @@ MAX_TAKES = 3        # stochastic engines only
 MIN_MATCH = 0.95     # word-match rate below which a stochastic take is retried
 
 
+CLAIM_ID = re.compile(r'\s*\[[A-Z]+\d+\]')  # [C1], [H1], [A1]: research-ledger ids, never spoken or captioned
+
+
 def norm(w: str) -> str:
     return re.sub(r"[^a-z0-9']", '', w.lower().replace('’', "'"))
 
@@ -249,7 +252,7 @@ def main():
     t = lead
     scenes, report = [], []
     for sc in sb['scenes']:
-        text = sc.get('narration', '').strip()
+        text = CLAIM_ID.sub('', sc.get('narration', '')).strip()
         pause = float(sc.get('pauseAfter', 0.35))
         if not text:
             dur = float(sc.get('duration', 2.0))

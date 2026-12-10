@@ -11,7 +11,7 @@ const LIMIT: Record<Format, { words: number; chars: number }> = {
   long: { words: 8, chars: 42 },
 };
 
-const clean = (w: string) => w.replace(/\[C\d+\]/g, '');
+const clean = (w: string) => w.replace(/\[[A-Z]+\d+\]/g, '');
 const key = (w: string) => w.toLowerCase().replace(/[^a-z0-9$%.,']/g, '').replace(/[.,]$/, '');
 
 /** One-line caption chunks: break at sentence/clause ends, word and character limits, scene changes. */

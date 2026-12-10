@@ -52,7 +52,7 @@ if (fs.existsSync(tlPath)) {
     }
     flush();
   }
-  const srt = cues.map((c, i) => `${i + 1}\n${ts(c[0].t0)} --> ${ts(c[c.length - 1].t1 + 0.2)}\n${c.map((x) => x.w.replace(/\[C\d+\]/g, '')).join(' ')}\n`).join('\n');
+  const srt = cues.map((c, i) => `${i + 1}\n${ts(c[0].t0)} --> ${ts(c[c.length - 1].t1 + 0.2)}\n${c.map((x) => x.w.replace(/\[[A-Z]+\d+\]/g, '')).join(' ')}\n`).join('\n');
   fs.writeFileSync(path.join(outDir, 'captions.srt'), srt);
 }
 // media credits for the description

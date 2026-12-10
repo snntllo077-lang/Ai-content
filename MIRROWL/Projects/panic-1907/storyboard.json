@@ -1,0 +1,144 @@
+{
+  "slug": "panic-1907",
+  "title": "J.P. Morgan's $25 Million Lock-In (1907)",
+  "format": "short",
+  "voice": {
+    "engine": "qwen",
+    "id": "ryan",
+    "leadIn": 0.3
+  },
+  "captions": true,
+  "endCard": true,
+  "scenes": [
+    {
+      "id": "hook",
+      "narration": "Nobody leaves until you pay. That was J.P. Morgan's plan to stop the Panic of 1907. [H1]",
+      "pauseAfter": 0.4,
+      "visual": { "type": "image", "src": "morgan.jpg", "origin": "archival", "move": "pushIn", "focus": [0.5, 0.24] },
+      "label": "ARCHIVAL · J.P. MORGAN, 1903",
+      "source": "SOURCE · HISTORY.com",
+      "keywords": ["pay", "1907"],
+      "transition": "cut",
+      "sfx": ["hit"],
+      "shot": { "angle": "Steichen portrait, eyes in the upper third", "movement": "slow push-in to the eyes", "lighting": "archival, graded Night Gold" }
+    },
+    {
+      "id": "copper",
+      "narration": "October 1907. A failed scheme to corner a copper stock sets off a panic in New York. [C1]",
+      "pauseAfter": 0.3,
+      "visual": { "type": "image", "src": "curb.jpg", "origin": "archival", "move": "panRight", "focus": [0.5, 0.7], "grade": "mono" },
+      "label": "ARCHIVAL · CURB MARKET, NYC, 1907",
+      "source": "SOURCE · Federal Reserve History",
+      "keywords": ["copper", "panic"],
+      "transition": "cut",
+      "shot": { "angle": "the curb market where United Copper traded", "movement": "lateral pan across the hats" }
+    },
+    {
+      "id": "run",
+      "narration": "Depositors pull about $8 million out of the Knickerbocker Trust in three hours. [C2]",
+      "pauseAfter": 0.25,
+      "visual": { "type": "image", "src": "knick2.jpg", "origin": "archival", "move": "pushIn", "focus": [0.55, 0.62], "grade": "mono" },
+      "label": "ARCHIVAL · KNICKERBOCKER TRUST, NYC",
+      "text": { "kind": "number", "value": "$8M", "sub": "withdrawn in about three hours" },
+      "source": "SOURCE · Boston Fed · Federal Reserve History",
+      "keywords": ["$8"],
+      "transition": "cut",
+      "shot": { "angle": "street level, crowd and columns", "movement": "push-in on the entrance", "notes": "undated Bain photo: not labelled as the run itself" }
+    },
+    {
+      "id": "shut",
+      "narration": "Then it shuts its doors. [C2]",
+      "pauseAfter": 0.35,
+      "visual": { "type": "image", "src": "knick.jpg", "origin": "archival", "move": "pushIn", "focus": [0.55, 0.45] },
+      "label": "ARCHIVAL · KNICKERBOCKER TRUST, 1905",
+      "source": "SOURCE · Boston Fed",
+      "keywords": ["doors"],
+      "transition": "cut",
+      "sfx": ["hit"]
+    },
+    {
+      "id": "nocb",
+      "narration": "And America has no central bank to stop it. [C3]",
+      "pauseAfter": 0.3,
+      "visual": { "type": "type", "bg": "curb.jpg" },
+      "text": { "kind": "title", "value": "No central bank." },
+      "source": "SOURCE · HISTORY.com",
+      "keywords": ["central"],
+      "transition": "cut"
+    },
+    {
+      "id": "morgan",
+      "narration": "So a private banker becomes one. J.P. Morgan. [C4]",
+      "pauseAfter": 0.4,
+      "visual": { "type": "split", "src": "morgan.jpg", "origin": "archival", "focus": [0.5, 0.24] },
+      "label": "ARCHIVAL · J.P. MORGAN, 1903",
+      "source": "SOURCE · HISTORY.com",
+      "keywords": ["Morgan."],
+      "transition": "mirror",
+      "sfx": ["hit"],
+      "shot": { "movement": "mirror wipe, then the same face split gold | silver", "notes": "brand metaphor: the banker who becomes the bank" }
+    },
+    {
+      "id": "library",
+      "narration": "One night, he gathers the city's bankers in his library. [C5]",
+      "pauseAfter": 0.2,
+      "visual": { "type": "image", "src": "library.jpg", "origin": "archival", "move": "pushIn", "focus": [0.6, 0.55] },
+      "label": "ARCHIVAL · MORGAN'S LIBRARY, 1908",
+      "source": "SOURCE · HISTORY.com / The Morgan Library",
+      "keywords": ["library."],
+      "transition": "cut"
+    },
+    {
+      "id": "lock",
+      "narration": "And locks the doors. [C5]",
+      "pauseAfter": 0.45,
+      "visual": { "type": "image", "src": "library.jpg", "origin": "archival", "move": "pushIn", "focus": [0.64, 0.6], "grade": "nightGold" },
+      "label": "ARCHIVAL · MORGAN'S LIBRARY, 1908",
+      "source": "SOURCE · HISTORY.com / The Morgan Library",
+      "keywords": ["locks"],
+      "transition": "cut",
+      "sfx": ["hit"]
+    },
+    {
+      "id": "money",
+      "narration": "Nobody leaves until they put up $25 million. [C6]",
+      "pauseAfter": 0.3,
+      "visual": { "type": "type", "bg": "library.jpg" },
+      "text": { "kind": "number", "value": "$25M", "sub": "to rescue the weaker trusts" },
+      "source": "SOURCE · Boston Fed",
+      "keywords": ["$25"],
+      "transition": "cut"
+    },
+    {
+      "id": "night",
+      "narration": "It takes all night. [C7]",
+      "pauseAfter": 0.45,
+      "visual": { "type": "image", "src": "morgan.jpg", "origin": "archival", "move": "pullOut", "focus": [0.5, 0.3] },
+      "label": "ARCHIVAL · J.P. MORGAN, 1903",
+      "source": "SOURCE · Boston Fed",
+      "keywords": ["night."],
+      "transition": "fade"
+    },
+    {
+      "id": "fed",
+      "narration": "Six years later, Congress passes the Federal Reserve Act. [C8]",
+      "pauseAfter": 0.35,
+      "visual": { "type": "image", "src": "fedboard.jpg", "origin": "archival", "move": "pushIn", "focus": [0.5, 0.45] },
+      "label": "ARCHIVAL · FEDERAL RESERVE BOARD, 1914",
+      "text": { "kind": "kicker", "value": "DECEMBER 1913" },
+      "source": "SOURCE · HISTORY.com",
+      "keywords": ["Reserve"],
+      "transition": "mirror",
+      "sfx": ["shimmer"]
+    },
+    {
+      "id": "close",
+      "narration": "So the next rescue wouldn't depend on one man in a locked room. [A1]",
+      "pauseAfter": 0.8,
+      "visual": { "type": "type", "bg": "library.jpg" },
+      "text": { "kind": "title", "value": "Look closer.", "sub": "Sources in the description" },
+      "keywords": ["locked"],
+      "transition": "sweep"
+    }
+  ]
+}
