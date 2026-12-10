@@ -19,7 +19,9 @@ Paid AI generation is an **optional upgrade per shot** (reconstructions only), n
 | Node.js | 22.23 | ✅ | Engine, scripts |
 | FFmpeg | 6.1.1 (libx264, libx265, aac, libopus, libmp3lame) | ✅ | Encode, loudness, conforming clips |
 | Python | 3.13 + venv `MIRROWL/.venv` | ✅ | Pipeline tools |
-| **Kokoro-82M TTS** (ONNX, CPU) | v1.0, Apache-2.0 | ✅ verified: 3 scenes in ~10 s | Narration, free, commercial use OK |
+| **Qwen3-TTS** 0.6B CustomVoice (torch CPU, `.venv-qwen`) | Apache-2.0 | ✅ verified: ~3.4× slower than real time; trailer narration 100 % heard | **Brand narrator** (voice `ryan`, D7). Can also design and clone a unique voice. |
+| **Supertonic-3** (ONNX, CPU) | OpenRAIL-M | ✅ verified: ~4× faster than real time | Draft and fallback voice |
+| **Kokoro-82M TTS** (ONNX, CPU) | v1.0, Apache-2.0 | ✅ verified: 3 scenes in ~10 s | Fallback voice |
 | **faster-whisper** `small.en` | CPU int8 | ✅ verified | Word timestamps for captions + narration QC |
 | Pillow / NumPy | 13.0 / 2.5 | ✅ | Logo cut-outs, grading, QC sheets |
 | Fonts | Cormorant Garamond, Montserrat (OFL, via @fontsource) | ✅ | Brand typography |
@@ -37,7 +39,7 @@ The container is ephemeral. `MIRROWL/setup.sh` reinstalls everything (venv, mode
 | **Adobe** (Express / Firefly / Photoshop APIs) | ✅ signed-in account (`auth`) | Background removal, generative expand, upscaling, Express designs, font tools | Quota by plan, not checked per tool. Good for thumbnails and image cleanup. |
 | **Canva** | ✅ connected, no Brand Kit | Thumbnails, social graphics | Brand Kit is a paid Canva feature; templates still usable. |
 | **Descript / OpusClip** | connected | Long-form → Shorts clipping, transcript editing | Useful once long-form exists. |
-| **Hugging Face** | ✅ via proxy (downloads) | Open models (Kokoro, Whisper) | Used for model downloads only. |
+| **Hugging Face** | ✅ via proxy (downloads) | Open models (Qwen3-TTS, Supertonic, Kokoro, Whisper) | Used for model downloads only. |
 | Telegram plugin | ❌ failed to connect | — | Not needed for production. |
 
 ## 3. Free media sources (reachable, licence recorded per file)
@@ -58,7 +60,7 @@ The container is ephemeral. `MIRROWL/setup.sh` reinstalls everything (venv, mode
 |---|---|---|
 | Historical scenes | Real archival photos and art. Stronger for credibility than AI. | AI reconstruction only where no record exists, labelled "AI RECONSTRUCTION" |
 | Psychology / abstract topics | Classical sculpture + typography + symbolic procedural visuals | Kling / Veo clips of human expression and environments |
-| Narration | Kokoro (good, slightly synthetic) | ElevenLabs or your own recorded voice (best for long-form trust) |
+| Narration | Qwen3-TTS `ryan` with a narrator style instruction (chosen by ear over Kokoro, Supertonic-3, Pocket TTS and Chatterbox; `Audio/voice/VOICE_TEST.md`) | Your own recorded voice (best for long-form trust and D9), or a **paid** ElevenLabs plan |
 | Music | Engine-synthesized ambient beds (original, no licence risk) | Licensed library (YouTube Audio Library is free for use on YouTube) |
 | Motion | Remotion: 2.5D camera, mirror wipes, light sweeps, particles, captions | Same engine. AI clips drop in as `video` scenes. |
 

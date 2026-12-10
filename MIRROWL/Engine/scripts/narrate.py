@@ -1,7 +1,18 @@
 """MIRROWL narration: storyboard.json -> narration.wav + timeline.json (scene and word timings).
 
-    .venv/bin/python -I Engine/scripts/narrate.py Projects/<slug>            # Kokoro (free, local)
-    .venv/bin/python -I Engine/scripts/narrate.py Projects/<slug> --voice bm_fable --speed 0.95
+    .venv/bin/python -I Engine/scripts/narrate.py Projects/<slug>                 # storyboard.voice / brand default
+    .venv/bin/python -I Engine/scripts/narrate.py Projects/<slug> --engine kokoro --voice am_michael
+
+Engines (all free, local, commercial use allowed; comparison in Audio/voice/VOICE_TEST.md):
+  qwen        BRAND DEFAULT. Qwen3-TTS (Apache-2.0), ~3.4x slower than real time on CPU.
+              voice "ryan" (or any built-in speaker): preset timbre + a style instruction
+              (storyboard voice.style, per-scene "style" overrides it). Chosen by ear, 2026-12-10.
+              voice "design_X": a MIRROWL voice designed by design_voice.py, cloned from
+              Audio/voice/brand/design_X_ref.flac. voice.size "1.7B" = larger, slower model.
+              Random sampling: a scene that fails the word-match check is re-generated with
+              another seed (up to 3 takes, best kept).
+  supertonic  Supertonic-3 (OpenRAIL-M). ~4x faster than real time. Voices M1-M5, F1-F5. Good for drafts.
+  kokoro      Kokoro-82M (Apache-2.0). ~4x faster than real time. Voices am_michael, af_heart, ...
 
 Per scene: synthesise, then Whisper transcribes it with word
 timestamps. The script's own words are aligned to what Whisper heard, so captions show the script's
@@ -19,6 +30,7 @@ import json
 import re
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 import numpy as np
@@ -31,7 +43,15 @@ SR = 48000
 # Spoken forms the TTS must use. Verified with Whisper: "Mirrowl" / "Mirr-owl" are heard as
 # "Meryl" / "morale"; only "Mirror Owl" is heard correctly (bm_george, am_michael).
 LEXICON = {'MIRROWL': 'Mirror Owl', 'Mirrowl': 'Mirror Owl'}
-DEFAULT_VOICE = 'am_michael'  # best-graded US male voice in Kokoro v1.0 (VOICES.md: C+)
+DEFAULT_ENGINE = 'qwen'
+DEFAULT_VOICE = {'qwen': 'ryan', 'supertonic': 'M1', 'kokoro': 'am_michael'}
+# The MIRROWL narrator: style instruction tested 2026-12-10 (sample 05, chosen by ear).
+DEFAULT_STYLE = 'Calm, low, confident documentary narrator. Measured pace, slight pauses, quietly intriguing.'
+QWEN_PRESETS = {'aiden', 'dylan', 'eric', 'ono_anna', 'ryan', 'serena', 'sohee', 'uncle_fu', 'vivian'}
+BRAND_VOICES = ROOT / 'Audio' / 'voice' / 'brand'
+QWEN_PY = ROOT / '.venv-qwen' / 'bin' / 'python'
+MAX_TAKES = 3        # stochastic engines only
+MIN_MATCH = 0.95     # word-match rate below which a stochastic take is retried
 
 
 def norm(w: str) -> str:
@@ -51,6 +71,17 @@ def spoken_form(text: str) -> str:
     return text
 
 
+def infer_engine(voice_id) -> str:
+    """Storyboards written before engines existed name only a voice id."""
+    if not voice_id:
+        return DEFAULT_ENGINE
+    if re.fullmatch(r'[ab][fm]_\w+', voice_id):
+        return 'kokoro'
+    if re.fullmatch(r'[MF][1-5]', voice_id):
+        return 'supertonic'
+    return 'qwen'
+
+
 def tts_kokoro(text: str, voice: str, speed: float) -> np.ndarray:
     from kokoro_onnx import Kokoro
     global _K
@@ -59,6 +90,76 @@ def tts_kokoro(text: str, voice: str, speed: float) -> np.ndarray:
     lang = 'en-gb' if voice.startswith('b') else 'en-us'
     samples, sr = _K.create(text, voice=voice, speed=speed, lang=lang)
     return resample(np.asarray(samples, dtype=np.float32), sr, SR)
+
+
+def tts_supertonic(text: str, voice: str, speed: float) -> np.ndarray:
+    from supertonic import TTS
+    global _ST
+    if '_ST' not in globals():
+        _ST = TTS(auto_download=True)
+    wav, _ = _ST.synthesize(text=text, voice_style=_ST.get_voice_style(voice_name=voice),
+                            total_steps=12, speed=speed, lang='en')
+    return resample(np.asarray(wav, dtype=np.float32).reshape(-1), _ST.sample_rate, SR)
+
+
+class QwenVoice:
+    """Keeps one Qwen3-TTS worker process (in .venv-qwen) alive for the whole run."""
+
+    def __init__(self, voice: str, size: str = '0.6B'):
+        if not QWEN_PY.exists():
+            sys.exit('Qwen engine not installed: run  bash MIRROWL/setup.sh')
+        args = ['--size', size]
+        if voice.lower() in QWEN_PRESETS:
+            args += ['--speaker', voice.lower()]
+        else:
+            ref = BRAND_VOICES / f'{voice}_ref.flac'
+            if not ref.exists():
+                have = sorted(p.name[:-9] for p in BRAND_VOICES.glob('*_ref.flac'))
+                sys.exit(f'voice "{voice}" is neither a Qwen preset ({", ".join(sorted(QWEN_PRESETS))}) '
+                         f'nor a brand voice in {BRAND_VOICES} ({", ".join(have)})')
+            ref_text = json.loads((BRAND_VOICES / 'designs.json').read_text())['ref_text']
+            args += ['--ref', str(ref), '--ref-text', ref_text]
+        self.tmp = Path(tempfile.mkdtemp(prefix='mirrowl-qwen-'))
+        self.p = subprocess.Popen(
+            [str(QWEN_PY), '-I', str(Path(__file__).with_name('tts_qwen_worker.py')), *args],
+            stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)
+        if not self._reply().get('ready'):
+            sys.exit('Qwen worker failed to start (see the error above)')
+        self.n = 0
+
+    def say(self, text: str, seed: int, style: str = '') -> np.ndarray:
+        self.n += 1
+        out = self.tmp / f'{self.n}.wav'
+        self.p.stdin.write(json.dumps({'text': text, 'seed': seed, 'out': str(out), 'style': style}) + '\n')
+        self.p.stdin.flush()
+        r = self._reply()
+        if not r.get('ok'):
+            sys.exit(f'Qwen worker error: {r.get("error", "no reply")}')
+        x, sr = sf.read(out, dtype='float32')
+        return resample(x.mean(1) if x.ndim > 1 else x, sr, SR)
+
+    def _reply(self) -> dict:
+        for line in self.p.stdout:      # skip anything that is not a protocol line
+            if line.startswith('{'):
+                try:
+                    return json.loads(line)
+                except json.JSONDecodeError:
+                    pass
+        return {}
+
+    def close(self):
+        self.p.stdin.close()
+        self.p.wait(timeout=30)
+
+
+def trim(x: np.ndarray, margin: float = 0.06) -> np.ndarray:
+    """Cut leading/trailing silence (scene gaps come from pauseAfter, not from the TTS)."""
+    env = np.convolve(np.abs(x), np.ones(480) / 480, mode='same')
+    loud = np.nonzero(env > 0.02 * (env.max() or 1))[0]
+    if not len(loud):
+        return x
+    m = int(margin * SR)
+    return x[max(0, loud[0] - m): loud[-1] + m]
 
 
 def whisper_words(audio: np.ndarray):
@@ -74,6 +175,14 @@ def whisper_words(audio: np.ndarray):
             for part in w.word.strip().split():
                 out.append({'w': part, 't0': float(w.start), 't1': float(w.end)})
     return out
+
+
+def extras(script_words, heard) -> list:
+    """Heard words that match nothing in the script: fillers ("hmm"), repeats, invented words."""
+    a = [norm(w) for w in script_words]
+    b = [norm(h['w']) for h in heard]
+    sm = difflib.SequenceMatcher(a=a, b=b, autojunk=False)
+    return [heard[j]['w'] for tag, i0, i1, j0, j1 in sm.get_opcodes() if tag == 'insert' for j in range(j0, j1) if b[j]]
 
 
 def align(script_words, heard):
@@ -107,18 +216,35 @@ def align(script_words, heard):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('project')
-    ap.add_argument('--voice', default=None, help='Kokoro voice id (default: storyboard.voice or am_michael)')
-    ap.add_argument('--speed', type=float, default=None)
+    ap.add_argument('--engine', choices=sorted(DEFAULT_VOICE), default=None,
+                    help='TTS engine (default: storyboard.voice.engine or kokoro)')
+    ap.add_argument('--voice', default=None, help='voice id for the engine (default: storyboard.voice.id)')
+    ap.add_argument('--speed', type=float, default=None, help='kokoro/supertonic only')
     args = ap.parse_args()
 
     proj = Path(args.project).resolve()
     sb = json.loads((proj / 'storyboard.json').read_text())
-    voice = args.voice or sb.get('voice', {}).get('id', DEFAULT_VOICE)
-    speed = args.speed or sb.get('voice', {}).get('speed', 1.0)
+    sv = sb.get('voice', {})
+    sb_engine = sv.get('engine') or infer_engine(sv.get('id'))
+    engine = args.engine or sb_engine
+    same_engine = sb_engine == engine
+    voice = args.voice or (sv.get('id') if same_engine else None) or DEFAULT_VOICE[engine]
+    speed = args.speed or sv.get('speed', 1.0)
     lead = float(sb.get('voice', {}).get('leadIn', 0.25))
     (proj / 'audio').mkdir(exist_ok=True)
     (proj / 'qc').mkdir(exist_ok=True)
 
+    style = sv.get('style', DEFAULT_STYLE)
+    qwen = QwenVoice(voice, sv.get('size', '0.6B')) if engine == 'qwen' else None
+
+    def synth(text: str, seed: int, scene_style: str = '') -> np.ndarray:
+        if engine == 'qwen':
+            return trim(qwen.say(text, seed, scene_style or style))
+        if engine == 'supertonic':
+            return trim(tts_supertonic(text, voice, speed))
+        return tts_kokoro(text, voice, speed)
+
+    print(f'engine {engine}  voice {voice}', flush=True)
     track = [np.zeros(int(lead * SR), np.float32)]
     t = lead
     scenes, report = [], []
@@ -132,10 +258,19 @@ def main():
             t += dur
             continue
         spoken = sc.get('spoken') or spoken_form(text)  # optional TTS-only spelling ("nineteen twenty-nine")
-        audio = tts_kokoro(spoken, voice, speed)
-        heard = whisper_words(audio)
+        best = None
+        for take in range(1, (MAX_TAKES if engine == 'qwen' else 1) + 1):
+            audio = synth(spoken, seed=take, scene_style=sc.get('style', ''))
+            heard = whisper_words(audio)
+            _, misses, rate = align(spoken.split(), heard)    # QC: did the voice say what it was given?
+            extra = extras(spoken.split(), heard)              # ...and nothing else?
+            score = rate - 0.05 * len(extra)
+            if best is None or score > best[0]:
+                best = (score, audio, heard, misses, rate, extra, take)
+            if rate >= MIN_MATCH and not extra:
+                break
+        _, audio, heard, misses, rate, extra, take = best
         words, _, _ = align(text.split(), heard)          # caption timing: display spelling
-        _, misses, rate = align(spoken.split(), heard)    # QC: did the voice say what it was given?
         dur = len(audio) / SR
         track.append(audio)
         track.append(np.zeros(int(pause * SR), np.float32))
@@ -143,17 +278,26 @@ def main():
             'id': sc['id'], 't0': round(t, 3), 't1': round(t + dur + pause, 3),
             'words': [{**w, 't0': round(w['t0'] + t, 3), 't1': round(w['t1'] + t, 3)} for w in words],
         })
-        report.append(f"{sc['id']:<14} {dur:5.2f}s  match {rate*100:5.1f}%  heard: {' '.join(h['w'] for h in heard)}")
+        tk = f'  take {take}' if engine == 'qwen' else ''
+        report.append(f"{sc['id']:<14} {dur:5.2f}s  match {rate*100:5.1f}%{tk}  heard: {' '.join(h['w'] for h in heard)}")
+        n_lines = 1
         if misses:
             report.append(f"{'':<14} NOT HEARD: {' '.join(misses)}")
-        print(report[-1] if not misses else report[-2] + '\n' + report[-1], flush=True)
+            n_lines += 1
+        if extra:
+            report.append(f"{'':<14} EXTRA HEARD: {' '.join(extra)}")
+            n_lines += 1
+        print('\n'.join(report[-n_lines:]), flush=True)
         t += dur + pause
 
+    if qwen:
+        qwen.close()
     out = np.concatenate(track)
     peak = float(np.abs(out).max()) or 1.0
     out = out / peak * 10 ** (-3 / 20)  # peak -3 dBFS; loudness is set at the final mix
     sf.write(proj / 'audio' / 'narration.wav', out, SR, subtype='PCM_24')
-    timeline = {'voice': voice, 'speed': speed, 'duration': round(t, 3), 'scenes': scenes}
+    timeline = {'engine': engine, 'voice': voice, 'speed': speed if engine != 'qwen' else None,
+                'style': style if engine == 'qwen' else None, 'duration': round(t, 3), 'scenes': scenes}
     (proj / 'timeline.json').write_text(json.dumps(timeline, indent=1))
     (proj / 'qc' / 'narration_report.txt').write_text('\n'.join(report) + '\n')
     print(f'\nnarration {t:.2f}s -> {proj / "audio/narration.wav"}')

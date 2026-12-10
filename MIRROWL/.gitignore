@@ -1,5 +1,6 @@
 # environment (rebuilt by setup.sh)
 .venv/
+.venv-qwen/
 .models/
 Engine/node_modules/
 Engine/out/

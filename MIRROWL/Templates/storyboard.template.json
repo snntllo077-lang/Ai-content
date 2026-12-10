@@ -2,7 +2,7 @@
   "slug": "my-topic",
   "title": "Working title",
   "format": "short",
-  "voice": { "id": "am_michael", "speed": 0.95, "leadIn": 0.3 },
+  "voice": { "engine": "qwen", "id": "ryan", "leadIn": 0.3 },
   "scenes": [
     {
       "id": "hook",

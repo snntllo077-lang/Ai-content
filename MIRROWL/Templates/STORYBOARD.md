@@ -9,7 +9,7 @@ Working example: `Projects/channel-trailer/storyboard.json`. Blank start: `Templ
 | `slug` | string | — | folder name, export name |
 | `title` | string | — | working title |
 | `format` | `short` \| `long` | `short` | 1080×1920 or 1920×1080, 30 fps |
-| `voice` | `{id, speed, leadIn}` | `am_michael`, 1.0, 0.25 | Kokoro voice, speaking rate, silence before the first word |
+| `voice` | `{engine, id, style, size, speed, leadIn}` | `qwen`, `ryan`, narrator style, `0.6B`, 1.0, 0.25 | Narrator. `engine`: `qwen` (brand default), `supertonic` or `kokoro`. `id`: voice. `style`: Qwen speaking instruction (default: calm, low documentary narrator). `size`: Qwen `0.6B` or `1.7B`. `speed`: Kokoro/Supertonic only. `leadIn`: silence before the first word |
 | `captions` | bool | short: true, long: false | burned-in captions |
 | `endCard` | bool | true | logo end card (Shorts 4.5 s, Long 12 s for end-screen elements) |
 | `ownAssets` | string[] | [] | files you own (your photos/footage), exempt from CREDITS.json |
@@ -20,6 +20,7 @@ Working example: `Projects/channel-trailer/storyboard.json`. Blank start: `Templ
 | `id` | string | unique, used for timing |
 | `narration` | string | what is said and captioned. End factual sentences with claim ids `[C1]` (stripped from captions). |
 | `spoken` | string | optional TTS-only spelling (numbers, names). `MIRROWL` → "Mirror Owl" is automatic. |
+| `style` | string | optional Qwen speaking instruction for this scene only (e.g. "Slower, almost a whisper, building suspense."). |
 | `pauseAfter` | seconds | silence after the line (default 0.35) |
 | `duration` | seconds | only for scenes without narration |
 | `visual` | object | see below |

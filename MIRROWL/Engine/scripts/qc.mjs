@@ -22,8 +22,10 @@ if (fs.existsSync(rep)) {
     if (m && +m[2] < 95) add('WARN', `narration ${m[1]}`, `${m[2]}% matched; listen to this scene`);
   }
   const miss = lines.filter((l) => l.includes('NOT HEARD'));
-  if (!miss.length) add('PASS', 'narration', 'every script word heard');
-  else miss.forEach((l) => add('WARN', 'narration', l.trim()));
+  const extra = lines.filter((l) => l.includes('EXTRA HEARD'));
+  if (!miss.length && !extra.length) add('PASS', 'narration', 'every script word heard, nothing added');
+  miss.forEach((l) => add('WARN', 'narration', l.trim()));
+  extra.forEach((l) => add('WARN', 'narration', `${l.trim()} (filler or invented word: listen, re-narrate)`));
 } else add('FAIL', 'narration', 'no qc/narration_report.txt (run narrate.py)');
 
 // 2. sources: any scene stating numbers or quotes needs a source chip
