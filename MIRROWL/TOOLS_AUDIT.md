@@ -31,7 +31,7 @@ The container is ephemeral. `MIRROWL/setup.sh` reinstalls everything (venv, mode
 
 | Service | Account state (checked) | Usable for | Limit / note |
 |---|---|---|---|
-| **ElevenLabs** | Free tier, **9,930 / 10,000** chars used, resets **2026-12-20** | Premium TTS, SFX, music, image/video gen | ~70 chars left. Not usable for production until reset/upgrade. |
+| **ElevenLabs** | Free tier, **9,930 / 10,000** chars used, resets **2026-12-20** | Premium TTS, SFX, music, image/video gen | ~70 chars left. **Free-tier output is non-commercial only and needs attribution** (ElevenLabs help center), so the 2026-12-20 reset does not make it usable on a monetized channel. Production use needs a paid plan (Starter or higher). |
 | **Higgsfield** | Free plan, **0.1 credits**; 2 free "cameo" gens | Image/video generation (Kling, Veo, etc. via Higgsfield) | No credits. |
 | **Kling AI** (plugin) | ❌ needs authorization (claude.ai connector settings) | Image→video, text→video | Not available until you connect it. |
 | **Adobe** (Express / Firefly / Photoshop APIs) | ✅ signed-in account (`auth`) | Background removal, generative expand, upscaling, Express designs, font tools | Quota by plan, not checked per tool. Good for thumbnails and image cleanup. |
