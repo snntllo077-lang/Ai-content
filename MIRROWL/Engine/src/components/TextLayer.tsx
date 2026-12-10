@@ -106,7 +106,7 @@ export const TextLayer: React.FC<{ layer: TL; t: number; t0: number; t1: number;
   };
   const sub = (txt?: string) =>
     txt ? (
-      <div style={{ fontFamily: FONT.sans, fontWeight: 600, fontSize: T.kicker, letterSpacing: '0.22em', textTransform: 'uppercase', color: C.goldAntique }}>
+      <div style={{ fontFamily: FONT.sans, fontWeight: 600, fontSize: T.kicker, letterSpacing: '0.22em', textTransform: 'uppercase', color: C.goldAntique, textShadow: '0 2px 14px rgba(0,0,0,0.95), 0 0 3px rgba(0,0,0,0.85)' }}>
         {txt}
       </div>
     ) : null;

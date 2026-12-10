@@ -5,7 +5,7 @@
  "voice": {
   "engine": "qwen",
   "id": "ryan",
-  "leadIn": 0.3
+  "leadIn": 0.2
  },
  "captions": true,
  "endCard": true,
@@ -13,7 +13,7 @@
   {
    "id": "hook",
    "narration": "Your eye can't see a 2.2 micron mistake. [H1]",
-   "pauseAfter": 0.2,
+   "pauseAfter": 0.1,
    "visual": {
     "type": "image",
     "src": "grinding.jpg",
@@ -27,7 +27,6 @@
    "text": {
     "kind": "number",
     "value": "2.2 µm",
-    "sub": "too small to see",
     "count": true,
     "focusIn": true
    },
@@ -50,7 +49,7 @@
   {
    "id": "blurred",
    "narration": "But it blurred Hubble. And two tests caught it before launch. [H1]",
-   "pauseAfter": 0.3,
+   "pauseAfter": 0.25,
    "visual": {
     "type": "video",
     "src": "launch-1990.mp4",
@@ -77,30 +76,9 @@
    }
   },
   {
-   "id": "launch",
-   "narration": "April 24, 1990. NASA launches the Hubble Space Telescope. [C1]",
-   "pauseAfter": 0.3,
-   "visual": {
-    "type": "image",
-    "src": "deploy.jpg",
-    "origin": "archival",
-    "move": "pushIn",
-    "focus": [
-     0.5,
-     0.5
-    ]
-   },
-   "label": "ARCHIVAL · HUBBLE DEPLOYED, APRIL 25, 1990",
-   "source": "NASA",
-   "keywords": [
-    "Hubble"
-   ],
-   "transition": "fade"
-  },
-  {
    "id": "flawed",
-   "narration": "Two months later, NASA announces it's flawed. Its images are blurry. [C2]",
-   "pauseAfter": 0.35,
+   "narration": "Two months after launch, NASA announces it's flawed. Its images are blurry. [C2]",
+   "pauseAfter": 0.25,
    "visual": {
     "type": "image",
     "src": "m100-before.jpg",
@@ -123,7 +101,7 @@
   {
    "id": "edge",
    "narration": "The main mirror was ground too flat at the edge. [C3]",
-   "pauseAfter": 0.15,
+   "pauseAfter": 0.1,
    "visual": {
     "type": "image",
     "src": "inspect.jpg",
@@ -144,8 +122,8 @@
   },
   {
    "id": "hair",
-   "narration": "By about one-fiftieth the thickness of a human hair. [C4]",
-   "pauseAfter": 0.4,
+   "narration": "By about one-fiftieth of a hair's thickness. [C4]",
+   "pauseAfter": 0.25,
    "visual": {
     "type": "type"
    },
@@ -170,7 +148,7 @@
   {
    "id": "device",
    "narration": "The device that tested its curve was set up wrong. [C5]",
-   "pauseAfter": 0.15,
+   "pauseAfter": 0.1,
    "visual": {
     "type": "image",
     "src": "report-rnc.jpg",
@@ -192,7 +170,7 @@
   {
    "id": "lens",
    "narration": "One lens sat 1.3 millimeters out of place. [C5]",
-   "pauseAfter": 0.35,
+   "pauseAfter": 0.25,
    "visual": {
     "type": "document",
     "src": "report-fig74.png",
@@ -234,29 +212,29 @@
   {
    "id": "warned",
    "narration": "Two other tests showed the error clearly. [C6]",
-   "pauseAfter": 0.15,
+   "pauseAfter": 0.1,
    "visual": {
     "type": "document",
     "src": "report-p5.png",
     "origin": "archival",
-    "zoom": 1.75,
-    "zoomTo": 1.55,
+    "zoom": 1.45,
+    "zoomTo": 1.0,
     "focus": [
-     0.7,
-     0.55
+     0.62,
+     0.52
     ],
     "focusTo": [
-     0.52,
-     0.72
+     0.48,
+     0.7
     ],
     "marks": [
      {
       "boxes": [
        [
-        0.6003,
-        0.497,
-        0.8799,
-        0.5839
+        0.5859,
+        0.4971,
+        0.8567,
+        0.5821
        ]
       ],
       "word": "showed"
@@ -264,19 +242,19 @@
      {
       "boxes": [
        [
-        0.72,
-        0.6627,
-        0.9772,
-        0.7496
+        0.7018,
+        0.6591,
+        0.9509,
+        0.7441
        ],
        [
-        0.0468,
-        0.7496,
-        0.3984,
-        0.8366
+        0.0496,
+        0.7441,
+        0.3903,
+        0.8291
        ]
       ],
-      "word": "error"
+      "word": "clearly"
      }
     ]
    },
@@ -291,29 +269,29 @@
   {
    "id": "dismissed",
    "narration": "Both were dismissed as flawed themselves. [C6]",
-   "pauseAfter": 0.45,
+   "pauseAfter": 0.3,
    "visual": {
     "type": "document",
     "src": "report-p5.png",
     "origin": "archival",
-    "zoom": 1.55,
-    "zoomTo": 1.25,
+    "zoom": 1.0,
+    "zoomTo": 1.12,
     "focus": [
-     0.52,
-     0.72
+     0.48,
+     0.7
     ],
     "focusTo": [
      0.5,
-     0.78
+     0.8
     ],
     "marks": [
      {
       "boxes": [
        [
-        0.6003,
-        0.497,
-        0.8799,
-        0.5839
+        0.5859,
+        0.4971,
+        0.8567,
+        0.5821
        ]
       ],
       "at": -1
@@ -321,16 +299,16 @@
      {
       "boxes": [
        [
-        0.72,
-        0.6627,
-        0.9772,
-        0.7496
+        0.7018,
+        0.6591,
+        0.9509,
+        0.7441
        ],
        [
-        0.0468,
-        0.7496,
-        0.3984,
-        0.8366
+        0.0496,
+        0.7441,
+        0.3903,
+        0.8291
        ]
       ],
       "at": -1
@@ -338,16 +316,16 @@
      {
       "boxes": [
        [
-        0.4054,
-        0.7496,
-        0.9339,
-        0.8366
+        0.397,
+        0.7441,
+        0.909,
+        0.8291
        ],
        [
-        0.0468,
-        0.8339,
-        0.4221,
-        0.9208
+        0.0496,
+        0.8265,
+        0.4132,
+        0.9115
        ]
       ],
       "word": "dismissed"
@@ -367,7 +345,7 @@
   {
    "id": "eva",
    "narration": "December 1993. Astronauts make five spacewalks to repair it. [C7]",
-   "pauseAfter": 0.3,
+   "pauseAfter": 0.2,
    "visual": {
     "type": "video",
     "src": "eva-1993.mp4",
@@ -390,7 +368,7 @@
   {
    "id": "glasses",
    "narration": "They install corrective optics that work like a pair of glasses. [C8]",
-   "pauseAfter": 0.35,
+   "pauseAfter": 0.25,
    "visual": {
     "type": "image",
     "src": "costar.jpg",
@@ -421,14 +399,14 @@
   },
   {
    "id": "compare",
-   "narration": "Same galaxy. Before. After. [C9]",
-   "pauseAfter": 2.0,
+   "narration": "The same galaxy, before and after. [C9]",
+   "pauseAfter": 1.5,
    "visual": {
     "type": "compare",
     "before": "m100-before.jpg",
     "after": "m100-after.jpg",
     "origin": "archival",
-    "word": "After",
+    "word": "before",
     "hold": 0.8,
     "focus": [
      0.5,
@@ -438,18 +416,18 @@
    "label": "NASA · GALAXY M100, WF/PC VS WFPC2",
    "source": "NASA Science",
    "keywords": [
-    "Before",
-    "After"
+    "before",
+    "after"
    ],
    "transition": "cut",
    "sfx": [
-    "shimmer@After"
+    "shimmer@before"
    ]
   },
   {
    "id": "close",
    "narration": "The mistake was tiny. The warnings weren't. [A1]",
-   "pauseAfter": 0.8,
+   "pauseAfter": 0.4,
    "visual": {
     "type": "type",
     "bg": "m100-after.jpg"
