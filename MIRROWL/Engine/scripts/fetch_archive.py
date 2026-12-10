@@ -4,6 +4,7 @@
     .venv/bin/python -I Engine/scripts/fetch_archive.py search aic "stock exchange"
     .venv/bin/python -I Engine/scripts/fetch_archive.py search commons "Wall Street 1929"
     .venv/bin/python -I Engine/scripts/fetch_archive.py search nasa "earth at night"
+    .venv/bin/python -I Engine/scripts/fetch_archive.py search nasa-video "STS-61 spacewalk"   # footage (MP4)
     .venv/bin/python -I Engine/scripts/fetch_archive.py search loc "curb market brokers"
     .venv/bin/python -I Engine/scripts/fetch_archive.py get met 247173 Projects/<slug> [--as bust.jpg]
     .venv/bin/python -I Engine/scripts/fetch_archive.py restore Projects/<slug>   # re-download every file in CREDITS.json
@@ -177,11 +178,28 @@ def nasa_item(nid):
     return nasa_fmt(it['data'][0], big)
 
 
+def nasa_video_search(q, n):
+    d = get_json(f'https://images-api.nasa.gov/search?media_type=video&q={urllib.parse.quote(q)}')
+    return [nasa_fmt(it['data'][0], None) for it in d.get('collection', {}).get('items', [])[:n]]
+
+
+def nasa_video_item(nid):
+    """Archival NASA footage: the largest web MP4 (~large, else ~orig, ~medium)."""
+    d = get_json(f'https://images-api.nasa.gov/search?nasa_id={urllib.parse.quote(nid)}')
+    it = d['collection']['items'][0]
+    assets = [a['href'] for a in get_json(f'https://images-api.nasa.gov/asset/{urllib.parse.quote(nid)}')['collection']['items']]
+    mp4 = [h for h in assets if h.lower().endswith('.mp4')]
+    pick = next((h for tag in ('~large', '~orig', '~medium') for h in mp4 if tag in h), mp4[0] if mp4 else None)
+    return nasa_fmt(it['data'][0], pick)
+
+
 def nasa_fmt(dd, href):
     return {
         'source': 'nasa', 'id': dd['nasa_id'], 'title': dd.get('title'), 'creator': dd.get('photographer') or dd.get('center') or 'NASA',
         'date': (dd.get('date_created') or '')[:10], 'licence': 'NASA media (generally not copyrighted; check description)',
         'url': f"https://images.nasa.gov/details/{dd['nasa_id']}", 'image': href, 'credit': 'NASA',
+        # third-party material sometimes sits in NASA's library: the description names it
+        'notes': re.sub(r'\s+', ' ', strip_html(dd.get('description') or ''))[:400],
     }
 
 
@@ -244,8 +262,8 @@ def loc_item(lccn):
     }
 
 
-SEARCH = {'met': met_search, 'aic': aic_search, 'commons': commons_search, 'nasa': nasa_search, 'loc': loc_search}
-ITEM = {'met': met_item, 'aic': aic_item, 'commons': commons_item, 'nasa': nasa_item, 'loc': loc_item}
+SEARCH = {'met': met_search, 'aic': aic_search, 'commons': commons_search, 'nasa': nasa_search, 'nasa-video': nasa_video_search, 'loc': loc_search}
+ITEM = {'met': met_item, 'aic': aic_item, 'commons': commons_item, 'nasa': nasa_item, 'nasa-video': nasa_video_item, 'loc': loc_item}
 
 
 def main():
