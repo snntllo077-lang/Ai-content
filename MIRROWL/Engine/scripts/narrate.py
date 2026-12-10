@@ -250,6 +250,8 @@ def take_issues(spoken: str, heard: list, audio: np.ndarray) -> list:
         issues.append(f"slow read ({said / max(span, 0.1):.1f} words/s)")
     if spoken.rstrip().endswith(('.', '!')) and heard[-1]['w'].endswith('?'):
         issues.append('sounds like a question')
+    elif sum(w['w'].endswith('?') for w in heard) > spoken.count('?'):
+        issues.append('a statement inside the line sounds like a question')
     return issues
 
 

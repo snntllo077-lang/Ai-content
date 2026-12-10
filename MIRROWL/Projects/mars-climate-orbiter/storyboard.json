@@ -336,7 +336,7 @@
     },
     {
       "id": "arrival",
-      "narration": "The plan: pass Mars at 226 kilometers. The survivable minimum: 80. Actual: about 57. [M9]",
+      "narration": "The plan was to pass 226 kilometers above Mars. The survivable minimum was 80. It came in at about 57. [M9]",
       "pauseAfter": 0.2,
       "visual": {
         "type": "video",
