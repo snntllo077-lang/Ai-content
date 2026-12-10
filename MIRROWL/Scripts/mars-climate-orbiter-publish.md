@@ -19,7 +19,20 @@ Dropped for accuracy: "The $0 Fix That Could Have Saved…" (no source gives a c
 - **Type:** Montserrat 800, ivory, with RIGHT in gold `#D4AF6A`. Two lines in the upper safe area, clear of the NASA logo.
 - On Shorts the cover is a frame picked in the upload flow. Pick it at 0:06.
 
-## Description
+## Description (upload this)
+```
+NASA lost the Mars Climate Orbiter in 1999 to a units mix-up. Ground software reported thruster pushes in pound-seconds; the spec said newton-seconds. The spacecraft's own software had it right.
+
+Sources:
+• NASA investigation report (1999): https://llis.nasa.gov/llis_lib/pdf/1009464main1_0641-mr.pdf
+• NASA Science: https://science.nasa.gov/mission/mars-climate-orbiter/
+
+Media: NASA/KSC, NASA/JPL/MSSS, NASA/JPL/USGS. Mars view: illustration, altitudes to scale. Music: original. Narration: synthetic voice.
+
+#mars #nasa #space
+```
+
+## Full credits and notes (record; the long form of the description)
 ```
 NASA lost the Mars Climate Orbiter in 1999 to a units mix-up. The spacecraft's own software did the math correctly, in metric. A ground software file reported thruster pushes in pound-seconds instead of the newton-seconds the spec required, so the navigators underestimated those pushes by a factor of 4.45.
 

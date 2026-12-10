@@ -16,7 +16,16 @@ Other titles scored 90: "The Other Side of the Story You Know", "What Most Peopl
 ## Where it goes
 YouTube Studio → Customization → Layout → "Channel trailer for people who haven't subscribed". Upload it as a normal public video first, then pick it there. The trailer is 9:16 and 33 s, so YouTube may file it as a Short. It still works as the trailer.
 
-## Description
+## Description (upload this)
+```
+MIRROWL: real stories, real sources. Short documentaries about the moments where history turned. Every video links its sources.
+
+Images: The Met (CC0), Library of Congress. Music: original. Narration: synthetic voice.
+
+#mirrowl #history #documentary
+```
+
+## Full credits and notes (record; the long form of the description)
 ```
 MIRROWL tells real stories with real sources. Short documentaries about the moments where history turned, from a Wall Street panic in 1907 to a telescope launched with a flawed mirror. Every claim is linked in the description.
 

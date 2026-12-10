@@ -18,7 +18,22 @@ Dropped despite a 100 score: "How One Banker Ended the Panic of 1907" (overclaim
 - **Contrast:** the portrait is already near-black around the face. Darken the background to `#050505` so the gold and ivory hold at feed size. No outline or glow.
 - On Shorts the cover is usually a frame you pick in the upload flow. The hook's first second (portrait + push-in) is that frame.
 
-## Description
+## Description (upload this)
+```
+In 1907, with no central bank, J.P. Morgan kept New York's bankers in his library all night until they put up $25 million. The road to the Federal Reserve.
+
+Sources:
+• Federal Reserve History: https://www.federalreservehistory.org/essays/panic-of-1907
+• Boston Fed: https://www.bostonfed.org/about/pubs/panicof1.pdf
+• HISTORY.com: https://www.history.com/articles/federal-reserve-bank-origins-history
+The locked doors come from the Morgan Library's director; the Boston Fed says "according to some accounts".
+
+Images: Library of Congress, Wikimedia Commons (public domain, CC0). Music: original. Narration: synthetic voice.
+
+#panicof1907 #jpmorgan #history
+```
+
+## Full credits and notes (record; the long form of the description)
 ```
 In 1907, with no central bank, J.P. Morgan kept New York's bankers in his library all night until they put up $25 million. The Panic of 1907, and the road to the Federal Reserve.
 

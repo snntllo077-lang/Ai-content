@@ -19,7 +19,22 @@ Other titles scored 76–94. "Two Tests Caught Hubble's Flaw. Both Were Dismisse
 - **Type:** Montserrat 800, ivory, with GLASSES in gold `#D4AF6A`. Two lines in the upper safe area, clear of the seam.
 - On Shorts the cover is a frame picked in the upload flow. Pick the compare scene at the hold (both halves visible).
 
-## Description
+## Description (upload this)
+```
+Hubble's main mirror was ground too flat by 2.2 microns, about 1/50 of a human hair. Two tests showed the error before launch. Both were dismissed.
+
+Sources:
+• NASA, Hubble's Mirror Flaw: https://science.nasa.gov/mission/hubble/observatory/design/optics/hubbles-mirror-flaw/
+• NASA, Servicing Mission 1: https://science.nasa.gov/mission/hubble/observatory/missions-to-hubble/servicing-mission-1/
+• NASA failure report (Allen, 1990): https://ntrs.nasa.gov/citations/19910003124
+• Eye resolution: https://www.guinnessworldrecords.com/world-records/smallest-visible-object
+
+Media: NASA. Music: original. Narration: synthetic voice.
+
+#hubble #nasa #space
+```
+
+## Full credits and notes (record; the long form of the description)
 ```
 Hubble's main mirror was ground too flat at the edge by 2.2 microns, about 1/50 of a human hair. Two tests showed the error before launch, and both were dismissed. Here is NASA's own report.
 
