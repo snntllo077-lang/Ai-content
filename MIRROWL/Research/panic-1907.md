@@ -50,7 +50,8 @@ None used. The hook is a paraphrase (see H1), shown without quotation marks.
 | Copper corner / panic | "Brokers signalling, curb market, New York City", 1907 (LoC 93508733, no known restrictions) | — |
 | Knickerbocker run | Knickerbocker Trust Co., exterior with street crowd, Bain News Service, undated (LoC via Commons, public domain). Postcard "Knickerbocker Trust Company, N.Y. City", 1905 (LoC 2025672286) | Not labelled as the run itself: the Bain photo is undated |
 | Morgan's library | "J.P. Morgan's private library, New York, N.Y.", Detroit Publishing Co., 1908 (LoC 2016814567) | — |
-| Federal Reserve | "The Federal Reserve Board 1914", Harris & Ewing (Commons, public domain), if the download succeeds | — |
+| Locked doors | Morgan Library & Museum, East Room, photo by JLukz, 2026 (Commons, CC0). Shown with the chip TODAY · THE MORGAN LIBRARY | — (a real photo of the real room, clearly dated as today) |
+| Federal Reserve | "FEDERAL RESERVE BOARD", Harris & Ewing, LoC 2016858946 (no known restrictions). LoC dates it only "between 1905 and 1945" from unverified caption data, so the chip says UNDATED | — |
 
 No AI reconstruction is needed: every beat has a real archival image.
 
