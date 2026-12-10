@@ -15,13 +15,15 @@ Dropped for accuracy: "The $0 Fix That Could Have Saved…" (no source gives a c
 
 ## Cover frame brief (winner)
 - **Words (3):** IT WAS RIGHT. They don't repeat the title, and `title.py` passes the pairing (100). Alternative: METRIC. CORRECT. (also 100).
-- **Image:** the orbiter under its NASA / JPL cover at Kennedy (KSC-98pc1084), the 2.5D frame where the focus snaps sharp. It's the frame of the line "Its own computer had the right numbers", at about 0:06.
+- **Image:** the orbiter under its NASA / JPL cover at Kennedy (KSC-98pc1084), the 2.5D frame where the focus snaps sharp. It's the frame of the line "Its own computer had the right numbers", at about 0:04.5 (v2).
 - **Type:** Montserrat 800, ivory, with RIGHT in gold `#D4AF6A`. Two lines in the upper safe area, clear of the NASA logo.
-- On Shorts the cover is a frame picked in the upload flow. Pick it at 0:06.
+- On Shorts the cover is a frame picked in the upload flow. Pick it at 0:04.5 (v2 film cut).
 
 ## Description (upload this)
 ```
-NASA lost the Mars Climate Orbiter in 1999 to a units mix-up. Ground software reported thruster pushes in pound-seconds; the spec said newton-seconds. The spacecraft's own software had it right.
+NASA lost the Mars Climate Orbiter in 1999 to a units mix-up. Ground software reported thruster pushes in pound-seconds; the spec said newton-seconds. The spacecraft's own software had it right. An emergency burn could have lifted it higher. It was discussed, and never made.
+
+Would you have fired it?
 
 Sources:
 • NASA investigation report (1999): https://llis.nasa.gov/llis_lib/pdf/1009464main1_0641-mr.pdf
@@ -62,7 +64,7 @@ MIRROWL — Look closer.
 ## YouTube Studio settings
 - **Category:** Education. **Language:** English. **Audience:** No, it's not made for kids.
 - **Subtitles:** upload `captions.srt` from `Final_Exports/mars-climate-orbiter/` as English.
-- **Altered or synthetic content:** Yes (the conservative choice). The Mars limb at 0:36–0:46 is a computer render built from real Viking data, and it looks photographic. It's labelled ILLUSTRATION on screen. YouTube asks for the label on realistic content that could be taken for real footage of a place or event (help page "Disclosing use of GenAI content", checked 2026-12-10). For a non-sensitive topic the label appears in the expanded description, so it costs nothing and fits the channel's sourcing promise.
+- **Altered or synthetic content:** Yes (the conservative choice). The Mars limb (0:28–0:38 and the closing 0:51–0:53 in the v2 film cut) is a computer render built from real Viking data, and it looks photographic. It's labelled ILLUSTRATION on screen. YouTube asks for the label on realistic content that could be taken for real footage of a place or event (help page "Disclosing use of GenAI content", checked 2026-12-10). For a non-sensitive topic the label appears in the expanded description, so it costs nothing and fits the channel's sourcing promise.
 - **Title A/B:** if Studio offers "Test & compare", run title 1 against title 2.
 
 ## Tags (upload this)
