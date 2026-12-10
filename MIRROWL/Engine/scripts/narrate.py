@@ -220,6 +220,7 @@ def said_len(token: str) -> int:
 
 
 TEMPO_GAP = (0.36, 0.24)  # with voice.tempo: pauses inside a line longer than 0.36 s are cut to 0.24 s
+BRISK_TAKES = 3           # with voice.tempo > 1: takes heard per line; the shortest clean one is kept
 
 
 def stretch(x: np.ndarray, tempo: float) -> np.ndarray:
@@ -385,7 +386,7 @@ def main():
             t += dur
             continue
         spoken = sc.get('spoken') or spoken_form(text)  # optional TTS-only spelling ("nineteen twenty-nine")
-        best = None
+        best, passing = None, []
         for take in range(1, (MAX_TAKES if engine == 'qwen' else 1) + 1):
             audio = synth(spoken, seed=take, scene_style=sc.get('style', ''))
             if tempo != 1.0:
@@ -397,10 +398,17 @@ def main():
             extra = extras(parts(spoken.split()), split_heard(heard))           # ...and nothing else?
             issues = take_issues(spoken, heard, audio)          # ...and in a usable way?
             score = rate - 0.05 * len(extra) - 0.1 * len(issues)
+            clean = rate >= MIN_MATCH and not extra and not issues
             if best is None or score > best[0]:
                 best = (score, audio, heard, misses, rate, extra, take, issues)
-            if rate >= MIN_MATCH and not extra and not issues:
-                break
+            if clean:
+                passing.append((len(audio), audio, heard, misses, rate, extra, take, issues))
+                # a faster read (tempo > 1) hears BRISK_TAKES takes and keeps the tightest clean one;
+                # otherwise the first clean take wins
+                if tempo == 1.0 or take >= BRISK_TAKES:
+                    break
+        if passing:
+            best = (0.0,) + min(passing, key=lambda c: c[0])[1:]
         _, audio, heard, misses, rate, extra, take, issues = best
         if heard and heard[0]['t0'] > MAX_LEAD:               # junk before the line: cut it off
             cut = heard[0]['t0'] - 0.1
