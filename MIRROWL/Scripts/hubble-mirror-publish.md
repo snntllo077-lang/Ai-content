@@ -24,10 +24,10 @@ Other titles scored 76–94. "Two Tests Caught Hubble's Flaw. Both Were Dismisse
 Hubble's main mirror was ground too flat at the edge by 2.2 microns, about 1/50 of a human hair. Two tests showed the error before launch, and both were dismissed. Here is NASA's own report.
 
 📚 SOURCES (every claim in this video)
-[C1, C2, C3, C5, C8, C9] NASA Science, "Hubble's Mirror Flaw" (updated 2025). https://science.nasa.gov/mission/hubble/observatory/design/optics/hubbles-mirror-flaw/
-[H1, C3, C4, C7, C8] NASA Science, "Servicing Mission 1". https://science.nasa.gov/mission/hubble/observatory/missions-to-hubble/servicing-mission-1/
-[H1, C5, C6, A1] L. Allen et al., "The Hubble Space Telescope Optical Systems Failure Report", NASA TM-103443, November 1990. https://ntrs.nasa.gov/citations/19910003124
-[H1, eye] Guinness World Records, "Smallest visible object" (eye resolution ≈ 100 microns at 25 cm). https://www.guinnessworldrecords.com/world-records/smallest-visible-object
+• NASA Science, "Hubble's Mirror Flaw" (updated 2025). https://science.nasa.gov/mission/hubble/observatory/design/optics/hubbles-mirror-flaw/
+• NASA Science, "Servicing Mission 1". https://science.nasa.gov/mission/hubble/observatory/missions-to-hubble/servicing-mission-1/
+• L. Allen et al., "The Hubble Space Telescope Optical Systems Failure Report", NASA TM-103443, November 1990. https://ntrs.nasa.gov/citations/19910003124
+• Guinness World Records, "Smallest visible object" (eye resolution ≈ 100 microns at 25 cm). https://www.guinnessworldrecords.com/world-records/smallest-visible-object
 Note: the two warning tests were discounted by the contractor, Perkin-Elmer. The report says NASA managers were "unaware that discrepant data existed", so the video does not say "NASA ignored the warnings". No cost figure is given because none appears in these sources.
 
 🖼 MEDIA CREDITS (all NASA)
@@ -45,6 +45,12 @@ Note: the two warning tests were discounted by the contractor, Perkin-Elmer. The
 MIRROWL — Look closer.
 #hubble #nasa #space
 ```
+
+## YouTube Studio settings
+- **Category:** Education. **Language:** English. **Audience:** No, it's not made for kids.
+- **Subtitles:** upload `captions.srt` from `Final_Exports/hubble-mirror/` as English (the burned-in captions are styled; the SRT makes the words searchable and gives viewers a CC option).
+- **Altered or synthetic content:** No. The narrator is a stock synthetic voice, not a real person's likeness, and every image is real archival or NASA material. YouTube asks for the label on realistic content that could be mistaken for real people, places or events (help page "Disclosing use of GenAI content", checked 2026-12-10). The description says the narration is synthetic anyway.
+- **Title A/B:** if Studio offers "Test & compare" for this upload, run title 1 against title 2.
 
 ## Tags (disambiguation only)
 Hubble Space Telescope, Hubble mirror flaw, spherical aberration, Hubble 1990, STS-31, Servicing Mission 1, STS-61, COSTAR, WFPC2, Allen Report, Perkin-Elmer, null corrector, M100 before and after, NASA history, MIRROWL

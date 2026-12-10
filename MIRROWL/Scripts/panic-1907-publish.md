@@ -23,9 +23,9 @@ Dropped despite a 100 score: "How One Banker Ended the Panic of 1907" (overclaim
 In 1907, with no central bank, J.P. Morgan kept New York's bankers in his library all night until they put up $25 million. The Panic of 1907, and the road to the Federal Reserve.
 
 📚 SOURCES — every claim in this video
-[C1, C2, C3 context] Jon R. Moen & Ellis W. Tallman, "The Panic of 1907", Federal Reserve History, Federal Reserve, 2015. https://www.federalreservehistory.org/essays/panic-of-1907
-[C2, C4, C5, C6, C7] Federal Reserve Bank of Boston, "Panic of 1907" (education booklet). https://www.bostonfed.org/about/pubs/panicof1.pdf
-[C3, C4, C5, C8] Ellen Sheng, "The Financial Panic That Led to the Start of the Federal Reserve", HISTORY.com, A&E Television Networks, 2025 (updated 2026). https://www.history.com/articles/federal-reserve-bank-origins-history
+• Jon R. Moen & Ellis W. Tallman, "The Panic of 1907", Federal Reserve History, Federal Reserve, 2015. https://www.federalreservehistory.org/essays/panic-of-1907
+• Federal Reserve Bank of Boston, "Panic of 1907" (education booklet). https://www.bostonfed.org/about/pubs/panicof1.pdf
+• Ellen Sheng, "The Financial Panic That Led to the Start of the Federal Reserve", HISTORY.com, A&E Television Networks, 2025 (updated 2026). https://www.history.com/articles/federal-reserve-bank-origins-history
 Note: the locked doors are stated by The Morgan Library & Museum's director (via HISTORY.com); the Boston Fed booklet says "according to some accounts". The famous "key in his pocket" detail is left out: we could not verify it at the source.
 
 🖼 MEDIA CREDITS
@@ -43,6 +43,12 @@ Note: the locked doors are stated by The Morgan Library & Museum's director (via
 MIRROWL — Look closer.
 #panicof1907 #jpmorgan #history
 ```
+
+## YouTube Studio settings
+- **Category:** Education. **Language:** English. **Audience:** No, it's not made for kids.
+- **Subtitles:** upload `captions.srt` from `Final_Exports/panic-1907/` as English (the burned-in captions are styled; the SRT makes the words searchable and gives viewers a CC option).
+- **Altered or synthetic content:** No. The narrator is a stock synthetic voice, not a real person's likeness, and every image is real archival or NASA material. YouTube asks for the label on realistic content that could be mistaken for real people, places or events (help page "Disclosing use of GenAI content", checked 2026-12-10). The description says the narration is synthetic anyway.
+- **Title A/B:** if Studio offers "Test & compare" for this upload, run title 1 against title 2.
 
 ## Tags (disambiguation only)
 Panic of 1907, J.P. Morgan, JP Morgan, Pierpont Morgan, Knickerbocker Trust, Federal Reserve history, Federal Reserve Act 1913, bank run, financial crisis history, Wall Street history, Morgan Library, central bank, MIRROWL
