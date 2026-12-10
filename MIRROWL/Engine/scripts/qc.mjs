@@ -26,6 +26,7 @@ if (fs.existsSync(rep)) {
   if (!miss.length && !extra.length) add('PASS', 'narration', 'every script word heard, nothing added');
   miss.forEach((l) => add('WARN', 'narration', l.trim()));
   extra.forEach((l) => add('WARN', 'narration', `${l.trim()} (filler or invented word: listen, re-narrate)`));
+  lines.filter((l) => l.includes('TAKE ISSUES')).forEach((l) => add('WARN', 'narration', `${l.trim()} (best of all takes: listen; change the line or its style)`));
 } else add('FAIL', 'narration', 'no qc/narration_report.txt (run narrate.py)');
 
 // 2. sources: any scene stating numbers or quotes needs a source chip

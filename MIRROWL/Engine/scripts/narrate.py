@@ -9,8 +9,11 @@ Engines (all free, local, commercial use allowed; comparison in Audio/voice/VOIC
               (storyboard voice.style, per-scene "style" overrides it). Chosen by ear, 2026-12-10.
               voice "design_X": a MIRROWL voice designed by design_voice.py, cloned from
               Audio/voice/brand/design_X_ref.flac. voice.size "1.7B" = larger, slower model.
-              Random sampling: a scene that fails the word-match check is re-generated with
-              another seed (up to 3 takes, best kept).
+              Random sampling: a scene is re-generated with another seed (up to 4 takes, best
+              kept) when a word is missing or added, when there is junk before the first word,
+              when the read is dragged (< 1.6 words/s) or when a statement sounds like a question.
+              Silences longer than 0.6 s inside a line are shortened to 0.45 s.
+              Takes are cached in audio/takes/: a re-run only synthesises lines that changed.
   supertonic  Supertonic-3 (OpenRAIL-M). ~4x faster than real time. Voices M1-M5, F1-F5. Good for drafts.
   kokoro      Kokoro-82M (Apache-2.0). ~4x faster than real time. Voices am_michael, af_heart, ...
 
@@ -26,6 +29,7 @@ Writes into the project folder:
 """
 import argparse
 import difflib
+import hashlib
 import json
 import re
 import subprocess
@@ -50,8 +54,12 @@ DEFAULT_STYLE = 'Calm, low, confident documentary narrator. Measured pace, sligh
 QWEN_PRESETS = {'aiden', 'dylan', 'eric', 'ono_anna', 'ryan', 'serena', 'sohee', 'uncle_fu', 'vivian'}
 BRAND_VOICES = ROOT / 'Audio' / 'voice' / 'brand'
 QWEN_PY = ROOT / '.venv-qwen' / 'bin' / 'python'
-MAX_TAKES = 3        # stochastic engines only
+MAX_TAKES = 4        # stochastic engines only
 MIN_MATCH = 0.95     # word-match rate below which a stochastic take is retried
+MAX_GAP = 0.6        # silence inside a line longer than this is shortened to KEEP_GAP
+KEEP_GAP = 0.45
+MAX_LEAD = 0.6       # s of sound before the first recognised word: junk, the take is rejected
+MIN_WPS = 1.6        # slower than this (words/s) sounds dragged: the take is retried
 
 
 CLAIM_ID = re.compile(r'\s*\[[A-Z]+\d+\]')  # [C1], [H1], [A1]: research-ledger ids, never spoken or captioned
@@ -165,6 +173,48 @@ def trim(x: np.ndarray, margin: float = 0.06) -> np.ndarray:
     return x[max(0, loud[0] - m): loud[-1] + m]
 
 
+def tighten(x: np.ndarray, max_gap: float = MAX_GAP, keep: float = KEEP_GAP) -> np.ndarray:
+    """Shorten silences inside a line: the voice sometimes stops for 1-2 s mid-sentence.
+    Silence = 20 ms frames more than 25 dB below the line's loud frames (95th percentile)."""
+    hop = int(0.02 * SR)
+    n = len(x) // hop
+    if n < 3:
+        return x
+    db = 20 * np.log10(np.sqrt(np.mean(x[:n * hop].reshape(n, hop) ** 2, axis=1)) + 1e-9)
+    silent = db < np.percentile(db, 95) - 25
+    parts, last, i = [], 0, 0
+    while i < n:
+        if not silent[i]:
+            i += 1
+            continue
+        j = i
+        while j < n and silent[j]:
+            j += 1
+        if 0 < i and j < n and (j - i) * hop / SR > max_gap:
+            half = int(keep / 2 * SR)
+            parts.append(x[last:i * hop + half])
+            last = j * hop - half
+        i = j
+    parts.append(x[last:])
+    return np.concatenate(parts)
+
+
+def take_issues(spoken: str, heard: list, audio: np.ndarray) -> list:
+    """Problems the word match cannot see: junk before the first word, a dragged read, a question
+    where the script has a statement."""
+    if not heard:
+        return ['nothing recognised']
+    issues = []
+    if heard[0]['t0'] > MAX_LEAD:
+        issues.append(f"{heard[0]['t0']:.1f}s of sound before the first word")
+    span = heard[-1]['t1'] - heard[0]['t0']
+    if len(heard) >= 3 and len(heard) / max(span, 0.1) < MIN_WPS:
+        issues.append(f"slow read ({len(heard) / max(span, 0.1):.1f} words/s)")
+    if spoken.rstrip().endswith(('.', '!')) and heard[-1]['w'].endswith('?'):
+        issues.append('sounds like a question')
+    return issues
+
+
 def whisper_words(audio: np.ndarray):
     from faster_whisper import WhisperModel
     global _W
@@ -184,8 +234,12 @@ def extras(script_words, heard) -> list:
     """Heard words that match nothing in the script: fillers ("hmm"), repeats, invented words."""
     a = [norm(w) for w in script_words]
     b = [norm(h['w']) for h in heard]
+    # Whisper writes "$25 million" as "25 million dollars" (and "%" as "percent"): not an added word
+    unit = {'dollar', 'dollars'} if any('$' in w for w in script_words) else set()
+    unit |= {'percent'} if any('%' in w for w in script_words) else set()
     sm = difflib.SequenceMatcher(a=a, b=b, autojunk=False)
-    return [heard[j]['w'] for tag, i0, i1, j0, j1 in sm.get_opcodes() if tag == 'insert' for j in range(j0, j1) if b[j]]
+    return [heard[j]['w'] for tag, i0, i1, j0, j1 in sm.get_opcodes() if tag == 'insert' for j in range(j0, j1)
+            if b[j] and b[j] not in unit]
 
 
 def align(script_words, heard):
@@ -240,12 +294,22 @@ def main():
     style = sv.get('style', DEFAULT_STYLE)
     qwen = QwenVoice(voice, sv.get('size', '0.6B')) if engine == 'qwen' else None
 
+    cache = proj / 'audio' / 'takes'   # one wav per (engine, voice, style, text, seed): re-runs only redo what changed
+    cache.mkdir(exist_ok=True)
+
     def synth(text: str, seed: int, scene_style: str = '') -> np.ndarray:
+        key = json.dumps([engine, voice, sv.get('size', '0.6B'), scene_style or style if engine == 'qwen' else speed, text, seed, MAX_GAP, KEEP_GAP])
+        f = cache / (hashlib.sha1(key.encode()).hexdigest()[:16] + '.wav')
+        if f.exists():
+            return sf.read(f, dtype='float32')[0]
         if engine == 'qwen':
-            return trim(qwen.say(text, seed, scene_style or style))
-        if engine == 'supertonic':
-            return trim(tts_supertonic(text, voice, speed))
-        return tts_kokoro(text, voice, speed)
+            audio = tighten(trim(qwen.say(text, seed, scene_style or style)))
+        elif engine == 'supertonic':
+            audio = tighten(trim(tts_supertonic(text, voice, speed)))
+        else:
+            audio = tts_kokoro(text, voice, speed)
+        sf.write(f, audio, SR, subtype='FLOAT')
+        return audio
 
     print(f'engine {engine}  voice {voice}', flush=True)
     track = [np.zeros(int(lead * SR), np.float32)]
@@ -267,12 +331,17 @@ def main():
             heard = whisper_words(audio)
             _, misses, rate = align(spoken.split(), heard)    # QC: did the voice say what it was given?
             extra = extras(spoken.split(), heard)              # ...and nothing else?
-            score = rate - 0.05 * len(extra)
+            issues = take_issues(spoken, heard, audio)          # ...and in a usable way?
+            score = rate - 0.05 * len(extra) - 0.1 * len(issues)
             if best is None or score > best[0]:
-                best = (score, audio, heard, misses, rate, extra, take)
-            if rate >= MIN_MATCH and not extra:
+                best = (score, audio, heard, misses, rate, extra, take, issues)
+            if rate >= MIN_MATCH and not extra and not issues:
                 break
-        _, audio, heard, misses, rate, extra, take = best
+        _, audio, heard, misses, rate, extra, take, issues = best
+        if heard and heard[0]['t0'] > MAX_LEAD:               # junk before the line: cut it off
+            cut = heard[0]['t0'] - 0.1
+            audio = audio[int(cut * SR):]
+            heard = [{**h, 't0': h['t0'] - cut, 't1': h['t1'] - cut} for h in heard]
         words, _, _ = align(text.split(), heard)          # caption timing: display spelling
         dur = len(audio) / SR
         track.append(audio)
@@ -289,6 +358,9 @@ def main():
             n_lines += 1
         if extra:
             report.append(f"{'':<14} EXTRA HEARD: {' '.join(extra)}")
+            n_lines += 1
+        if issues:
+            report.append(f"{'':<14} TAKE ISSUES: {'; '.join(issues)}")
             n_lines += 1
         print('\n'.join(report[-n_lines:]), flush=True)
         t += dur + pause

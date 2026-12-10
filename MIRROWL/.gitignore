@@ -11,6 +11,7 @@ Engine/src/generated/
 Audio/sfx/*.wav
 Audio/voice/samples/*.wav
 Projects/*/audio/*.wav
+Projects/*/audio/takes/
 Projects/*/qc/
 Projects/*/assets/*
 !Projects/*/assets/CREDITS.json
