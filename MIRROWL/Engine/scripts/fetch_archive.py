@@ -213,6 +213,15 @@ def loc_search(q, n):
     return out
 
 
+def loc_date(created: str) -> str:
+    """'[between ca. 1907 and 1920]' -> 'between ca. 1907 and 1920'; 'c[between 1908 and 1915]' -> 'c. between 1908 and 1915'; '1905.' -> '1905'."""
+    c = created.strip()
+    circa = c.startswith('c') and not c[:1].isdigit() and c[1:2] in '[0123456789'
+    c = re.sub(r'^c(?=[\[\d])', '', c).strip('[]. ')
+    c = c.replace('[', '').replace(']', '')
+    return ('c. ' + c) if circa and c else c
+
+
 def loc_item(lccn):
     d = loc_get(f'https://www.loc.gov/item/{urllib.parse.quote(lccn)}/?fo=json')
     it = d.get('item', {})
@@ -223,9 +232,14 @@ def loc_item(lccn):
     jpg = sorted([f for f in files if f.get('mimetype') == 'image/jpeg'], key=lambda f: f.get('width') or 0)
     image = (tif[0]['url'] if tif else (jpg[-1]['url'] if jpg else None))
     creators = it.get('contributor_names') or it.get('creators') or []
+    # `date` is often a placeholder (the first year of a range, or a collection's start year, as
+    # "1905-01-01" for every Harris & Ewing photo): the catalogue's own wording is the honest date
+    cp = it.get('created_published') or []
+    cp = (cp[0] if isinstance(cp, list) and cp else cp) or ''
+    date = loc_date(cp) or it.get('date')
     return {
         'source': 'loc', 'id': lccn, 'title': it.get('title'), 'creator': ', '.join(creators) if isinstance(creators, list) else str(creators),
-        'date': it.get('date'), 'licence': 'No known restrictions' if LOC_OK.search(rights) else 'NOT CLEARED: ' + rights[:80],
+        'date': date, 'licence': 'No known restrictions' if LOC_OK.search(rights) else 'NOT CLEARED: ' + rights[:80],
         'url': f'https://www.loc.gov/item/{lccn}/', 'image': image, 'credit': 'Library of Congress, Prints & Photographs Division',
     }
 

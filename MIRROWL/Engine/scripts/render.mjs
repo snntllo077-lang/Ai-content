@@ -59,7 +59,11 @@ if (fs.existsSync(tlPath)) {
 const cr = path.join(proj, 'assets/CREDITS.json');
 if (fs.existsSync(cr)) {
   const list = JSON.parse(fs.readFileSync(cr, 'utf8'));
-  const lines = list.map((c) => `• ${c.title}${c.date ? ` (${c.date})` : ''}, ${c.creator ? `${c.creator}, ` : ''}${c.credit}. ${c.url}`);
+  const day = (d) => String(d || '').replace(/[ T]\d\d:\d\d(:\d\d)?.*$/, ''); // drop upload times
+  const lines = list.map((c) => {
+    const who = c.creator && !String(c.credit).includes(c.creator) ? `${c.creator}, ` : '';
+    return `• ${c.title}${c.date ? ` (${day(c.date)})` : ''}, ${who}${c.credit}. ${c.url}`;
+  });
   fs.writeFileSync(path.join(outDir, 'description-credits.txt'), `🖼 MEDIA CREDITS\n${lines.join('\n')}\n`);
 }
 console.log(`\nfinal -> ${path.relative(path.resolve(ENGINE, '..'), final)}  (loudness in: ${m.input_i} LUFS, ${m.input_tp} dBTP)`);
