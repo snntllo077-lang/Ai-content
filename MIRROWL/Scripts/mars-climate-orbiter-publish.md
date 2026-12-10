@@ -1,6 +1,6 @@
 # Publish pack — mars-climate-orbiter (YouTube Short)
 
-**File:** `Final_Exports/mars-climate-orbiter/mars-climate-orbiter-short.mp4`: 1080×1920, H.264 (~10 Mb/s), 30 fps, 1,785 frames (59.5 s; the container reports 59.6 s), −13.9 LUFS, −1.3 dBTP. QC: all PASS (narration word-match 100 % on all 10 lines with no added words; sources; licences; spec; loudness; flashes, worst 1/s). One WARN: "slow read" on the altitudes line. It's a false positive from the old pace counter, which scored "226" as one word. With the fixed counter (`said_len` in narrate.py) the line runs at 1.8 words/s, above the 1.6 floor. Its pauses land on the three numbers, as each altitude line is drawn. Captions: `captions.srt` next to the MP4.
+**File (v2, film cut, 2026-12-10):** `Final_Exports/mars-climate-orbiter/mars-climate-orbiter-short.mp4`: 1080×1920, H.264 (~11 Mb/s), 30 fps, 1,600 frames (53.3 s; the container reports 53.4 s), −14.1 LUFS, −1.5 dBTP. QC: all PASS, no WARN (narration word-match 100 % on all 12 lines, every number heard exactly; sources; licences; spec; loudness; flashes, worst 2/s). Look `film` (full colour), narration tempo 1.12, no logo end card: the closing question, then a 0.4 s dip to black for the loop. Captions: `captions.srt` next to the MP4. v1 (Night Gold, 59.5 s, logo end card) is in git history.
 
 Written with youtube-agent `yt-package` (`title.py`) and `yt-seo`. Nothing here is published automatically.
 
