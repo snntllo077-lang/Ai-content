@@ -102,7 +102,7 @@ export const Video: React.FC = () => {
         <TextLayer layer={sc.text} t={t} t0={sc.t0} t1={sc.t1} format={format} scene={sc} cue={sc.text.kind === 'scale' ? wordTime(sc, sc.text.word, 0.9) : undefined} />
       )}
       {sc && <Chips source={sc.source} label={sc.label} t={t} t0={sc.t0} t1={sc.t1} format={format} />}
-      {showCaptions && <Captions chunks={chunks} t={t} format={format} />}
+      {showCaptions && sc?.captions !== false && <Captions chunks={chunks} t={t} format={format} />}
       {hasEnd && t >= endStart && (
         <AbsoluteFill style={{ background: `radial-gradient(ellipse 60% 50% at 50% 45%, ${C.charcoal} 0%, ${C.black} 75%)` }}>
           <Atmosphere dust={24} shaft seed="end" />

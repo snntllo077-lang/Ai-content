@@ -399,8 +399,10 @@ def main():
             _, misses, rate = align(parts(spoken.split()), split_heard(heard))  # QC: did the voice say what it was given?
             extra = extras(parts(spoken.split()), split_heard(heard))           # ...and nothing else?
             issues = take_issues(spoken, heard, audio)          # ...and in a usable way?
-            score = rate - 0.05 * len(extra) - 0.1 * len(issues)
-            clean = rate >= MIN_MATCH and not extra and not issues
+            # a number is never allowed to slip: "226" heard as "206" is a factual error, not a 95 % match
+            wrong_number = any(any(c.isdigit() for c in w) for w in misses + extra)
+            score = rate - 0.05 * len(extra) - 0.1 * len(issues) - 0.5 * wrong_number
+            clean = rate >= MIN_MATCH and not extra and not issues and not wrong_number
             if best is None or score > best[0]:
                 best = (score, audio, heard, misses, rate, extra, take, issues)
             if clean:
@@ -410,7 +412,7 @@ def main():
                 if tempo == 1.0 or take >= BRISK_TAKES:
                     break
         if passing:
-            best = (0.0,) + min(passing, key=lambda c: c[0])[1:]
+            best = (0.0,) + min(passing, key=lambda c: (-c[4], c[0]))[1:]  # best match first, then the tightest
         _, audio, heard, misses, rate, extra, take, issues = best
         if heard and heard[0]['t0'] > MAX_LEAD:               # junk before the line: cut it off
             cut = heard[0]['t0'] - 0.1

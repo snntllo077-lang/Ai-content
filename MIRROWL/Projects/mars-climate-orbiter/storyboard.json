@@ -459,7 +459,7 @@
         ],
         "focusTo": [
           0.36,
-          0.9
+          0.8
         ],
         "marks": [
           {
@@ -534,7 +534,7 @@
         "value": "Would you have fired it?",
         "sub": "Sources in the description"
       },
-      "label": "ILLUSTRATION · MARS AT ARRIVAL ALTITUDE",
+      "label": "ILLUSTRATION · MARS FROM VIKING DATA",
       "keywords": [
         "fired"
       ],
@@ -545,7 +545,8 @@
       "shot": {
         "angle": "the rendered limb of Mars, the question over black sky",
         "notes": "replaces the brand end card (owner request, 2026-12-10); the last 0.4 s dips to black for a clean loop"
-      }
+      },
+      "captions": false
     }
   ],
   "look": "film"

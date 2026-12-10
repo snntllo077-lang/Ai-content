@@ -102,6 +102,8 @@ export type Scene = {
   narration?: string;
   spoken?: string;
   pauseAfter?: number;
+  /** false: no captions during this scene (e.g. a closing title that already shows the spoken words). */
+  captions?: boolean;
   duration?: number;
   visual: Visual;
   text?: TextLayer;

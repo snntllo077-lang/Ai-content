@@ -11,6 +11,7 @@ Working example: `Projects/channel-trailer/storyboard.json`. Blank start: `Templ
 | `format` | `short` \| `long` | `short` | 1080×1920 or 1920×1080, 30 fps |
 | `voice` | `{engine, id, style, size, speed, tempo, leadIn}` | `qwen`, `ryan`, narrator style, `0.6B`, 1.0, 1.0, 0.25 | Narrator. `engine`: `qwen` (brand default), `supertonic` or `kokoro`. `id`: voice. `style`: Qwen speaking instruction (default: calm, low documentary narrator). `size`: Qwen `0.6B` or `1.7B`. `speed`: Kokoro/Supertonic only. `tempo`: any engine, e.g. 1.12 = 12 % faster read with the same pitch (rubberband time-stretch after the take, pauses inside lines cut to 0.24 s, scene pauses scaled; cached takes are reused). `leadIn`: silence before the first word |
 | `captions` | bool | short: true, long: false | burned-in captions |
+| `captions` (scene) | bool | true | `false` hides captions during that scene, e.g. a closing title that shows the spoken words |
 | `endCard` | bool | true | logo end card (Shorts 4.5 s, Long 12 s for end-screen elements) |
 | `look` | `brand` \| `film` | `brand` | `brand`: Night Gold identity. `film` (owner-approved per video): full colour with a teal/orange split-tone grade, deep-navy plates, amber captions, telemetry cyan for reference data and Mars orange for the value that matters (pass tones `cool`/`hot`). Without an end card the last 0.4 s dips to black and the music fades over 0.9 s |
 | `ownAssets` | string[] | [] | files you own (your photos/footage), exempt from CREDITS.json |
