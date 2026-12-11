@@ -1,5 +1,6 @@
 import React from 'react';
 import { Composition } from 'remotion';
+import { V11, V11_FRAMES } from './odd/v11';
 import { V10, V10_FRAMES } from './odd/v10';
 import { V09, V09_FRAMES } from './odd/v09';
 import { V08, V08_FRAMES } from './odd/v08';
@@ -29,6 +30,7 @@ export const Root: React.FC = () => (
     <Composition id="Odd08" component={V08} durationInFrames={V08_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="Odd09" component={V09} durationInFrames={V09_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="Odd10" component={V10} durationInFrames={V10_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="Odd11" component={V11} durationInFrames={V11_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="RigTest" component={RigTest} durationInFrames={60} fps={30} width={1920} height={1080} />
   </>
 );
