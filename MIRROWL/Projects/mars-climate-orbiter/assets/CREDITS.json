@@ -177,5 +177,17 @@
     "url": "https://images.nasa.gov/details/KSC-98pc1735",
     "credit": "NASA",
     "notes": "KENNEDY SPACE CENTER, FLA. -- In the Spacecraft Assembly and Encapsulation Facility -2 (SAEF-2), the Mars Climate Orbiter (top) is lowered toward the third stage of the Boeing Delta II launch vehicle below it, to which it will be attached. The third stage is a solid-propellant Thiokol Star 48B booster, the same final stage used in the 1996 launch of Mars Global Surveyor. Targeted for launch on Dec"
+  },
+  {
+    "source": "nasa",
+    "creator": "NASA Mars Climate Orbiter Mishap Investigation Board",
+    "date": "1999-11-10",
+    "licence": "NASA media (generally not copyrighted; check description)",
+    "url": "https://llis.nasa.gov/llis_lib/pdf/1009464main1_0641-mr.pdf",
+    "credit": "NASA",
+    "file": "report-p19-last.png",
+    "id": "MCO MIB Phase I Report p.19 (last line)",
+    "title": "Mars Climate Orbiter Mishap Investigation Board Phase I Report, p. 19 (Contributing Cause No. 3: TCM-5)",
+    "notes": "PDF page rendered at 400 dpi with pdftoppm, cropped to the line \"onboard procedure was initiated, but was never executed.\"; text unaltered"
   }
 ]

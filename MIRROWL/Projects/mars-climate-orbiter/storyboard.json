@@ -669,17 +669,32 @@
         {
           "word": "never",
           "visual": {
-            "zoom": 2.0,
-            "zoomTo": 2.08,
+            "src": "report-p19-last.png",
+            "zoom": 1.9,
+            "zoomTo": 1.98,
             "focus": [
-              0.5,
-              0.93
+              0.7,
+              0.5
             ],
             "focusTo": [
-              0.52,
-              0.93
+              0.71,
+              0.5
+            ],
+            "marks": [
+              {
+                "boxes": [
+                  [
+                    0.0266,
+                    0.0838,
+                    0.9511,
+                    0.7359
+                  ]
+                ],
+                "at": -1
+              }
             ]
-          }
+          },
+          "label": "NASA MISHAP BOARD · SAME PARAGRAPH, LAST LINE"
         }
       ]
     },
