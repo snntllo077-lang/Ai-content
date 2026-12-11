@@ -61,7 +61,9 @@ if (fs.existsSync(cr)) {
   const list = JSON.parse(fs.readFileSync(cr, 'utf8'));
   const day = (d) => String(d || '').replace(/[ T]\d\d:\d\d(:\d\d)?.*$/, ''); // drop upload times
   // only media the storyboard uses, once per original item (crops and cuts share their source's URL)
-  const used = new Set(sb.scenes.flatMap((s) => [s.visual?.src, s.visual?.before, s.visual?.after, s.visual?.bg]).filter(Boolean));
+  // every picture on screen: each scene's visual and every cut inside it (`shots`)
+  const vis = (v) => [v?.src, v?.before, v?.after, v?.bg];
+  const used = new Set(sb.scenes.flatMap((s) => [...vis(s.visual), ...(s.shots ?? []).flatMap((sh) => vis(sh.visual))]).filter(Boolean));
   const seen = new Set();
   const lines = list.filter((c) => used.has(c.file) && !seen.has(c.url) && seen.add(c.url)).map((c) => {
     const who = c.creator && !String(c.credit).includes(c.creator) ? `${c.creator}, ` : '';

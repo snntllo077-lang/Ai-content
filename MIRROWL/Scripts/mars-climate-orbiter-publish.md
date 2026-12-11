@@ -1,6 +1,6 @@
 # Publish pack — mars-climate-orbiter (YouTube Short)
 
-**File (v2, film cut, 2026-12-10):** `Final_Exports/mars-climate-orbiter/mars-climate-orbiter-short.mp4`: 1080×1920, H.264 (~11 Mb/s), 30 fps, 1,600 frames (53.3 s; the container reports 53.4 s), −14.1 LUFS, −1.5 dBTP. QC: all PASS, no WARN (narration word-match 100 % on all 12 lines, every number heard exactly; sources; licences; spec; loudness; flashes, worst 2/s). Look `film` (full colour), narration tempo 1.12, no logo end card: the closing question, then a 0.4 s dip to black for the loop. Captions: `captions.srt` next to the MP4. v1 (Night Gold, 59.5 s, logo end card) is in git history.
+**File (v3, fast cut, 2026-12-11):** `Final_Exports/mars-climate-orbiter/mars-climate-orbiter-short.mp4`: 1080×1920, H.264 (~11.6 Mb/s), 30 fps, 1,480 frames (49.3 s; the container reports 49.4 s), −14.1 LUFS, −1.5 dBTP. QC: all PASS, no WARN (narration word-match 100 % on all 12 lines, every number heard exactly; sources; licences, cut-ins included; spec; loudness; flashes, worst 1/s). Narrator: Qwen3-TTS 1.7B `ryan` with the brisk natural style (D7b), 186 wpm, tempo 1.08. 22 shots (cuts on narrated words inside scenes), look `film`, no logo end card: the closing question, then a 0.4 s dip to black for the loop. Captions: `captions.srt` next to the MP4. v2 (53.3 s, 0.6B voice, 12 shots) is kept as `mars-climate-orbiter-short-v2.mp4` (not in git); v1 is in git history.
 
 Written with youtube-agent `yt-package` (`title.py`) and `yt-seo`. Nothing here is published automatically.
 
@@ -50,7 +50,11 @@ Note: the video doesn't say the orbiter "burned up". The board says it was eithe
 • Delta II launch of Mars Climate Orbiter, Dec 11, 1998 (KSC-98pc1838), NASA/KSC. https://images.nasa.gov/details/KSC-98pc1838
 • Mars Climate Orbiter on its workstand at Kennedy, Sept 14, 1998 (KSC-98pc1084), NASA/KSC. https://images.nasa.gov/details/KSC-98pc1084
 • Mars Climate Orbiter and Mars Polar Lander in SAEF-2, Oct 16, 1998 (KSC-98pc1352), NASA/KSC. https://images.nasa.gov/details/KSC-98pc1352
-• Pages 17 and 22 of the Mishap Investigation Board Phase I Report (Nov 10, 1999), NASA. https://llis.nasa.gov/llis_lib/pdf/1009464main1_0641-mr.pdf
+• Mars Climate Orbiter at Launch Complex 17A, free of its canister, Dec 1, 1998 (KSC-98pc1816), NASA/KSC. https://images.nasa.gov/details/KSC-98pc1816
+• A technician works on Mars Climate Orbiter in SAEF-2, Oct 16, 1998 (KSC-98pc1351), NASA/KSC. https://images.nasa.gov/details/KSC-98pc1351
+• Mars Climate Orbiter in place for its spin test, Nov 16, 1998 (KSC-98pc1723), NASA/KSC. https://images.nasa.gov/details/KSC-98pc1723
+• Mars Climate Orbiter lowered toward the Delta II third stage, Nov 24, 1998 (KSC-98pc1735), NASA/KSC. https://images.nasa.gov/details/KSC-98pc1735
+• Pages 17, 19 and 22 of the Mishap Investigation Board Phase I Report (Nov 10, 1999), NASA. https://llis.nasa.gov/llis_lib/pdf/1009464main1_0641-mr.pdf
 • The orbiter's first view of Mars, Sept 7, 1999 (PIA02330), NASA/JPL/MSSS; the original is 200×200 px, shown with its pixels enlarged, not upscaled. https://images.nasa.gov/details/PIA02330
 • Mars surface: Viking MDIM 2.1 colour mosaic, NASA/JPL/USGS (via NASA Mars Trek and Wikimedia Commons, public domain). The limb view and the altitude lines are a MIRROWL illustration, with the altitudes drawn to scale.
 
