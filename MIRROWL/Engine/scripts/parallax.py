@@ -147,6 +147,12 @@ def project(proj: Path, only: str | None) -> None:
             continue
         m = tl.get(sc['id'])
         dur = (m['t1'] - m['t0'] if m else sc.get('duration', 3)) + 0.5
+        if m and sc.get('shots') and sc['shots'][0].get('word'):
+            # the clip plays only until the first cut: the whole move happens inside shot 0
+            k = lambda w: ''.join(c for c in str(w).lower() if c.isalnum())
+            cue = next((w['t0'] for w in m['words'] if k(w['w']).startswith(k(sc['shots'][0].get('word', '')))), None)
+            if cue is not None:
+                dur = cue - m['t0'] + 0.5
         out = proj / 'assets' / 'px' / f"{sc['id']}.mp4"
         render(proj / 'assets' / v['src'], out, dur, px.get('move', 'dolly'), px.get('amount', 0.06),
                tuple(v.get('focus', (0.5, 0.45))))

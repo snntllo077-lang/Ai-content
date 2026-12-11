@@ -4,11 +4,15 @@
     .venv/bin/python -I Engine/scripts/narrate.py Projects/<slug> --engine kokoro --voice am_michael
 
 Engines (all free, local, commercial use allowed; comparison in Audio/voice/VOICE_TEST.md):
-  qwen        BRAND DEFAULT. Qwen3-TTS (Apache-2.0), ~3.4x slower than real time on CPU.
+  qwen        BRAND DEFAULT. Qwen3-TTS (Apache-2.0), 1.7B model, ~5x slower than real time on CPU.
               voice "ryan" (or any built-in speaker): preset timbre + a style instruction
-              (storyboard voice.style, per-scene "style" overrides it). Chosen by ear, 2026-12-10.
+              (storyboard voice.style, per-scene "style" overrides it). Voice chosen by ear 2026-12-10;
+              1.7B + brisk natural style since 2026-12-11. voice.size "0.6B" is faster (~3.4x) but
+              ignores style instructions (qwen_tts drops them for that model).
+              voice.takes: clean takes heard per line, the tightest kept. voice.gap [max, keep]: with a
+              tempo, pauses inside a line longer than max are cut to keep (default [0.36, 0.24]).
               voice "design_X": a MIRROWL voice designed by design_voice.py, cloned from
-              Audio/voice/brand/design_X_ref.flac. voice.size "1.7B" = larger, slower model.
+              Audio/voice/brand/design_X_ref.flac.
               Random sampling: a scene is re-generated with another seed (up to 4 takes, best
               kept) when a word is missing or added, when there is junk before the first word,
               when the read is dragged (< 1.6 words/s) or when a statement sounds like a question.
@@ -49,8 +53,11 @@ SR = 48000
 LEXICON = {'MIRROWL': 'Mirror Owl', 'Mirrowl': 'Mirror Owl'}
 DEFAULT_ENGINE = 'qwen'
 DEFAULT_VOICE = {'qwen': 'ryan', 'supertonic': 'M1', 'kokoro': 'am_michael'}
-# The MIRROWL narrator: style instruction tested 2026-12-10 (sample 05, chosen by ear).
-DEFAULT_STYLE = 'Calm, low, confident documentary narrator. Measured pace, slight pauses, quietly intriguing.'
+# The MIRROWL narrator since 2026-12-11 (owner asked for a more realistic, faster voice): the 1.7B model, which
+# follows the style line (the 0.6B model drops it), reading briskly and naturally. 1.7B ~5x slower than real time.
+DEFAULT_STYLE = ('Confident American narrator of a fast-paced YouTube Short. Quick, energetic, warm and natural '
+                 'delivery, crisp emphasis, short pauses.')
+DEFAULT_SIZE = '1.7B'
 QWEN_PRESETS = {'aiden', 'dylan', 'eric', 'ono_anna', 'ryan', 'serena', 'sohee', 'uncle_fu', 'vivian'}
 BRAND_VOICES = ROOT / 'Audio' / 'voice' / 'brand'
 QWEN_PY = ROOT / '.venv-qwen' / 'bin' / 'python'
@@ -351,17 +358,25 @@ def main():
     speed = args.speed or sv.get('speed', 1.0)
     lead = float(sb.get('voice', {}).get('leadIn', 0.25))
     tempo = float(sv.get('tempo', 1.0))  # > 1: faster read, same voice (rubberband time-stretch per line)
+    gap = tuple(sv.get('gap', TEMPO_GAP))   # with tempo: pauses inside a line longer than gap[0] are cut to gap[1]
+    # clean takes heard per line before the tightest is kept (default: BRISK_TAKES with a tempo, else the first)
+    want = int(sv.get('takes', BRISK_TAKES if tempo > 1 else 1))
     (proj / 'audio').mkdir(exist_ok=True)
     (proj / 'qc').mkdir(exist_ok=True)
 
     style = sv.get('style', DEFAULT_STYLE)
-    qwen = QwenVoice(voice, sv.get('size', '0.6B')) if engine == 'qwen' else None
+    # designed voices are cloned with the Base model, cached at 0.6B
+    size = sv.get('size', DEFAULT_SIZE if voice.lower() in QWEN_PRESETS else '0.6B')
+    if engine == 'qwen' and size == '0.6B' and voice.lower() in QWEN_PRESETS:
+        # qwen_tts drops `instruct` for the 0.6B model: style lines are silently ignored there
+        print('note: the 0.6B model ignores style instructions (voice.size "1.7B" follows them)', flush=True)
+    qwen = QwenVoice(voice, size) if engine == 'qwen' else None
 
     cache = proj / 'audio' / 'takes'   # one wav per (engine, voice, style, text, seed): re-runs only redo what changed
     cache.mkdir(exist_ok=True)
 
     def synth(text: str, seed: int, scene_style: str = '') -> np.ndarray:
-        key = json.dumps([engine, voice, sv.get('size', '0.6B'), scene_style or style if engine == 'qwen' else speed, text, seed, MAX_GAP, KEEP_GAP])
+        key = json.dumps([engine, voice, size, scene_style or style if engine == 'qwen' else speed, text, seed, MAX_GAP, KEEP_GAP])
         f = cache / (hashlib.sha1(key.encode()).hexdigest()[:16] + '.wav')
         if f.exists():
             return sf.read(f, dtype='float32')[0]
@@ -393,7 +408,7 @@ def main():
             audio = synth(spoken, seed=take, scene_style=sc.get('style', ''))
             if tempo != 1.0:
                 # sped up before it is heard: the take is chosen, checked and timed as it will be used
-                audio = tighten(stretch(audio, tempo), *TEMPO_GAP)
+                audio = tighten(stretch(audio, tempo), *gap)
             heard = whisper_words(audio)
             # compared hyphen-split: "newton-seconds" matches whether Whisper writes it joined or as two words
             _, misses, rate = align(parts(spoken.split()), split_heard(heard))  # QC: did the voice say what it was given?
@@ -407,9 +422,8 @@ def main():
                 best = (score, audio, heard, misses, rate, extra, take, issues)
             if clean:
                 passing.append((len(audio), audio, heard, misses, rate, extra, take, issues))
-                # a faster read (tempo > 1) hears BRISK_TAKES takes and keeps the tightest clean one;
-                # otherwise the first clean take wins
-                if tempo == 1.0 or take >= BRISK_TAKES:
+                # hear `want` clean takes (a brisk read: BRISK_TAKES) and keep the tightest one
+                if len(passing) >= want:
                     break
         if passing:
             best = (0.0,) + min(passing, key=lambda c: (-c[4], c[0]))[1:]  # best match first, then the tightest
@@ -447,7 +461,8 @@ def main():
     peak = float(np.abs(out).max()) or 1.0
     out = out / peak * 10 ** (-3 / 20)  # peak -3 dBFS; loudness is set at the final mix
     sf.write(proj / 'audio' / 'narration.wav', out, SR, subtype='PCM_24')
-    timeline = {'engine': engine, 'voice': voice, 'speed': speed if engine != 'qwen' else None, 'tempo': tempo,
+    timeline = {'engine': engine, 'voice': voice, 'size': size if engine == 'qwen' else None,
+                'speed': speed if engine != 'qwen' else None, 'tempo': tempo,
                 'style': style if engine == 'qwen' else None, 'duration': round(t, 3), 'scenes': scenes}
     (proj / 'timeline.json').write_text(json.dumps(timeline, indent=1))
     (proj / 'qc' / 'narration_report.txt').write_text('\n'.join(report) + '\n')

@@ -1,6 +1,7 @@
 // QC stills from one bundle, tiled into a contact sheet.
 //   node scripts/stills.mjs <CompositionId> <t1> <t2> ...      (seconds)
 //   node scripts/stills.mjs Video scenes                         (each scene at t0 + 40 %)
+//   node scripts/stills.mjs Video shots                          (each shot, cuts inside scenes included)
 //   SCALE=0.5 COLS=3 OUT=out/sheet.jpg node scripts/stills.mjs ...
 import fs from 'node:fs';
 import path from 'node:path';
@@ -23,6 +24,20 @@ if (rest[0] === 'scenes') {
   const sc = gen.timeline?.scenes ?? [];
   shots = sc.map((s) => ({ label: s.id, t: s.t0 + (s.t1 - s.t0) * 0.4 }));
   if (sc.length) shots.push({ label: 'end card', t: sc[sc.length - 1].t1 + 3.2 });
+} else if (rest[0] === 'shots') {
+  // one still per shot (cuts inside scenes included), at 45 % of the shot
+  const gen = JSON.parse(fs.readFileSync(path.join(ENGINE, 'src/generated/project.json'), 'utf8'));
+  const key = (w) => String(w).toLowerCase().replace(/[^a-z0-9]/g, '');
+  shots = [];
+  for (const s of gen.timeline?.scenes ?? []) {
+    const cuts = gen.storyboard?.scenes.find((x) => x.id === s.id)?.shots ?? [];
+    const starts = [s.t0];
+    for (const sh of cuts) {
+      const w = sh.word ? s.words.find((x) => key(x.w).startsWith(key(sh.word))) : null;
+      starts.push(Math.max(starts[starts.length - 1], (w ? w.t0 : s.t0 + (sh.at ?? 0)) - 0.06));
+    }
+    starts.forEach((a, i) => shots.push({ label: `${s.id}${i ? `#${i}` : ''}`, t: a + ((starts[i + 1] ?? s.t1) - a) * 0.45 }));
+  }
 } else shots = rest.map((s) => ({ label: `${(+s).toFixed(2)}s`, t: +s }));
 
 const exePath = process.env.REMOTION_BROWSER_EXECUTABLE ?? '/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell';

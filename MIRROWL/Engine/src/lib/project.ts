@@ -113,6 +113,20 @@ export type Scene = {
   transition?: 'cut' | 'fade' | 'mirror' | 'sweep';
   sfx?: (Sfx | `${Sfx}@${string}`)[]; // "shimmer@glasses": on that narrated word, not at the scene start
   shot?: { angle?: string; movement?: string; lighting?: string; aiPrompt?: string; notes?: string };
+  /** Cuts inside the scene: the picture changes on each shot's narrated `word` (or `at` s into the scene). */
+  shots?: Shot[];
+};
+
+/** One cut inside a scene. `visual` is merged onto the scene's visual when the type is the same (a tighter framing
+ *  of the same page or photo) and replaces it otherwise. Text, captions and the source chip carry on across the cut;
+ *  `label` replaces the provenance chip's text from the cut on. A shot never re-uses the scene's parallax clip. */
+export type Shot = {
+  word?: string;
+  at?: number;
+  visual: Partial<Visual> & { type?: Visual['type'] };
+  label?: string;
+  source?: string;
+  punch?: boolean; // default true: the shot lands 5 % tight and settles in 0.3 s
 };
 
 type Sfx = 'hit' | 'whoosh' | 'shimmer' | 'riser' | 'drop'; // drop: a carrier tone cut dead on its @word
@@ -127,6 +141,48 @@ export const wordTime = (scene: TimedScene, word?: string, at = 0) => {
     if (w) return w.t0;
   }
   return scene.t0 + at;
+};
+
+/** Cuts land this much before the cue word starts: the eye arrives with the word. */
+export const CUT_LEAD = 0.06;
+
+/** Start time of every shot of a scene (the scene's own visual is shot 0). */
+export const shotStarts = (scene: TimedScene): number[] => {
+  const s = [scene.t0];
+  for (const sh of scene.shots ?? []) s.push(Math.max(s[s.length - 1], wordTime(scene, sh.word, sh.at ?? 0) - CUT_LEAD));
+  return s;
+};
+
+export type ShotState = { scene: TimedScene; k: number; t0: number; label?: string; source?: string; punch: boolean };
+
+/** The shot on screen at time t: a TimedScene whose visual and t0/t1 are the shot's (Plate renders it unchanged). */
+export const shotAt = (scene: TimedScene, t: number): ShotState => {
+  const shots = scene.shots ?? [];
+  if (!shots.length) return { scene, k: 0, t0: scene.t0, label: scene.label, source: scene.source, punch: false };
+  const starts = shotStarts(scene);
+  let k = 0;
+  for (let i = 1; i < starts.length; i++) if (t >= starts[i]) k = i;
+  const t0 = starts[k];
+  const t1 = k + 1 < starts.length ? starts[k + 1] : scene.t1;
+  if (k === 0) return { scene: { ...scene, t1 }, k, t0, label: scene.label, source: scene.source, punch: false };
+  const sh = shots[k - 1];
+  const base = scene.visual as Record<string, unknown>;
+  const same = !sh.visual.type || sh.visual.type === scene.visual.type;
+  const merged = (same ? { ...base, ...sh.visual } : { ...sh.visual }) as Record<string, unknown>;
+  if (same && merged.parallax && !('parallax' in sh.visual)) {
+    delete merged.parallax; // the 2.5D clip belongs to shot 0: later shots are the still with a 2D move
+    merged.move = merged.move ?? 'pushIn';
+  }
+  if (same && !('pull' in sh.visual)) delete merged.pull; // so does a rack focus
+  const label = sh.label ?? (k > 1 ? shots.slice(0, k - 1).reverse().find((x) => x.label)?.label : undefined) ?? scene.label;
+  return {
+    scene: { ...scene, visual: merged as unknown as Visual, t0, t1 },
+    k,
+    t0,
+    label,
+    source: sh.source ?? scene.source,
+    punch: sh.punch !== false,
+  };
 };
 
 type Gen = {

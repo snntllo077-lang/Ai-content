@@ -35,6 +35,8 @@ Why hook 2: it states the paradox the video resolves. A spacecraft was lost whil
 
 **v2, film cut (2026-12-10, owner request):** no brand end card, a faster read (tempo 1.12), full colour (`look: film`). The ending now lands on a decision the viewer can argue about. The TCM-5 burn is real, it was discussed, and it was never flown [MIB p. 19], so the closing question has a true answer to debate rather than a call to subscribe.
 
+**v3, fast cut (2026-12-11, owner request: a more realistic voice, faster, quicker cuts):** the same words, read by the 1.7B model with a brisk natural style (D7b), 8 % stretch instead of 12 %, shorter pauses. The picture changes 22 times instead of 12 (`shots`: cuts on narrated words inside scenes, landing 5 % tight). New archival cut-ins, all NASA/KSC 1998: the orbiter on its rocket at the pad (hook), technicians at the orbiter (bursts), the spin test (correct), the orbiter lowered onto its rocket stage (close). Document scenes cut wide → tight on the quoted line instead of drifting. Fades between scenes became hard cuts except the ending.
+
 Close = the hook answered: the "right numbers" from the hook were on the spacecraft all along. The receipt (p. 17) proves it in the board's own words.
 
 ## What changed from the previous Short (quality and creativity)

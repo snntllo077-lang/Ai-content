@@ -10,7 +10,7 @@ import { FilmDefs, Plate } from '../components/Plate';
 import { TextLayer } from '../components/TextLayer';
 import { C } from '../lib/brand';
 import { clamp, ease } from '../lib/motion';
-import { endCardSeconds, PROJECT, timedScenes, TimedScene, wordTime } from '../lib/project';
+import { endCardSeconds, PROJECT, shotAt, timedScenes, TimedScene, wordTime } from '../lib/project';
 
 const TRANS = { mirror: 0.6, fade: 0.5, sweep: 0.7, cut: 0 } as const;
 
@@ -25,7 +25,7 @@ const MirrorWipe: React.FC<{ prev: TimedScene; t: number; p: number }> = ({ prev
         transform: `translateX(${(side === 'L' ? -1 : 1) * e * (W / 2 + 8)}px)`,
       }}
     >
-      <Plate scene={prev} t={t} />
+      <Plate scene={shotAt(prev, t).scene} t={t} />
       <div
         style={{
           position: 'absolute',
@@ -85,14 +85,21 @@ export const Video: React.FC = () => {
   const tr = sc?.transition ?? 'cut';
   const trDur = TRANS[tr];
   const trP = sc && prev && trDur > 0 ? clamp((t - sc.t0) / trDur) : 1;
+  const cur = sc ? shotAt(sc, t) : null;
+  // a cut inside a scene lands 5 % tight and settles: the punch-in that keeps a fast edit physical
+  const punch = cur?.punch ? 1 + 0.05 * (1 - ease.outCubic(clamp((t - cur.t0) / 0.3))) : 1;
 
   return (
     <AbsoluteFill style={{ background: C.black }}>
       <FilmDefs />
-      {sc && <Plate scene={sc} t={t} />}
+      {cur && (
+        <AbsoluteFill style={{ transform: punch !== 1 ? `scale(${punch})` : undefined }}>
+          <Plate scene={cur.scene} t={t} />
+        </AbsoluteFill>
+      )}
       {sc && prev && tr === 'fade' && trP < 1 && (
         <AbsoluteFill style={{ opacity: 1 - ease.inOutSine(trP) }}>
-          <Plate scene={prev} t={t} />
+          <Plate scene={shotAt(prev, t).scene} t={t} />
         </AbsoluteFill>
       )}
       {sc && prev && tr === 'mirror' && trP < 1 && <MirrorWipe prev={prev} t={t} p={trP} />}
@@ -101,7 +108,7 @@ export const Video: React.FC = () => {
       {sc?.text && (
         <TextLayer layer={sc.text} t={t} t0={sc.t0} t1={sc.t1} format={format} scene={sc} cue={sc.text.kind === 'scale' ? wordTime(sc, sc.text.word, 0.9) : undefined} />
       )}
-      {sc && <Chips source={sc.source} label={sc.label} t={t} t0={sc.t0} t1={sc.t1} format={format} />}
+      {sc && <Chips source={cur?.source} label={cur?.label} t={t} t0={sc.t0} t1={sc.t1} format={format} />}
       {showCaptions && sc?.captions !== false && <Captions chunks={chunks} t={t} format={format} />}
       {hasEnd && t >= endStart && (
         <AbsoluteFill style={{ background: `radial-gradient(ellipse 60% 50% at 50% 45%, ${C.charcoal} 0%, ${C.black} 75%)` }}>

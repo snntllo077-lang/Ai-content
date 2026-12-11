@@ -43,26 +43,42 @@ if (!results.some((r) => r.check.startsWith('source'))) add('PASS', 'sources', '
 // 3. media licences
 const credits = fs.existsSync(path.join(proj, 'assets/CREDITS.json')) ? JSON.parse(fs.readFileSync(path.join(proj, 'assets/CREDITS.json'), 'utf8')) : [];
 const own = new Set(sb.ownAssets ?? []);
+const tlAll = fs.existsSync(path.join(proj, 'timeline.json')) ? JSON.parse(fs.readFileSync(path.join(proj, 'timeline.json'), 'utf8')) : null;
+const key = (w) => String(w).toLowerCase().replace(/[^a-z0-9]/g, '');
 for (const sc of sb.scenes) {
-  const v = sc.visual ?? {};
-  for (const src of [v.src, v.before, v.after, v.bg].filter(Boolean)) {
-    if (!fs.existsSync(path.join(proj, 'assets', src))) add('FAIL', `asset ${sc.id}`, `missing assets/${src}`);
-    else if (!credits.some((c) => c.file === src) && !own.has(src) && v.origin !== 'ai') add('FAIL', `licence ${sc.id}`, `${src} has no CREDITS.json entry`);
-    const c = credits.find((x) => x.file === src);
-    if (c && /CREDIT REQUIRED/.test(c.credit)) add('WARN', `credit ${sc.id}`, `${src}: CC-BY/SA, credit must appear in description`);
+  const m = tlAll?.scenes.find((x) => x.id === sc.id);
+  // the scene's visual is shot 0; every cut (`shots`) shows its own picture, merged like the engine does
+  const shots = [{ v: sc.visual ?? {}, label: sc.label, k: 0 }];
+  let label = sc.label;
+  (sc.shots ?? []).forEach((sh, i) => {
+    const same = !sh.visual?.type || sh.visual.type === sc.visual?.type;
+    label = sh.label ?? label;
+    shots.push({ v: same ? { ...sc.visual, ...sh.visual } : { ...sh.visual }, label, k: i + 1, word: sh.word });
+    if (m && sh.word && !m.words.some((w) => key(w.w).startsWith(key(sh.word)))) add('FAIL', `shot ${sc.id}`, `cut word "${sh.word}" is not in the narration`);
+  });
+  for (const { v, label: lab, k } of shots) {
+    const tag = k ? `${sc.id}#${k}` : sc.id;
+    for (const src of [v.src, v.before, v.after, v.bg].filter(Boolean)) {
+      if (!fs.existsSync(path.join(proj, 'assets', src))) add('FAIL', `asset ${tag}`, `missing assets/${src}`);
+      else if (!credits.some((c) => c.file === src) && !own.has(src) && v.origin !== 'ai') add('FAIL', `licence ${tag}`, `${src} has no CREDITS.json entry`);
+      const c = credits.find((x) => x.file === src);
+      if (c && /CREDIT REQUIRED/.test(c.credit)) add('WARN', `credit ${tag}`, `${src}: CC-BY/SA, credit must appear in description`);
+    }
+    if (k && v.src && v.src !== sc.visual?.src && lab === sc.label && sc.label) add('WARN', `label ${tag}`, `cut to ${v.src} keeps the scene's label "${sc.label}": check it still describes the picture`);
+    if (v.origin === 'ai' && !/AI RECONSTRUCTION|ILLUSTRATION/.test(lab ?? '')) add('FAIL', `label ${tag}`, 'AI-generated shot without ILLUSTRATION / AI RECONSTRUCTION label');
   }
+  const v = sc.visual ?? {};
   if (v.type === 'image' && v.parallax) {
-    // the 2.5D clip must exist and cover the scene (scripts/parallax.py after every narration change)
+    // the 2.5D clip must exist and cover shot 0 (scripts/parallax.py after every narration change)
     const px = path.join(proj, 'assets/px', `${sc.id}.mp4`);
-    const tl = fs.existsSync(path.join(proj, 'timeline.json')) ? JSON.parse(fs.readFileSync(path.join(proj, 'timeline.json'), 'utf8')) : null;
-    const m = tl?.scenes.find((x) => x.id === sc.id);
     if (!fs.existsSync(px)) add('FAIL', `asset ${sc.id}`, `missing assets/px/${sc.id}.mp4 (run scripts/parallax.py)`);
     else if (m) {
+      const cut = sc.shots?.[0]?.word ? m.words.find((w) => key(w.w).startsWith(key(sc.shots[0].word)))?.t0 : undefined;
+      const need = (cut ?? m.t1) - m.t0;
       const d = parseFloat(spawnSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", px]).stdout.toString());
-      if (d < m.t1 - m.t0) add('FAIL', `asset ${sc.id}`, `px/${sc.id}.mp4 is ${d.toFixed(2)} s, scene is ${(m.t1 - m.t0).toFixed(2)} s (re-run parallax.py)`);
+      if (d < need) add('FAIL', `asset ${sc.id}`, `px/${sc.id}.mp4 is ${d.toFixed(2)} s, its shot is ${need.toFixed(2)} s (re-run parallax.py)`);
     }
   }
-  if (v.origin === 'ai' && !/AI RECONSTRUCTION|ILLUSTRATION/.test(sc.label ?? '')) add('FAIL', `label ${sc.id}`, 'AI-generated shot without ILLUSTRATION / AI RECONSTRUCTION label');
 }
 if (!results.some((r) => /^(asset|licence|label)/.test(r.check) && r.status === 'FAIL')) add('PASS', 'media', 'every asset present, licensed and labelled');
 

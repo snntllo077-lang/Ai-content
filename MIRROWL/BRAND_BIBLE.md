@@ -124,7 +124,7 @@ Regenerate cut-outs: `python3 Brand_Assets/tools/cut_logo.py`
 | SFX | Sparse: 1 impact per ~8 s max in Shorts. Low-frequency hit on the key reveal, soft whoosh on the mirror wipe, shimmer on the logo. Cut below 30 Hz. |
 
 ### Voice
-- Narrator: **Qwen3-TTS, preset voice `ryan`** (free, local, Apache-2.0). Decided 2026-12-10 (D7), comparison in `Audio/voice/VOICE_TEST.md`. Style instruction: *"Calm, low, confident documentary narrator. Measured pace, slight pauses, quietly intriguing."* Per-scene `style` may change the delivery (slower, a near-whisper for a reveal); never change the voice inside a video or between videos.
+- Narrator: **Qwen3-TTS, preset voice `ryan`**, **1.7B model** (free, local, Apache-2.0). Voice decided 2026-12-10 (D7), delivery 2026-12-11 (D7b), comparison in `Audio/voice/VOICE_TEST.md`. Style instruction: *"Confident American narrator of a fast-paced YouTube Short. Quick, energetic, warm and natural delivery, crisp emphasis, short pauses."* The 0.6B model ignores style instructions. Per-scene `style` may change the delivery (slower, a near-whisper for a reveal); a long-form video may set a calmer `voice.style`; never change the voice itself inside a video or between videos.
 - Draft or fallback voices: Supertonic-3 `M1` (fast) or Kokoro `am_michael`. Not for published videos without a new decision.
 - Pronunciation lexicon (enforced in `Engine/scripts/narrate.py`): **MIRROWL → "Mirror Owl"**. Tested with Whisper: "Mirrowl" was heard as "Meryl"/"Mural", "Mirr-owl" as "morale". **[OPEN: D1]**
 - Spoken "Know more" is heard as **"no more"** (homophone). **[OPEN: D2]**

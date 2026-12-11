@@ -7,6 +7,7 @@ export const lerp = (a: number, b: number, p: number) => a + (b - a) * p;
 export const ease = {
   outExpo: Easing.bezier(0.16, 1, 0.3, 1),
   outQuint: Easing.bezier(0.22, 1, 0.36, 1),
+  outCubic: Easing.bezier(0.33, 1, 0.68, 1),
   inOutQuart: Easing.bezier(0.76, 0, 0.24, 1),
   inOutSine: (x: number) => -(Math.cos(Math.PI * x) - 1) / 2,
   in: Easing.bezier(0.55, 0, 1, 0.45),

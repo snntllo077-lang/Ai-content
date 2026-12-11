@@ -80,3 +80,19 @@ Azure AI Speech F0 includes 0.5 M neural characters a month. Google Cloud Text-t
 Chirp 3 HD numbers differ between Google's own pricing pages. Both allow commercial use, but both need a cloud account with
 billing enabled (a card). Neither was tested. The unofficial "Edge read-aloud" TTS endpoints are not licensed for this use
 and are excluded.
+
+## Update 2026-12-11: the 0.6B model ignores the style line
+`qwen_tts` (0.1.1, `generate_custom_voice`) sets `instruct = None` for the 0.6B model. Sample 05 and every video up to MCO v2
+were therefore read by plain `ryan`; the style instruction above never applied. Only the 1.7B model follows it.
+
+The owner asked for a more realistic and slightly faster voice, so the 1.7B model was tested with three style lines on three
+MCO lines (hook, the numbers-heavy arrival line, the burn line), seed 1, no time-stretch:
+
+| Style | hook | arrival | burn | Notes |
+|---|---|---|---|---|
+| "Like a real person telling a friend a gripping true story…" | 137 wpm | 130 wpm | 127 wpm | 1.2 s of noise before one line |
+| **"Confident American narrator of a fast-paced YouTube Short…"** | **186 wpm** | **147 wpm** | **173 wpm** | all words except one number line at 95 % (retaken in production) |
+| "Relaxed male voice… like a podcast host" | 118 wpm | – | – | a statement read as a question; stopped |
+
+**Decision (D7b):** 1.7B `ryan` with the fast-paced Short narrator line is the default. Videos may add `voice.tempo`
+(MCO v3: 1.08) with `voice.gap` [0.5, 0.32] so natural pauses survive. Generation is ~5× slower than real time on this CPU.
