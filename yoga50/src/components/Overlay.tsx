@@ -22,10 +22,8 @@ export const CallToAction: React.FC<{ from: number }> = ({ from }) => {
     <AbsoluteFill style={{ alignItems: 'center' }}>
       <div style={{ position: 'absolute', top: 700, textAlign: 'center', fontFamily: 'Montserrat', textShadow: '0 6px 18px rgba(0,0,0,0.45)' }}>
         <div style={{ fontWeight: 900, fontSize: 78, color: '#fff', letterSpacing: 2, transform: `scale(${a})` }}>{CTA.top}</div>
-        <div style={{ position: 'relative', fontWeight: 900, fontSize: 168, lineHeight: 1, marginTop: -6, transform: `scale(${b})` }}>
-          <div style={{ position: 'absolute', inset: 0, color: 'rgba(40,20,0,0.55)', transform: 'translate(0,7px)', filter: 'blur(5px)' }}>{CTA.word}</div>
-          <div style={{ position: 'relative', background: 'linear-gradient(180deg,#ffe08a 0%,#ffb23a 50%,#f07c1c 100%)', WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent' }}>{CTA.word}</div>
-        </div>
+        <div style={{ fontWeight: 900, fontSize: 168, lineHeight: 1, marginTop: -6, transform: `scale(${b})`, color: '#ffb02e',
+          textShadow: '0 0 2px #b85a0c, 0 5px 0 #c4620f, 0 12px 26px rgba(0,0,0,0.55)' }}>{CTA.word}</div>
         <div style={{ fontWeight: 800, fontSize: 40, color: '#fff', marginTop: 14, opacity: c }}>{CTA.sub}</div>
       </div>
     </AbsoluteFill>
