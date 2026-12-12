@@ -1,0 +1,26 @@
+{
+  "name": "yoga50-reel",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Vertical 3D-cartoon explainer reel: why people over 50 do yoga. Remotion, 1080x1920, 30 fps.",
+  "scripts": {
+    "voice": "python3 scripts/tts.py ${KOKORO_DIR:-./models}",
+    "sound": "python3 scripts/sound.py",
+    "studio": "remotion studio src/index.ts",
+    "stills": "node scripts/stills.mjs",
+    "render": "npm run sound && remotion render src/index.ts Yoga50 out/yoga50.mp4 --codec=h264 --crf=18 --pixel-format=yuv420p"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.545",
+    "@remotion/fonts": "4.0.545",
+    "@remotion/renderer": "4.0.545",
+    "@remotion/bundler": "4.0.545",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.545"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.12",
+    "typescript": "5.6.3"
+  }
+}

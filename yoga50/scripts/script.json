@@ -1,0 +1,19 @@
+{
+  "voice": "am_michael",
+  "speed": 1.18,
+  "scenes": [
+    {"id": "hook",     "clauses": ["This man is about to hit the floor."]},
+    {"id": "cause",    "clauses": ["And all he did was step off one tiny curb."]},
+    {"id": "gag",      "clauses": ["His legs aren't weak."]},
+    {"id": "sensors",  "clauses": ["Inside every ankle,", "tiny sensors tell your brain exactly where your foot is."]},
+    {"id": "fade",     "clauses": ["After fifty,", "those signals start to fade."]},
+    {"id": "late",     "clauses": ["So the foot lands...", "the message arrives too late..."]},
+    {"id": "fall",     "clauses": ["and the whole body tips over."]},
+    {"id": "why",      "clauses": ["But why would someone who can't even touch their toes do yoga?"]},
+    {"id": "because",  "clauses": ["Because yoga isn't really about bending."]},
+    {"id": "tree",     "clauses": ["Standing on one leg makes those sensors fire again and again,", "training the signal back."]},
+    {"id": "study",    "clauses": ["In studies of adults over sixty,", "yoga improved balance and mobility."]},
+    {"id": "stat",     "clauses": ["And after sixty-five,", "falls are the number one cause of injury."]},
+    {"id": "outro",    "clauses": ["So millions of people over fifty are on the mat right now,", "training for the exact moment they step off one tiny curb."]}
+  ]
+}
