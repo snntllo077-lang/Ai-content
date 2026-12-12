@@ -52,3 +52,6 @@ Kokoro voices am_michael (55%) and am_fenrir (45%), blended, at speed 1.17, abou
 
 ## Motion
 60 fps. Each scene whips in over the previous one (0.13 s blur + slide). Cuts inside a scene get a 0.14 s blur. Key words get a camera punch (`EMPH` in `src/Main.tsx`). Characters breathe and blink, and every shot has a slight handheld drift.
+
+## Camera
+Every shot has its own move: truck pans, tracking shots, orbits, crane shots, Dutch tilts and a top-down crane drop (`Cam` props `px`, `py`, `roll` in `src/components/Env.tsx`). Backgrounds are parallax layers (`Layer`, depth 0.45), so pans read as 3D. Floors stay locked to the characters, so no one skates.

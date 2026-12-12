@@ -13,13 +13,13 @@ type P = { t: number };
 const punch = (t: number, t0 = 0) => 1 + 0.07 * (1 - prog(t, t0, t0 + 0.35, easeOut));
 
 /** Walt tipping over the curb: a single shot we reuse at the start (hook) and the end (loop). */
-export const StreetShot: React.FC<{ t: number; rot: number; pose: ReturnType<typeof flail>; expr: any; zoom: number; fx: number; fy: number; birdPuff: number; birdExpr: any; shake?: number; walkX?: number; dust?: number; stars?: boolean; yOff?: number; blur?: number }> = ({
-  t, rot, pose, expr, zoom, fx, fy, birdPuff, birdExpr, shake = 0, walkX, dust = 0, stars = false, yOff = 0, blur = 0,
+export const StreetShot: React.FC<{ t: number; rot: number; pose: ReturnType<typeof flail>; expr: any; zoom: number; fx: number; fy: number; birdPuff: number; birdExpr: any; shake?: number; walkX?: number; dust?: number; stars?: boolean; yOff?: number; blur?: number; roll?: number }> = ({
+  t, rot, pose, expr, zoom, fx, fy, birdPuff, birdExpr, shake = 0, walkX, dust = 0, stars = false, yOff = 0, blur = 0, roll = 0,
 }) => {
   const wx = walkX ?? CURB_X - 70;
   return (
     <AbsoluteFill>
-      <Cam t={t} zoom={zoom} fx={fx} fy={fy} shake={shake} blur={blur}>
+      <Cam t={t} zoom={zoom} fx={fx} fy={fy} shake={shake} blur={blur} roll={roll}>
         <StreetBack t={t} />
         <Rays t={t} from={[980, -300]} opacity={0.18} />
         <StreetGround />
@@ -37,7 +37,7 @@ export const StreetShot: React.FC<{ t: number; rot: number; pose: ReturnType<typ
 };
 
 export const Threat: React.FC<P> = ({ t }) => (
-  <StreetShot t={t} rot={10 + t * 4 + wobble(t, 2) * 1.5} pose={flail(t * 0.5)} expr="shock" zoom={lerp(1.32, 1.45, prog(t, 0, 2))} fx={590} fy={1020}
+  <StreetShot t={t} rot={10 + t * 4 + wobble(t, 2) * 1.5} pose={flail(t * 0.5)} expr="shock" zoom={lerp(1.28, 1.48, prog(t, 0, 1.7, ease))} fx={lerp(500, 640, prog(t, 0, 1.7, ease))} fy={1020} roll={lerp(-3, 1.5, prog(t, 0, 1.7, ease))}
     birdPuff={pop(t, 0.7, 0.5)} birdExpr={t > 0.7 ? 'shock' : 'look'} />
 );
 
@@ -47,13 +47,14 @@ export const Cause: React.FC<P> = ({ t }) => {
   const tTiny = wordAt('cause', 'tiny');
   if (t < tStep) {
     // calm walk toward the curb, whistling
-    return <StreetShot t={t} rot={0} pose={walk(t)} expr="calm" zoom={1.15 * punch(t)} fx={520} fy={1100} birdPuff={0} birdExpr="look" walkX={lerp(330, 470, t / tStep)} />;
+    const wx = lerp(330, 470, t / tStep);
+    return <StreetShot t={t} rot={0} pose={walk(t)} expr="calm" zoom={lerp(1.12, 1.26, t / tStep) * punch(t)} fx={wx + 90} fy={1100} birdPuff={0} birdExpr="look" walkX={wx} roll={lerp(2, -1, t / tStep)} />;
   }
   const k = prog(t, tStep, tStep + 1.6, ease);
   // extreme close-up of the shoe going over the curb (the reference's "one tiny spike" shot)
   return (
     <AbsoluteFill>
-      <Cam t={t} zoom={lerp(3.0, 3.3, k) * punch(t, tStep)} fx={CURB_X + 30} fy={1310} blur={cutBlur(t, tStep)}>
+      <Cam t={t} zoom={lerp(3.0, 3.35, k) * punch(t, tStep)} fx={CURB_X + 30} px={lerp(-40, 25, k)} fy={1310} roll={lerp(-5, 0, k)} blur={cutBlur(t, tStep)}>
         <StreetBack t={t} />
         <StreetGround />
         <Svg>
@@ -76,7 +77,7 @@ export const Gag: React.FC<P> = ({ t }) => {
   const hand = limbEnd(480, 1540, 1.05, [78, -235 + 10 - 125], armA, armB);
   return (
     <AbsoluteFill>
-      <Cam t={t} zoom={1.05 * punch(t) + t * 0.03} fx={540} fy={1000}>
+      <Cam t={t} zoom={(1.02 + t * 0.08) * punch(t)} fx={lerp(650, 460, prog(t, 0, 1.1, ease))} fy={1000} roll={lerp(3, -2, prog(t, 0, 1.1, ease))}>
         <GymBack />
         <Rays t={t} from={[540, -200]} opacity={0.15} />
         <Svg>
@@ -106,7 +107,7 @@ export const SensorsScene: React.FC<P> = ({ t }) => {
   const pulses = [0, 0.18, 0.36].map((d) => (t - tBrain + 0.45 - d) / 0.7);
   return (
     <AbsoluteFill>
-      <Cam t={t} zoom={zoom} fx={540} fy={fy}>
+      <Cam t={t} zoom={zoom} fx={lerp(600, 540, pan)} fy={fy} roll={lerp(-2, 2, pan)}>
         <DarkBG />
         <Svg h={3000}>
           <LegCutaway t={t} reveal={reveal} sensorsOn={sensorsOn} pulses={pulses} />
@@ -134,7 +135,7 @@ export const Fade: React.FC<P> = ({ t }) => {
   const pulses = [0, 0.5, 1.0, 1.5].map((d) => ((t - d) / lerp(0.6, 2.2, dim)) % 1.6);
   return (
     <AbsoluteFill>
-      <Cam t={t} zoom={lerp(1.35, 1.48, prog(t, 0, 2.6)) * punch(t)} fx={560} fy={2300}>
+      <Cam t={t} zoom={lerp(1.32, 1.5, prog(t, 0, 2.3)) * punch(t)} fx={lerp(620, 520, prog(t, 0, 2.3))} fy={2300} roll={lerp(1.5, -1.5, prog(t, 0, 2.3))}>
         <DarkBG />
         <Svg h={3000}>
           <LegCutaway t={t} glow={glow} pulses={pulses} pulseBright={1 - dim * 0.75} />
@@ -156,7 +157,7 @@ export const Late: React.FC<P> = ({ t }) => {
     const k = prog(t, 0, tThe * 0.7, easeIn);
     return (
       <AbsoluteFill>
-        <Cam t={t} zoom={2.6 * punch(t)} fx={CURB_X + 90} fy={1330} shake={k >= 1 ? 0.25 * (1 - prog(t, tThe * 0.7, tThe * 0.7 + 0.3)) : 0}>
+        <Cam t={t} zoom={2.6 * punch(t)} fx={CURB_X + 90} px={lerp(-25, 30, k)} fy={1330} roll={lerp(-4, 0, k)} shake={k >= 1 ? 0.25 * (1 - prog(t, tThe * 0.7, tThe * 0.7 + 0.3)) : 0}>
           <StreetBack t={t} />
           <StreetGround />
           <Svg>
@@ -172,7 +173,7 @@ export const Late: React.FC<P> = ({ t }) => {
   const [px, py] = along([[540, 1900], [540, 1300], [540, 1050]], pk);
   return (
     <AbsoluteFill>
-      <Cam t={t} zoom={1.05 * punch(t, tThe) + lt * 0.03} fx={540} fy={960} blur={cutBlur(t, tThe)}>
+      <Cam t={t} zoom={(1.0 + lt * 0.07) * punch(t, tThe)} fx={540} fy={960} py={lerp(60, -20, prog(lt, 0, 1.6))} roll={lerp(0, 4, prog(lt, 0, 1.8))} blur={cutBlur(t, tThe)}>
         <DarkBG h={1920} />
         <Svg>
           <path d="M540,1920 L540,1050" stroke={INK} strokeWidth={20} />
@@ -198,7 +199,7 @@ export const Fall: React.FC<P> = ({ t }) => {
   const bounce = hit > 0 ? Math.exp(-hit * 8) * Math.sin(hit * 30) * 4 : 0;
   return (
     <StreetShot t={t} rot={lerp(20, 84, k) - bounce} pose={k < 1 ? flail(t, 1.4) : { ...flail(0.3), armL: [-100, -20], armR: [100, 20] }} expr={hit > 0 ? 'pain' : 'shock'}
-      zoom={lerp(1.15, 1.05, k) * (hit > 0 ? 1 + 0.06 * Math.exp(-hit * 6) : 1)} fx={640} fy={1120} birdPuff={hit > 0 ? 1 : 0.3} birdExpr="shock"
+      zoom={lerp(1.18, 1.05, k) * (hit > 0 ? 1 + 0.06 * Math.exp(-hit * 6) : 1)} fx={lerp(590, 720, k)} fy={1120} roll={lerp(0, -7, k)} birdPuff={hit > 0 ? 1 : 0.3} birdExpr="shock"
       shake={hit > 0 ? Math.exp(-hit * 5) : 0} yOff={k * k * 64} dust={hit > 0 ? Math.min(1, hit * 1.6) : 0} stars={hit > 0.15} />
   );
 };

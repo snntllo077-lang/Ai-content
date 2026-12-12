@@ -15,7 +15,7 @@ import { wordAt } from '../lib/time';
 type P = { t: number };
 const punch = (t: number, t0 = 0) => 1 + 0.07 * (1 - prog(t, t0, t0 + 0.35, easeOut));
 
-export const Crowd: React.FC<{ t: number; zoom: number; fx: number; fy: number; blur?: number }> = ({ t, zoom, fx, fy, blur = 0 }) => {
+export const Crowd: React.FC<{ t: number; zoom: number; fx: number; fy: number; blur?: number; roll?: number }> = ({ t, zoom, fx, fy, blur = 0, roll = 0 }) => {
   const people = [
     { x: 170, look: extras[0], s: 0.62, y: 1520 }, { x: 900, look: extras[1], s: 0.62, y: 1520 },
     { x: 370, look: ROSA, s: 0.74, y: 1640 }, { x: 720, look: extras[2], s: 0.74, y: 1640 },
@@ -23,7 +23,7 @@ export const Crowd: React.FC<{ t: number; zoom: number; fx: number; fy: number; 
   ];
   return (
     <AbsoluteFill>
-      <Cam t={t} zoom={zoom} fx={fx} fy={fy} blur={blur}>
+      <Cam t={t} zoom={zoom} fx={fx} fy={fy} blur={blur} roll={roll}>
         <StudioBack />
         <Rays t={t} from={[800, 100]} opacity={0.3} />
         <Svg>
@@ -42,13 +42,13 @@ export const Crowd: React.FC<{ t: number; zoom: number; fx: number; fy: number; 
 
 export const HookQ: React.FC<P> = ({ t }) => {
   const tEven = wordAt('hook', 'even');
-  if (t < tEven) return <Crowd t={t} zoom={lerp(1.04, 1.2, prog(t, 0, tEven, ease))} fx={540} fy={lerp(1000, 1080, prog(t, 0, tEven))} />;
+  if (t < tEven) return <Crowd t={t} zoom={lerp(1.06, 1.22, prog(t, 0, tEven, ease))} fx={lerp(440, 640, prog(t, 0, tEven, ease))} fy={lerp(1000, 1080, prog(t, 0, tEven))} roll={lerp(-2.5, 2, prog(t, 0, tEven, ease))} />;
   const tToes = wordAt('hook', 'toes');
   const reach = prog(t, tEven + 0.1, tToes + 0.2, ease);
   const shake = reach > 0.9 ? Math.sin(t * 60) * 1.5 : 0;
   return (
     <AbsoluteFill>
-      <Cam t={t} zoom={lerp(1.12, 1.25, prog(t, tEven, tToes + 0.5)) * punch(t, tEven)} fx={560} fy={1080} blur={cutBlur(t, tEven)}>
+      <Cam t={t} zoom={lerp(1.1, 1.28, prog(t, tEven, tToes + 0.5)) * punch(t, tEven)} fx={lerp(640, 520, prog(t, tEven, tToes + 0.5, ease))} fy={1080} roll={lerp(2, -2, prog(t, tEven, tToes + 0.5))} blur={cutBlur(t, tEven)}>
         <LivingBack />
         <Rays t={t} from={[820, 300]} opacity={0.16} />
         <Svg>
@@ -72,7 +72,7 @@ export const Because: React.FC<P> = ({ t }) => {
   const look = prog(t, tBend - 0.5, tBend - 0.1, ease);
   return (
     <AbsoluteFill>
-      <Cam t={t} zoom={lerp(1.15, 1.32, look) * punch(t)} fx={lerp(560, 420, look)} fy={lerp(1050, 820, look)}>
+      <Cam t={t} zoom={lerp(1.15, 1.32, look) * punch(t)} fx={lerp(620, 420, prog(t, 0, 1.0) * 0.3 + look * 0.7)} fy={lerp(1050, 820, look)} roll={lerp(-2, 1.5, look)}>
         <StudioBack poster />
         <Rays t={t} from={[800, 100]} opacity={0.25} />
         <Svg>
@@ -97,7 +97,7 @@ export const Tree: React.FC<P> = ({ t }) => {
     const pose = steady < 0.5 ? treeArmsOut(t) : tree(t, 1 - steady);
     return (
       <AbsoluteFill>
-        <Cam t={t} zoom={lerp(1.1, 1.2, steady) * punch(t)} fx={540} fy={1060}>
+        <Cam t={t} zoom={lerp(1.08, 1.24, steady) * punch(t)} fx={lerp(430, 600, steady)} fy={1060} roll={lerp(-3, 2, steady)}>
           <StudioBack />
           <Rays t={t} from={[800, 100]} opacity={0.28} />
           <Svg>
@@ -117,7 +117,7 @@ export const Tree: React.FC<P> = ({ t }) => {
   const flash = t > tFire ? 0.5 + 0.5 * Math.abs(Math.sin(lt * 10)) : 0.6;
   return (
     <AbsoluteFill>
-      <Cam t={t} blur={cutBlur(t, tThose)} zoom={lerp(1.3, 1.12, prog(t, tThose, tTrain + 1.2)) * punch(t, tThose)} fx={560} fy={lerp(2330, 2150, strength)}>
+      <Cam t={t} roll={lerp(2, -1, strength)} px={lerp(40, -20, prog(t, tThose, tTrain + 1))} blur={cutBlur(t, tThose)} zoom={lerp(1.3, 1.12, prog(t, tThose, tTrain + 1.2)) * punch(t, tThose)} fx={560} fy={lerp(2330, 2150, strength)}>
         <DarkBG />
         <Svg h={3000}>
           <LegCutaway t={t} glow={glow * flash} pulses={pulses} pulseBright={0.7 + 0.3 * strength} />
@@ -146,7 +146,7 @@ export const Study: React.FC<P> = ({ t }) => {
   const close = t >= tY;
   return (
     <AbsoluteFill>
-      <Cam t={t} zoom={close ? lerp(1.42, 1.5, prog(t, tY, tY + 2)) * punch(t, tY) : lerp(1.08, 1.16, prog(t, 0, tY)) * punch(t)} fx={close ? 680 : 560} fy={close ? 820 : 1000} blur={cutBlur(t, tY)}>
+      <Cam t={t} zoom={close ? lerp(1.42, 1.5, prog(t, tY, tY + 2)) * punch(t, tY) : lerp(1.08, 1.16, prog(t, 0, tY)) * punch(t)} fx={close ? lerp(720, 650, prog(t, tY, tY + 2)) : lerp(470, 600, prog(t, 0, tY, ease))} fy={close ? 820 : 1000} roll={close ? lerp(-1.5, 1.5, prog(t, tY, tY + 2)) : lerp(2, 0, prog(t, 0, tY))} blur={cutBlur(t, tY)}>
         <LabBack />
         <Svg>
           {/* whiteboard */}
@@ -184,7 +184,7 @@ export const Stat: React.FC<P> = ({ t }) => {
   const hit = t - (tNum + 0.05);
   return (
     <AbsoluteFill>
-      <Cam t={t} zoom={lerp(1.05, 1.15, prog(t, 0, 3.5)) * punch(t) * (hit > 0 ? 1 + 0.05 * Math.exp(-hit * 7) : 1)} fx={540} fy={960} shake={hit > 0 ? 0.6 * Math.exp(-hit * 6) : 0}>
+      <Cam t={t} zoom={lerp(1.45, 1.06, prog(t, 0, 1.0, ease)) * lerp(1, 1.1, prog(t, 1, 3.2)) * (hit > 0 ? 1 + 0.05 * Math.exp(-hit * 7) : 1)} fx={540} fy={lerp(780, 960, prog(t, 0, 1.0, ease))} roll={lerp(-12, 0, prog(t, 0, 1.0, ease))} shake={hit > 0 ? 0.6 * Math.exp(-hit * 6) : 0}>
         <Svg>
           <defs>
             <pattern id="wood" width="1080" height="160" patternUnits="userSpaceOnUse">
@@ -230,15 +230,15 @@ export const Outro: React.FC<P> = ({ t }) => {
   const tTrain = wordAt('outro', 'training');
   const tStep = wordAt('outro', 'step');
   const tCurb = wordAt('outro', 'curb', 0, 't1');
-  if (t < tTrain) return <Crowd t={t} zoom={lerp(1.06, 1.14, prog(t, 0, tTrain)) * punch(t)} fx={lerp(470, 610, prog(t, 0, tTrain))} fy={lerp(1010, 1060, prog(t, 0, tTrain))} />;
+  if (t < tTrain) return <Crowd t={t} roll={lerp(2, -2, prog(t, 0, tTrain))} zoom={lerp(1.06, 1.18, prog(t, 0, tTrain)) * punch(t)} fx={lerp(470, 610, prog(t, 0, tTrain))} fy={lerp(1010, 1060, prog(t, 0, tTrain))} />;
   if (t < tStep) {
     const k = (t - tTrain) / (tStep - tTrain);
-    return <StreetShot t={t} rot={0} pose={walk(t)} expr="calm" zoom={1.15 * punch(t, tTrain)} fx={520} fy={1100} birdPuff={0} birdExpr="look" walkX={lerp(300, CURB_X - 70, k)} blur={cutBlur(t, tTrain)} />;
+    return <StreetShot t={t} rot={0} pose={walk(t)} expr="calm" zoom={lerp(1.12, 1.24, k) * punch(t, tTrain)} fx={lerp(300, CURB_X - 70, k) + 90} fy={1100} roll={lerp(2, -1, k)} birdPuff={0} birdExpr="look" walkX={lerp(300, CURB_X - 70, k)} blur={cutBlur(t, tTrain)} />;
   }
   // final beat: lands exactly on the hook's first frame so the video loops
   const k = prog(t, tStep, tCurb, ease);
   return (
-    <StreetShot t={t} rot={lerp(0, 10, k)} pose={k < 0.6 ? stepOff(k / 0.6) : flail(0)} expr={k > 0.7 ? 'shock' : 'calm'} zoom={lerp(1.2, 1.32, k)} fx={lerp(540, 590, k)} fy={lerp(1060, 1020, k)}
+    <StreetShot t={t} rot={lerp(0, 10, k)} pose={k < 0.6 ? stepOff(k / 0.6) : flail(0)} expr={k > 0.7 ? 'shock' : 'calm'} zoom={lerp(1.2, 1.4, k)} fx={lerp(540, 610, k)} fy={lerp(1060, 1020, k)} roll={lerp(0, -3, k)}
       birdPuff={0} birdExpr="look" />
   );
 };
