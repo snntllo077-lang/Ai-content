@@ -10,6 +10,6 @@ const composition = await selectComposition({ serveUrl, id: 'Yoga50', browserExe
 fs.mkdirSync('out/review', { recursive: true });
 for (const t of times) {
   const out = `out/review/s_${t.toFixed(2)}.jpg`;
-  await renderStill({ serveUrl, composition, frame: Math.round(t * 30), output: out, imageFormat: 'jpeg', jpegQuality: 80, scale: 0.4, browserExecutable: exe });
+  await renderStill({ serveUrl, composition, frame: Math.round(t * 60), output: out, imageFormat: 'jpeg', jpegQuality: 80, scale: 0.4, browserExecutable: exe });
   console.log(out);
 }

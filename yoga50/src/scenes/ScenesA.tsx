@@ -6,26 +6,26 @@ import { Cam, Svg, StreetBack, StreetGround, GymBack, Dumbbell, CURB_X, SIDEWALK
 import { Rays, Stars } from '../components/Fx';
 import { LegCutaway, DarkBG, NERVE, along } from './Leg';
 import { STAND, walk, flail, stepOff } from './poses';
-import { prog, lerp, ease, easeIn, easeOut, pop, wobble, spring1 } from '../lib/motion';
+import { prog, lerp, ease, easeIn, easeOut, pop, wobble, spring1, cutBlur } from '../lib/motion';
 import { wordAt } from '../lib/time';
 
 type P = { t: number };
 const punch = (t: number, t0 = 0) => 1 + 0.07 * (1 - prog(t, t0, t0 + 0.35, easeOut));
 
 /** Walt tipping over the curb: a single shot we reuse at the start (hook) and the end (loop). */
-export const StreetShot: React.FC<{ t: number; rot: number; pose: ReturnType<typeof flail>; expr: any; zoom: number; fx: number; fy: number; birdPuff: number; birdExpr: any; shake?: number; walkX?: number; dust?: number; stars?: boolean; yOff?: number }> = ({
-  t, rot, pose, expr, zoom, fx, fy, birdPuff, birdExpr, shake = 0, walkX, dust = 0, stars = false, yOff = 0,
+export const StreetShot: React.FC<{ t: number; rot: number; pose: ReturnType<typeof flail>; expr: any; zoom: number; fx: number; fy: number; birdPuff: number; birdExpr: any; shake?: number; walkX?: number; dust?: number; stars?: boolean; yOff?: number; blur?: number }> = ({
+  t, rot, pose, expr, zoom, fx, fy, birdPuff, birdExpr, shake = 0, walkX, dust = 0, stars = false, yOff = 0, blur = 0,
 }) => {
   const wx = walkX ?? CURB_X - 70;
   return (
     <AbsoluteFill>
-      <Cam t={t} zoom={zoom} fx={fx} fy={fy} shake={shake}>
+      <Cam t={t} zoom={zoom} fx={fx} fy={fy} shake={shake} blur={blur}>
         <StreetBack t={t} />
         <Rays t={t} from={[980, -300]} opacity={0.18} />
         <StreetGround />
         <Svg>
           <Bird x={150} y={1170} s={0.95} t={t} puff={birdPuff} expr={birdExpr} look={[1, 0.3]} />
-          <Person id="walt-st" x={wx} y={SIDEWALK_Y + yOff} s={0.92} look={WALT} pose={pose} expr={expr} rot={rot} pivot={[-40, 0]} pupil={[0.6, 0.6]} shadow={rot < 30} />
+          <Person t={t} id="walt-st" x={wx} y={SIDEWALK_Y + yOff} s={0.92} look={WALT} pose={pose} expr={expr} rot={rot} pivot={[-40, 0]} pupil={[0.6, 0.6]} shadow={rot < 30} />
           {dust > 0 && [0, 1, 2, 3, 4].map((i) => (
             <circle key={i} cx={wx + 380 + (i - 2) * 90 * (0.5 + dust)} cy={ROAD_Y - 10 - dust * 40 * (1 + (i % 2))} r={40 + dust * 50} fill="#e8e1d6" opacity={(1 - dust) * 0.9} stroke={INK} strokeWidth={4 * (1 - dust)} />
           ))}
@@ -36,13 +36,14 @@ export const StreetShot: React.FC<{ t: number; rot: number; pose: ReturnType<typ
   );
 };
 
-export const Hook: React.FC<P> = ({ t }) => (
+export const Threat: React.FC<P> = ({ t }) => (
   <StreetShot t={t} rot={10 + t * 4 + wobble(t, 2) * 1.5} pose={flail(t * 0.5)} expr="shock" zoom={lerp(1.32, 1.45, prog(t, 0, 2))} fx={590} fy={1020}
     birdPuff={pop(t, 0.7, 0.5)} birdExpr={t > 0.7 ? 'shock' : 'look'} />
 );
 
 export const Cause: React.FC<P> = ({ t }) => {
   const tStep = wordAt('cause', 'step') - 0.05;
+  const tWalk = 0;
   const tTiny = wordAt('cause', 'tiny');
   if (t < tStep) {
     // calm walk toward the curb, whistling
@@ -52,11 +53,11 @@ export const Cause: React.FC<P> = ({ t }) => {
   // extreme close-up of the shoe going over the curb (the reference's "one tiny spike" shot)
   return (
     <AbsoluteFill>
-      <Cam t={t} zoom={lerp(3.0, 3.3, k) * punch(t, tStep)} fx={CURB_X + 30} fy={1310}>
+      <Cam t={t} zoom={lerp(3.0, 3.3, k) * punch(t, tStep)} fx={CURB_X + 30} fy={1310} blur={cutBlur(t, tStep)}>
         <StreetBack t={t} />
         <StreetGround />
         <Svg>
-          <Person id="walt-c" x={CURB_X - 70} y={SIDEWALK_Y} s={0.92} look={WALT} pose={stepOff(k)} expr="calm" />
+          <Person t={t} id="walt-c" x={CURB_X - 70} y={SIDEWALK_Y} s={0.92} look={WALT} pose={stepOff(k)} expr="calm" />
           <Bird x={CURB_X + 190} y={1300} s={0.55 * pop(t, tTiny - 0.1)} t={t} puff={prog(t, tTiny + 0.05, tTiny + 0.3)} expr="shock" flip look={[-1, 0.3]} />
           <g opacity={prog(t, tTiny, tTiny + 0.15)}>
             <path d={`M${CURB_X + 40},1292 L${CURB_X + 40},1420`} stroke="#ffd23b" strokeWidth={5} strokeDasharray="10 8" />
@@ -79,7 +80,7 @@ export const Gag: React.FC<P> = ({ t }) => {
         <GymBack />
         <Rays t={t} from={[540, -200]} opacity={0.15} />
         <Svg>
-          <Person id="walt-g" x={480} y={1540} s={1.05} look={{ ...WALT, band: '#e24a3b' }}
+          <Person t={t} id="walt-g" x={480} y={1540} s={1.05} look={{ ...WALT, band: '#e24a3b' }}
             pose={{ armL: [-40, 50], armR: [armA, armB], legL: [-22, 6], legR: [22, -6], drop: 10 }} expr="smug" />
           <Dumbbell x={hand[0]} y={hand[1]} s={0.74} rot={84 + curl * 8} />
           <g transform={`translate(780,620) rotate(${t * 120}) scale(${pop(t, 0.25)})`}>
@@ -159,7 +160,7 @@ export const Late: React.FC<P> = ({ t }) => {
           <StreetBack t={t} />
           <StreetGround />
           <Svg>
-            <Person id="walt-l" x={CURB_X - 70} y={SIDEWALK_Y} s={0.92} look={WALT} pose={stepOff(1 + k * 0.25)} expr="calm" rot={k * 6} pivot={[-40, 0]} />
+            <Person t={t} id="walt-l" x={CURB_X - 70} y={SIDEWALK_Y} s={0.92} look={WALT} pose={stepOff(1 + k * 0.25)} expr="calm" rot={k * 6} pivot={[-40, 0]} />
             {k >= 1 && [0, 1, 2].map((i) => <circle key={i} cx={CURB_X + 110 + (i - 1) * 40} cy={ROAD_Y - 5} r={16 + prog(t, tThe * 0.7, tThe) * 30} fill="#ddd5c9" opacity={1 - prog(t, tThe * 0.7, tThe)} />)}
           </Svg>
         </Cam>
@@ -171,7 +172,7 @@ export const Late: React.FC<P> = ({ t }) => {
   const [px, py] = along([[540, 1900], [540, 1300], [540, 1050]], pk);
   return (
     <AbsoluteFill>
-      <Cam t={t} zoom={1.05 * punch(t, tThe) + lt * 0.03} fx={540} fy={960}>
+      <Cam t={t} zoom={1.05 * punch(t, tThe) + lt * 0.03} fx={540} fy={960} blur={cutBlur(t, tThe)}>
         <DarkBG h={1920} />
         <Svg>
           <path d="M540,1920 L540,1050" stroke={INK} strokeWidth={20} />

@@ -28,3 +28,7 @@ export const rnd = (key: string) => {
 /** Smooth deterministic noise in [-1, 1]. */
 export const wobble = (t: number, speed = 1, seed = 0) =>
   Math.sin(t * 2.1 * speed + seed) * 0.6 + Math.sin(t * 3.7 * speed + seed * 1.7) * 0.4;
+/** Directional blur right after a hard cut inside a scene (reads as a fast whip). */
+export const cutBlur = (t: number, tc: number) => (t >= tc ? 18 * (1 - Math.min(1, (t - tc) / 0.14)) : 0);
+/** Fast attack, smooth decay: used for word-synced camera punches. */
+export const bump = (x: number) => (x < 0 ? 0 : x < 0.07 ? x / 0.07 : Math.exp(-(x - 0.07) * 6));

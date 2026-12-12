@@ -1,6 +1,6 @@
 import timeline from '../timeline.json';
 
-export const FPS = 30;
+export const FPS = 60;
 export const W = 1080;
 export const H = 1920;
 export type Word = { w: string; t0: number; t1: number };

@@ -149,8 +149,11 @@ export const Face: React.FC<{ look: Look; expr: Expr; talk: number; blink: boole
 
 export const Person: React.FC<{
   x: number; y: number; s?: number; look: Look; pose: Pose; expr?: Expr; talk?: number; blink?: boolean;
-  rot?: number; pivot?: [number, number]; pupil?: [number, number]; id: string; shadow?: boolean;
-}> = ({ x, y, s = 1, look, pose, expr = 'neutral', talk = 0, blink = false, rot = 0, pivot = [0, 0], pupil = [0, 0], id, shadow = true }) => {
+  rot?: number; pivot?: [number, number]; pupil?: [number, number]; id: string; shadow?: boolean; t?: number;
+}> = ({ x, y, s = 1, look, pose, expr = 'neutral', talk = 0, blink: blink0 = false, rot = 0, pivot = [0, 0], pupil = [0, 0], id, shadow = true, t }) => {
+  const seed = id.length * 0.37;
+  const breath = t === undefined ? 0 : Math.sin(t * 2.6 + seed);
+  const blink = blink0 || (t !== undefined && ((t + seed) % 2.9) < 0.11);
   const lean = pose.lean ?? 0;
   const drop = pose.drop ?? 0;
   const hipY = -235 + drop;
@@ -172,7 +175,7 @@ export const Person: React.FC<{
         {/* legs */}
         <LimbPath p0={[-40, hipY]} a={pose.legL} l1={120 - drop * 0.3} l2={115 - drop * 0.3} w={46} c1={look.bottom} c2={look.bottom} end="foot" endColor={look.shoe} side={-1} />
         <LimbPath p0={[40, hipY]} a={pose.legR} l1={120 - drop * 0.3} l2={115 - drop * 0.3} w={46} c1={look.bottom} c2={look.bottom} end="foot" endColor={look.shoe} side={1} />
-        <g transform={`rotate(${lean},0,${hipY})`}>
+        <g transform={`rotate(${lean},0,${hipY}) translate(0,${hipY}) scale(1,${1 + breath * 0.012}) translate(0,${-hipY})`}>
           {/* back arm first */}
           <LimbPath p0={[-78, hipY - 125]} a={pose.armL} l1={98} l2={92} w={36} c1={upperArmC} c2={sleeveC} end="hand" endColor={look.skin} side={-1} />
           {/* torso */}
@@ -200,7 +203,7 @@ export const Person: React.FC<{
           {/* front arm */}
           <LimbPath p0={[78, hipY - 125]} a={pose.armR} l1={98} l2={92} w={36} c1={upperArmC} c2={sleeveC} end="hand" endColor={look.skin} side={1} />
           {/* head */}
-          <g transform={`translate(0,${hipY - 268}) rotate(${pose.headTilt ?? 0},0,110)`}>
+          <g transform={`translate(0,${hipY - 268 + breath * 3}) rotate(${(pose.headTilt ?? 0) + breath * 1.2},0,110)`}>
             <rect x={-26} y={80} width={52} height={50} fill={look.skin} stroke={INK} strokeWidth={6} />
             {look.hair === 'bob' && <path d="M-118,-20 Q-130,90 -96,120 L96,120 Q130,90 118,-20 Z" fill={look.hairColor} stroke={INK} strokeWidth={7} />}
             <ellipse cx={-110} cy={10} rx={20} ry={28} fill={look.skin} stroke={INK} strokeWidth={6} />

@@ -59,10 +59,15 @@ def at(t, x, g=1.0):
     if j > i: sfx[i:j] += x[:j - i] * g
 
 # cuts (whoosh slightly before each cut, like the reference's fast edits)
-cuts = [T0(s) for s in S if s != 'hook'] + [T0('cause') + W('cause', 'step') - T0('cause') - 0.05, T0('late') + (W('late', 'the', 1) - T0('late')), W('tree', 'those'), W('outro', 'training'), W('outro', 'step')]
+cuts = [T0(s) for s in S if s != 'hook'] + [T0('cause') + W('cause', 'step') - T0('cause') - 0.05, T0('late') + (W('late', 'the', 1) - T0('late')), W('tree', 'those'), W('outro', 'training'), W('outro', 'step'), W('hook', 'even') - 0.05, W('study', 'yoga')]
 for c in cuts: at(c - 0.22, whoosh(), 0.55)
-# hook
-at(0.05, wob(1.8)); at(0.7, chirp(), 1.0); at(0.7, pop(), 0.6)
+# hook: question hits on frame 0, then the toe-touch gag
+at(0.0, thud(70, 0.4), 0.8); at(0.0, pop(), 0.7); at(W('hook', 'even') - 0.05, pop(), 0.7)
+at(W('hook', 'even') - 0.05, wob(1.2), 0.8)
+for i in range(4): at(W('hook', 'toes') + i * 0.16, chirp(), 0.5)
+at(W('hook', 'toes') + 0.05, boing(), 0.5)
+# threat
+at(T0('threat') + 0.05, wob(1.4)); at(T0('threat') + 0.6, chirp(), 1.0); at(T0('threat') + 0.6, pop(), 0.6)
 # cause: footsteps, then the tiny curb
 for i in range(4): at(T0('cause') + 0.05 + i * 0.37, step(), 0.7)
 at(W('cause', 'tiny') - 0.1, pop()); at(W('cause', 'tiny') + 0.05, boing(), 0.4)
@@ -79,9 +84,8 @@ tl = W('late', 'the', 1); at(T0('late') + (tl - T0('late')) * 0.7, thud(), 0.9)
 for i in range(4): at(tl + 0.45 + i * 0.42, tick(2400 if i % 2 == 0 else 1800), 0.8)
 # fall
 at(W('fall', 'tips') - 0.25, slide()); ti = W('fall', 'over', 0, 't1') - 0.1; at(ti, impact(), 1.1); at(ti + 0.45, chirp(), 0.8); at(ti + 0.7, chirp(), 0.6)
-# why / because
-at(T0('why') - 0.05, scratch(), 0.9)
-for i in range(4): at(W('why', 'toes') - 0.3 + i * 0.16, chirp(), 0.4)
+# because: record scratch + music drop on "Here's the secret"
+at(T0('because') - 0.05, scratch(), 0.9)
 at(W('because', 'bending'), stamp(), 0.9)
 # tree
 at(T0('tree') + 0.15, wob(0.9), 1.2)
@@ -126,7 +130,7 @@ for b in range(nb):
 def gap(a, b):
     i, j = int(a * SR), int(b * SR); k = int(0.02 * SR)
     music[i:j] *= 0; music[j:j + k] *= np.linspace(0, 1, k)
-gap(T0('why') - 0.05, T0('why') + 0.55); gap(ti, ti + 0.45)
+gap(T0('because') - 0.05, T0('because') + 0.5); gap(ti, ti + 0.45)
 
 # ---------------- voice + mix ----------------
 v, vsr = sf.read('public/audio/voice.wav')

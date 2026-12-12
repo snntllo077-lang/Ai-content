@@ -1,12 +1,16 @@
 import React from 'react';
 import { INK } from './Person';
 
-export const Cam: React.FC<{ zoom?: number; fx?: number; fy?: number; shake?: number; t: number; rot?: number; children: React.ReactNode }> = ({ zoom = 1, fx = 540, fy = 960, shake = 0, t, rot = 0, children }) => {
+export const Cam: React.FC<{ zoom?: number; fx?: number; fy?: number; shake?: number; t: number; rot?: number; blur?: number; children: React.ReactNode }> = ({ zoom: z0 = 1, fx: fx0 = 540, fy: fy0 = 960, shake = 0, t, rot = 0, blur = 0, children }) => {
+  // gentle handheld drift so no shot is ever static
+  const zoom = z0 * 1.04 * (1 + 0.006 * Math.sin(t * 0.9)); // 4% overscan hides edges during shake/drift
+  const fx = fx0 + Math.sin(t * 0.7) * 5 / z0;
+  const fy = fy0 + Math.sin(t * 0.53 + 1) * 4 / z0;
   const sx = shake * (Math.sin(t * 71) * 0.6 + Math.sin(t * 43) * 0.4) * 22;
   const sy = shake * (Math.cos(t * 67) * 0.6 + Math.sin(t * 37) * 0.4) * 22;
   return (
     <div style={{ position: 'absolute', left: 0, top: 0, width: 1080, height: 1920, transformOrigin: '0 0',
-      transform: `translate(${540 - fx * zoom + sx}px,${960 - fy * zoom + sy}px) rotate(${rot}deg) scale(${zoom})` }}>
+      transform: `translate(${540 - fx * zoom + sx}px,${960 - fy * zoom + sy}px) rotate(${rot}deg) scale(${zoom})`, filter: blur > 0.3 ? `blur(${blur}px)` : undefined }}>
       {children}
     </div>
   );
