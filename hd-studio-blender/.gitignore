@@ -1,0 +1,9 @@
+assets/
+render/
+test/
+logs/
+blend/
+preview/
+plates/
+projection/
+__pycache__/

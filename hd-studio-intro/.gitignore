@@ -2,3 +2,5 @@ node_modules
 out/*.png
 out/frames
 out/stills
+public/plate.mp4
+public/mix.wav
