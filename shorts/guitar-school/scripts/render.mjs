@@ -14,7 +14,12 @@ async function openPage() {
 }
 const save = (file, dataUrl) => fs.writeFileSync(file, Buffer.from(dataUrl.split(',')[1], 'base64'));
 const [mode, arg] = process.argv.slice(2);
-if (mode === 'stills') {
+if (mode === 'extra') {
+  const dir = path.join(ROOT, `out/${arg}`); fs.mkdirSync(dir, { recursive: true }); const n = 4; const pages = await Promise.all(Array.from({ length: n }, openPage));
+  const total = await pages[0].evaluate(k => window.EXTRA_FRAMES[k], arg); const only = process.env.ONLY ? process.env.ONLY.split(',').map(Number) : null; const list = only || [...Array(total).keys()]; let next = 0;
+  await Promise.all(pages.map(async page => { while (next < list.length) { const f = list[next++]; save(path.join(dir, `${String(f).padStart(5, '0')}.jpg`), await page.evaluate(([k, f]) => window.renderExtra(k, f), [arg, f])); } }));
+  console.log(arg, total);
+} else if (mode === 'stills') {
   fs.mkdirSync(path.join(ROOT, (process.env.STILLS || 'out/stills')), { recursive: true }); const page = await openPage();
   for (const t of arg.split(',').map(Number)) { const t0 = Date.now(); save(path.join(ROOT, `${process.env.STILLS || 'out/stills'}/t${t.toFixed(2).padStart(6, '0')}.jpg`), await page.evaluate(f => window.renderFrame(f), Math.round(t * 30))); console.log('t', t, Date.now() - t0, 'ms'); }
 } else {

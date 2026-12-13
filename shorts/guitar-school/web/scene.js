@@ -927,6 +927,53 @@ function renderAt(t, f) {
   finish(octx, f); drawCaption(octx, t);
   if (t < 0.15) { octx.fillStyle = `rgba(0,0,0,${1 - t / 0.15})`; octx.fillRect(0, 0, W, H); }
 }
+// ---------- film bookends: opening title + closing credits (rendered as separate clips) ----------
+function spaced(g, txt, x, y, sp) { const ws = [...txt].map(ch => g.measureText(ch).width); const tw = ws.reduce((a, b) => a + b, 0) + sp * (ws.length - 1); let cx = x - tw / 2; g.textAlign = 'left'; [...txt].forEach((ch, i) => { g.fillText(ch, cx, y); cx += ws[i] + sp; }); }
+const EXTRA = {
+  title: { frames: 90, fn(t) {
+    showWorld('schoolX'); daylight(); setSky(0x3a5fa0, 0xffc890); sun.color.set(0xffc27a); sun.intensity = 3.6; hemi.color.set(0xffd8b0); aimSun(EX, 0, 0, V(0.9, 0.45, 0.6));
+    camLerp(t / 3.0, V(EX - 2.0, 0.8, 24), V(EX + 1.0, 2.6, 21), V(EX, 6.0, -1), V(EX, 8.0, -1), 54, 52, x => 1 - Math.pow(1 - clamp(x), 2));
+    focusOn(V(EX, 5, -1), 0.0005);
+  }, overlay(g, t) {
+    const a1 = clamp((t - 0.25) / 0.5) * (1 - clamp((t - 1.35) / 0.35)), a2 = clamp((t - 1.45) / 0.45);
+    { const sc = g.createLinearGradient(0, 60, 0, 800); sc.addColorStop(0, 'rgba(0,0,0,0)'); sc.addColorStop(0.3, 'rgba(8,4,0,0.62)'); sc.addColorStop(0.7, 'rgba(8,4,0,0.62)'); sc.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = sc; g.globalAlpha = Math.max(clamp((t - 0.2) / 0.5) * (1 - clamp((t - 1.35) / 0.35)) * 0.7, clamp((t - 1.3) / 0.5)); g.fillRect(0, 60, W, 740); g.globalAlpha = 1; }
+    g.save(); g.textBaseline = 'middle'; g.fillStyle = '#f4ead8'; g.shadowColor = 'rgba(0,0,0,0.8)'; g.shadowBlur = 18;
+    g.globalAlpha = a1; g.font = '800 34px MX'; spaced(g, 'A ROCK ACADEMY PICTURE', W / 2, 440, 9);
+    g.globalAlpha = a2; const s = 1.06 - 0.06 * easeOut((t - 1.45) / 1.2); g.translate(W / 2, 430); g.scale(s, s);
+    g.font = '800 40px MX'; g.fillStyle = '#f4ead8'; spaced(g, 'THE', 0, -120, 14);
+    g.shadowColor = 'rgba(255,150,40,0.75)'; g.shadowBlur = 40; g.fillStyle = '#ffd54a'; g.font = '900 150px MB'; spaced(g, 'UPSIDE', 0, -10, 6); spaced(g, 'DOWN', 0, 135, 10);
+    g.shadowColor = 'rgba(0,0,0,0.8)'; g.shadowBlur = 16; g.fillStyle = '#f4ead8'; g.font = '800 46px MX'; spaced(g, 'LEGEND', 0, 245, 22);
+    g.restore();
+    const fi = 1 - clamp(t / 0.6), fo = clamp((t - 2.6) / 0.4); if (fi > 0 || fo > 0) { g.fillStyle = `rgba(0,0,0,${Math.max(fi, fo)})`; g.fillRect(0, 0, W, H); }
+  } },
+  end: { frames: 165, fn(t) {
+    showWorld('stadium'); concert(); aimSun(SX, 0, -3); confettiAt(t + 40);
+    spotS.position.set(SX, 12, 4); spotS.target.position.set(SX, 1.2, -3.5);
+    lasers.forEach((l, i) => { l.rotation.z = Math.sin(t * 1.2 + i) * 0.6; l.rotation.x = 0.3; });
+    crowd.forEach((c) => { c.position.y = c.userData.y + Math.abs(Math.sin(t * 6 + c.userData.ph)) * 0.25; });
+    pose(tom, M(strum(tom, IDLE(t), 0, { amp: 0 }), { x: SX, z: -3.5, gy: 1.2, face: 1, aF: [2.6, 0.3], ...ex({ mouth: 'grin', eyes: 'closed', brow: -0.3 }) }));
+    camLerp(t / 2.2, V(SX, 3.5, 6), V(SX, 6.5, 13), V(SX, 2.6, -3.5), V(SX, 3.2, -3.5), 46, 52);
+    focusOn(V(SX, 2.5, -3.5), 0.0005);
+  }, overlay(g, t) {
+    const blk = clamp((t - 1.4) / 0.6); g.fillStyle = `rgba(0,0,0,${blk})`; g.fillRect(0, 0, W, H);
+    g.save(); g.textBaseline = 'middle'; g.fillStyle = '#f4ead8';
+    const a = clamp((t - 2.0) / 0.5) * (1 - clamp((t - 3.4) / 0.35)); g.globalAlpha = a; g.font = '900 120px MB'; g.fillStyle = '#ffd54a'; g.shadowColor = 'rgba(255,150,40,0.6)'; g.shadowBlur = 36; spaced(g, 'THE END', W / 2, 900, 12);
+    g.shadowBlur = 0; g.fillStyle = '#f4ead8'; g.font = '800 30px MX'; g.globalAlpha = a * 0.8; spaced(g, '(OR IS IT THE BEGINNING?)', W / 2, 1010, 4);
+    const b = clamp((t - 3.7) / 0.4) * (1 - clamp((t - 5.1) / 0.4)); g.globalAlpha = b;
+    [['STARRING', 'TOM'], ['HIS TEACHER', 'MR. EARMUFFS'], ['THE SCHOOL CAT', 'AS HERSELF'], ['', 'NO WINDOWS WERE HARMED'], ['', '(ALL OF THEM WERE)']].forEach(([k, v], i) => { const y = 740 + i * 115; g.font = '800 26px MX'; g.fillStyle = '#b8ae9c'; if (k) spaced(g, k, W / 2, y - 26, 6); g.font = '900 44px MB'; g.fillStyle = '#f4ead8'; spaced(g, v, W / 2, y + 16, 3); });
+    g.restore();
+  } },
+};
+window.EXTRA_FRAMES = { title: EXTRA.title.frames, end: EXTRA.end.frames };
+window.renderExtra = (kind, f) => {
+  const X = EXTRA[kind], t = f / FPS; curT = 0; X.fn(t);
+  for (const c of chars) if (c.root.visible) c.root.rotation.y = Math.atan2(camera.position.x - c.root.position.x, camera.position.z - c.root.position.z);
+  const fp = focusPoint || camera.userData.look || V(0, 0, 0);
+  bokeh.uniforms.focus.value = camera.position.distanceTo(fp); bokeh.uniforms.aperture.value = apert; bokeh.uniforms.maxblur.value = 0.0045;
+  renderer.shadowMap.needsUpdate = true; composer.render();
+  octx.drawImage(renderer.domElement, 0, 0); finish(octx, f); X.overlay(octx, t);
+  return out.toDataURL('image/jpeg', 0.93);
+};
 window.TOTAL_FRAMES = Math.ceil(DUR * FPS);
 window.CUES = cues;
 window.renderFrame = (f) => { renderAt(f / FPS, f); return out.toDataURL('image/jpeg', 0.93); };
