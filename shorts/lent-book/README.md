@@ -1,5 +1,7 @@
 # Short: "He lent his friend ONE book…"
 
+**v2, `release/lent-book-short-v2.mp4`:** the same story, narration and timing, restyled after a reference Short. Characters are 2D cut-out cartoons standing in lit 3D sets with PBR materials, an environment light, warm practical lamps, depth of field, light bloom and film grain. Captions are small, sentence-case and 1–2 words long. The on-screen extras now live inside the scenes: the phone screen counts the missed calls, and a "$20" price tag sits on the table. The v1 stick-figure scene is kept in `web/scene_v1_stick.js`.
+
 Vertical Short, 1080×1920, 30 fps, about 45 s. It has stick figures in a toon-shaded 3D world, fast cuts, word-by-word captions and an energetic male narrator. Everything is made by code with free, open-source tools. There are no stock assets and no paid APIs.
 
 | Layer | Tool (licence) |

@@ -18,12 +18,12 @@ if (mode === 'stills') {
   fs.mkdirSync(path.join(ROOT, (process.env.STILLS || 'out/stills')), { recursive: true }); const page = await openPage();
   for (const t of arg.split(',').map(Number)) { const t0 = Date.now(); save(path.join(ROOT, `${process.env.STILLS || 'out/stills'}/t${t.toFixed(2).padStart(6, '0')}.jpg`), await page.evaluate(f => window.renderFrame(f), Math.round(t * 30))); console.log('t', t, Date.now() - t0, 'ms'); }
 } else {
-  const dir = path.join(ROOT, 'out/frames'); fs.mkdirSync(dir, { recursive: true });
+  const dir = path.join(ROOT, process.env.FRAMES || 'out/frames'); fs.mkdirSync(dir, { recursive: true });
   const n = +(arg || 4); const pages = await Promise.all(Array.from({ length: n }, openPage));
   const total = await pages[0].evaluate(() => window.TOTAL_FRAMES);
   fs.writeFileSync(path.join(ROOT, 'out/cues.json'), JSON.stringify(await pages[0].evaluate(() => window.CUES), null, 1));
-  let next = 0, done = 0; const t0 = Date.now();
-  await Promise.all(pages.map(async page => { while (next < total) { const f = next++; save(path.join(dir, `${String(f).padStart(5, '0')}.jpg`), await page.evaluate(f => window.renderFrame(f), f)); if (++done % 100 === 0) console.log(done, '/', total, ((Date.now() - t0) / done).toFixed(0), 'ms/frame'); } }));
+  const [r0, r1] = (process.env.RANGE || `0-${total - 1}`).split('-').map(Number); let next = r0, done = 0; const t0 = Date.now();
+  await Promise.all(pages.map(async page => { while (next <= Math.min(r1, total - 1)) { const f = next++; save(path.join(dir, `${String(f).padStart(5, '0')}.jpg`), await page.evaluate(f => window.renderFrame(f), f)); if (++done % 100 === 0) console.log(done, '/', total, ((Date.now() - t0) / done).toFixed(0), 'ms/frame'); } }));
   console.log('frames', total);
 }
 await browser.close(); server.close();
