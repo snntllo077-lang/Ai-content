@@ -1,24 +1,43 @@
 import React from 'react';
 import { AbsoluteFill, Img, staticFile, useVideoConfig, interpolate } from 'remotion';
 import { COLORS } from './config';
-import { SERIF, BOOK } from './fonts';
+import { SERIF, BOOK, SANS, MONO } from './fonts';
 import { range, hash } from './lib/anim';
 
-/* Titr: kichik yozuv + katta ism (klassik kino uslubi) */
-export const Credit: React.FC<{ f: number; inAt: number; outAt: number; label: string; name?: string; x: number; y: number; align?: 'left' | 'center' | 'right'; italic?: boolean }> = ({ f, inAt, outAt, label, name, x, y, align = 'center', italic }) => {
+/* Titr: kichik yozuv + katta ism (thriller uslubidagi toza, keng harfli shrift) */
+export const Credit: React.FC<{ f: number; inAt: number; outAt: number; label: string; name?: string; x: number; y: number; align?: 'left' | 'center' | 'right'; italic?: boolean; scale?: number }> = ({ f, inAt, outAt, label, name, x, y, align = 'center', scale = 1 }) => {
   const { width, height } = useVideoConfig();
-  const k = Math.min(width, height) / 1080;
+  const k = Math.min(width, height) / 1080 * scale;
   const a = range(f, inAt, inAt + 18) * (1 - range(f, outAt - 14, outAt));
   if (a <= 0) return null;
-  const blur = (1 - range(f, inAt, inAt + 22)) * 8 + range(f, outAt - 14, outAt) * 6;
-  const track = interpolate(f, [inAt, outAt], [0.32, 0.38]);
+  const blur = (1 - range(f, inAt, inAt + 22)) * 6 + range(f, outAt - 14, outAt) * 4;
+  const track = interpolate(f, [inAt, outAt], [0.18, 0.23]);
   const tx = align === 'center' ? '-50%' : align === 'right' ? '-100%' : '0';
+  const shadow = `0 0 ${10 * k}px rgba(0,0,0,0.85), 0 ${2 * k}px ${3 * k}px rgba(0,0,0,0.9)`;
   return (
-    <div style={{ position: 'absolute', left: x * width, top: y * height, transform: `translate(${tx}, -50%)`, textAlign: align, opacity: a, filter: `blur(${blur}px)`, color: COLORS.ink, whiteSpace: 'nowrap' }}>
-      <div style={{ fontFamily: BOOK, fontStyle: italic ? 'italic' : 'normal', fontWeight: 500, fontSize: (name ? 30 : 58) * k, letterSpacing: name ? `${0.28}em` : '0.06em', textTransform: name ? 'uppercase' : 'none', opacity: 0.85, marginBottom: 6 * k, textShadow: `0 0 ${18 * k}px rgba(143,107,255,0.55)` }}>{label}</div>
+    <div style={{ position: 'absolute', left: x * width, top: y * height, transform: `translate(${tx}, -50%)`, textAlign: align, opacity: a, filter: `blur(${blur}px)`, color: '#ece8e1', whiteSpace: 'nowrap' }}>
+      <div style={{ fontFamily: SANS, fontWeight: 300, fontSize: (name ? 24 : 34) * k, letterSpacing: name ? '0.55em' : '0.42em', marginRight: name ? '-0.55em' : '-0.42em', textTransform: 'uppercase', color: '#b9b2c9', marginBottom: 10 * k, textShadow: shadow }}>{label}</div>
       {name && (
-        <div style={{ fontFamily: SERIF, fontWeight: 600, fontSize: 64 * k, letterSpacing: `${track}em`, marginRight: `-${track}em`, textShadow: `0 0 ${24 * k}px rgba(143,107,255,0.6), 0 0 ${4 * k}px rgba(0,0,0,0.9)` }}>{name}</div>
+        <div style={{ fontFamily: SANS, fontWeight: 500, fontSize: 70 * k, lineHeight: 1, letterSpacing: `${track}em`, marginRight: `-${track}em`, textShadow: shadow }}>{name}</div>
       )}
+    </div>
+  );
+};
+
+/* Yashirin titr: kichik, xira, chetda, yozuv mashinkasi kabi paydo bo'ladi (detektiv uslubi) */
+export const HiddenCredit: React.FC<{ f: number; inAt: number; outAt: number; label: string; name: string; x: number; y: number }> = ({ f, inAt, outAt, label, name, x, y }) => {
+  const { width, height } = useVideoConfig();
+  const k = Math.min(width, height) / 1080;
+  if (f < inAt || f > outAt) return null;
+  const full = `${label} ${name}`;
+  const n = Math.floor(range(f, inAt, inAt + full.length * 1.6) * full.length);
+  const out = 1 - range(f, outAt - 10, outAt);
+  const flick = 0.85 + 0.15 * hash(f * 13);
+  const shown = full.slice(0, n);
+  const cursor = n < full.length || Math.floor(f / 6) % 2 === 0;
+  return (
+    <div style={{ position: 'absolute', left: x * width, top: y * height, transform: 'translate(-100%, -50%)', fontFamily: MONO, fontWeight: 400, fontSize: 17 * k, letterSpacing: '0.12em', color: '#cfc9bd', opacity: 0.42 * out * flick, whiteSpace: 'pre', textShadow: `0 0 ${6 * k}px rgba(0,0,0,0.9)` }}>
+      <span style={{ opacity: 0.7 }}>{shown.slice(0, Math.min(n, label.length))}</span>{shown.slice(label.length)}<span style={{ opacity: cursor ? 1 : 0 }}>▌</span>
     </div>
   );
 };

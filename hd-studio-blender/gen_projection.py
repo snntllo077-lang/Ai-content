@@ -4,9 +4,15 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageChops
 W, H = 1200, 1060
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'projection'); os.makedirs(OUT, exist_ok=True)
 F = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fonts')
-STUDIO, NAMES = 'HD STUDIO', 'LUTFULLO IBROGIMOV  ·  MUHAMMADALI MARUFOV'
-cinzel = lambda s, w=700: ImageFont.truetype(f'{F}/cinzel-latin-{w}-normal.ttf', s)
-garamond = lambda s: ImageFont.truetype(f'{F}/cormorant-garamond-latin-500-italic.ttf', s)
+STUDIO, NAME = 'HD STUDIO', 'LUTFULLO IBROGIMOV'
+barlow = lambda s, w=500: ImageFont.truetype(f'{F}/barlow-condensed-latin-{w}-normal.ttf', s)
+
+def spaced(d, xy, text, font, fill, track):
+    # harflar orasini kengaytirib, markazga tekislab yozadi (thriller titr uslubi)
+    ws = [d.textlength(ch, font=font) for ch in text]; tw = sum(ws) + track * (len(text) - 1)
+    x = xy[0] - tw / 2
+    for ch, w in zip(text, ws):
+        d.text((x, xy[1]), ch, font=font, fill=fill, anchor='lm'); x += w + track
 rnd = random.Random(7)
 
 def film_dirt(img, f, amount=1.0):
@@ -33,7 +39,7 @@ def countdown(n, p, f):
     d.line([0, cy, W, cy], fill=(30, 28, 25), width=4); d.line([cx, 0, cx, H], fill=(30, 28, 25), width=4)
     for r in (300, 380):
         d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=(245, 240, 230), width=10)
-    fn = cinzel(420, 600)
+    fn = barlow(460, 600)
     d.text((cx, cy + 10), str(n), font=fn, fill=(20, 18, 16), anchor='mm')
     return vignette(film_dirt(img, f), 0.5)
 
@@ -42,10 +48,10 @@ def title(a, f):
     jx, jy = rnd.randint(-2, 2), rnd.randint(-2, 2)
     cx, cy = W // 2 + jx, H // 2 + jy - 40
     c = lambda v: tuple(int(x * a) for x in v)
-    d.text((cx, cy), STUDIO, font=cinzel(170), fill=c((246, 238, 224)), anchor='mm')
-    lw = int(420 * min(1, a * 1.2)); d.line([cx - lw, cy + 120, cx + lw, cy + 120], fill=c((200, 180, 255)), width=3)
-    d.text((cx, cy + 190), NAMES, font=cinzel(34, 400), fill=c((232, 226, 214)), anchor='mm')
-    d.text((cx, cy + 260), 'operatorlar', font=garamond(46), fill=c((190, 175, 235)), anchor='mm')
+    spaced(d, (cx, cy), STUDIO, barlow(200, 600), c((246, 240, 230)), 34)
+    lw = int(300 * min(1, a * 1.2)); d.line([cx - lw, cy + 125, cx + lw, cy + 125], fill=c((185, 170, 225)), width=2)
+    spaced(d, (cx, cy + 180), 'OPERATOR', barlow(30, 300), c((175, 165, 205)), 14)
+    spaced(d, (cx, cy + 232), NAME, barlow(56, 500), c((236, 230, 220)), 12)
     glow = img.filter(ImageFilter.GaussianBlur(14))
     img = ImageChops.add(img, ImageChops.multiply(glow, Image.new('RGB', (W, H), (110, 100, 140))))
     return vignette(film_dirt(img, f, 0.6), 0.6)

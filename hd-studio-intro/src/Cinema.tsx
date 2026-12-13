@@ -1,6 +1,6 @@
 import React from 'react';
 import { AbsoluteFill, Audio, OffthreadVideo, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
-import { Credit, Finish } from './overlay';
+import { Credit, HiddenCredit, Finish } from './overlay';
 import { TEXT } from './config';
 import { range } from './lib/anim';
 import { loadFonts } from './fonts';
@@ -25,8 +25,8 @@ export const Cinema: React.FC = () => {
       </div>
       <div style={{ position: 'absolute', left: 0, top, width, height: plateH }}>
         <Credit f={f} inAt={s(2.2)} outAt={s(4.75)} label={TEXT.presents} name={TEXT.studio} x={0.73} y={0.5} />
-        <Credit f={f} inAt={s(5.6)} outAt={s(9.2)} label={TEXT.operatorLabel} name={TEXT.operatorName} x={0.07} y={0.72} align="left" />
-        <Credit f={f} inAt={s(10.1)} outAt={s(13.7)} label={TEXT.operator2Label} name={TEXT.operator2Name} x={0.07} y={0.72} align="left" />
+        <Credit f={f} inAt={s(5.6)} outAt={s(9.2)} label={TEXT.operatorLabel} name={TEXT.operatorName} x={0.07} y={0.7} align="left" scale={1.25} />
+        <HiddenCredit f={f} inAt={s(10.6)} outAt={s(13.6)} label="op." name={TEXT.operator2Name} x={0.955} y={0.17} />
         <Credit f={f} inAt={s(14.6)} outAt={s(18.2)} label="kamera · svet · ovoz · montaj" name={TEXT.craftName} x={0.5} y={0.84} />
         <Credit f={f} inAt={s(18.8)} outAt={s(21.2)} label={TEXT.tagline} x={0.5} y={0.86} italic />
       </div>
