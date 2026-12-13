@@ -501,7 +501,26 @@ const doorXL = new THREE.Group(), doorXR = new THREE.Group();
   const sign = new THREE.Mesh(new THREE.PlaneGeometry(9, 1.8), new THREE.MeshStandardMaterial({ map: signTex('ROCK ACADEMY', '#1c1a1a', '#ffd54a'), roughness: 0.6 })); sign.position.set(0, 8.9, -0.97); schoolX.add(sign);
   const glass = new THREE.MeshStandardMaterial({ color: 0xa8cce6, roughness: 0.05, metalness: 0.5 });
   for (const row of [0, 1]) for (let i = 0; i < 6; i++) { const x = -8.5 + i * 3.4; if (row === 0 && Math.abs(x) < 2) continue; const y = 2.6 + row * 3.4; const fr = rbox(1.9, 2.2, 0.15, 0.03, std(0xf4f1ea)); fr.position.set(x, y, -1.0); schoolX.add(fr); const dk = box(1.62, 1.92, 0.02, std(0x14161c, { rough: 1 })); dk.position.set(x, y, -0.885); schoolX.add(dk); const p = box(1.6, 1.9, 0.08, glass); p.position.set(x, y, -0.9); schoolX.add(p); winPanes.push(p); shardSrc.push(V(EX + x, y, -0.9)); }
-  for (const [d, s] of [[doorXL, 1], [doorXR, -1]]) { d.position.set(-1.1 * s, 0, -0.95); const p = rbox(1.1, 2.8, 0.12, 0.03, std(0x7a1f2a, { rough: 0.5 })); p.position.set(0.55 * s, 1.4, 0); d.add(p); schoolX.add(d); }
+  // doorway: painted lit hallway behind the doors (the building box is solid) + frame
+  const hallTex = canvasTex(440, 560, (g, w, h) => {
+    const vx = w / 2, vy = h * 0.46, bw = 150, bh = 200; const bx = vx - bw / 2, by = vy - bh / 2;
+    g.fillStyle = '#e9d6ad'; g.fillRect(0, 0, w, h);
+    g.fillStyle = '#d8c094'; g.beginPath(); g.moveTo(0, 0); g.lineTo(bx, by); g.lineTo(bx, by + bh); g.lineTo(0, h); g.fill();
+    g.fillStyle = '#cfb688'; g.beginPath(); g.moveTo(w, 0); g.lineTo(bx + bw, by); g.lineTo(bx + bw, by + bh); g.lineTo(w, h); g.fill();
+    g.fillStyle = '#f4ead0'; g.beginPath(); g.moveTo(0, 0); g.lineTo(w, 0); g.lineTo(bx + bw, by); g.lineTo(bx, by); g.fill();
+    g.fillStyle = '#9a6a3e'; g.beginPath(); g.moveTo(0, h); g.lineTo(bx, by + bh); g.lineTo(bx + bw, by + bh); g.lineTo(w, h); g.fill();
+    g.strokeStyle = 'rgba(70,40,20,0.35)'; g.lineWidth = 2; for (let k = -6; k <= 6; k++) { g.beginPath(); g.moveTo(vx + k * 18, by + bh); g.lineTo(vx + k * 80, h); g.stroke(); }
+    const lockers = (side) => { for (let i = 0; i < 5; i++) { const u0 = i / 5, u1 = (i + 0.85) / 5; const xA = side < 0 ? lerp(8, bx, u0) : lerp(w - 8, bx + bw, u0), xB = side < 0 ? lerp(8, bx, u1) : lerp(w - 8, bx + bw, u1); const tA = lerp(80, by + 30, u0), tB = lerp(80, by + 30, u1), bA = lerp(h - 70, by + bh - 10, u0), bB = lerp(h - 70, by + bh - 10, u1); g.fillStyle = i % 2 ? '#3f7fb8' : '#3a74a8'; g.beginPath(); g.moveTo(xA, tA); g.lineTo(xB, tB); g.lineTo(xB, bB); g.lineTo(xA, bA); g.closePath(); g.fill(); g.strokeStyle = '#1c1a1a'; g.lineWidth = 3; g.stroke(); } };
+    lockers(-1); lockers(1);
+    g.fillStyle = '#fff6dc'; g.fillRect(bx, by, bw, bh); g.fillStyle = '#ffe9b0'; g.fillRect(bx + 40, by + 30, 70, 120); g.strokeStyle = '#1c1a1a'; g.lineWidth = 3; g.strokeRect(bx + 40, by + 30, 70, 120); g.strokeRect(bx, by, bw, bh);
+    g.fillStyle = '#c0392b'; g.fillRect(bx + 8, by + 40, 26, 36); g.fillStyle = '#ffd54a'; g.fillRect(bx + 116, by + 50, 26, 34);
+    for (const k of [0.3, 0.62]) { const y = lerp(0, by, k); g.fillStyle = 'rgba(255,250,220,0.95)'; g.beginPath(); g.ellipse(vx, y + 8, lerp(110, 50, k), 8, 0, 0, 7); g.fill(); }
+    const gl = g.createRadialGradient(vx, vy, 20, vx, vy, 330); gl.addColorStop(0, 'rgba(255,235,180,0.45)'); gl.addColorStop(1, 'rgba(255,235,180,0)'); g.fillStyle = gl; g.fillRect(0, 0, w, h);
+    const sh = g.createLinearGradient(0, 0, 0, h); sh.addColorStop(0, 'rgba(40,25,10,0.35)'); sh.addColorStop(0.25, 'rgba(40,25,10,0)'); g.fillStyle = sh; g.fillRect(0, 0, w, h);
+  });
+  const hall = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 2.8), new THREE.MeshBasicMaterial({ map: hallTex, toneMapped: false, color: 0xe8e0d0 })); hall.position.set(0, 1.4 + 0.3, -0.985); schoolX.add(hall);
+  const frm = std(0xf4f1ea); for (const x of [-1.2, 1.2]) { const j = box(0.2, 3.1, 0.2, frm); j.position.set(x, 1.55 + 0.3, -0.98); schoolX.add(j); } { const l = box(2.6, 0.24, 0.22, frm); l.position.set(0, 3.2 + 0.3, -0.98); schoolX.add(l); }
+  for (const [d, s] of [[doorXL, 1], [doorXR, -1]]) { d.position.set(-1.1 * s, 0, -0.95); const p = rbox(1.1, 2.8, 0.12, 0.03, std(0x7a1f2a, { rough: 0.5 })); p.position.set(0.55 * s, 1.7, 0); d.add(p); schoolX.add(d); }
   const steps = box(4, 0.3, 1.2, std(0xb4ada0)); steps.position.set(0, 0.15, -0.4); schoolX.add(steps);
   const big = makeGuitar(0xffd54a); big.scale.setScalar(5); big.position.set(-7.5, 12.3, -4); big.rotation.z = 0.5; schoolX.add(big);
   for (let i = -5; i <= 5; i++) if (Math.abs(i) > 1) tree(schoolX, i * 4.5, 4 + (i % 2) * 1.5, 0.8);
@@ -683,8 +702,8 @@ shot(wt(0, 5) - 0.05, (lt) => {
 // 1 — joins the music school
 shot(st(1), (lt) => {
   showWorld('schoolX'); daylight(); aimSun(EX, 0, 0);
-  const u = clamp(lt / 1.3), z = 3.4 - u * 2.6;
-  pose(tom, M(strum(tom, WALK(lt, 1.6), 0, { up: true, amp: 0 }), { x: EX + 0.3, z, face: 1, aF: WALK(lt, 1.6).aF, ...ex({ mouth: 'grin', look: 0.3, eyes: blinkE(lt) ? 'closed' : 'open' }) }));
+  const u = clamp(lt / 1.6), z = 3.4 - u * 3.3, gy = 0.3 * clamp((0.35 - z) / 0.25);
+  pose(tom, M(strum(tom, WALK(lt, 1.6), 0, { up: true, amp: 0 }), { x: EX + 0.3, z, gy, face: 1, aF: WALK(lt, 1.6).aF, ...ex({ mouth: 'grin', look: 0.3, eyes: blinkE(lt) ? 'closed' : 'open' }) }));
   const op = clamp((lt - 0.6) / 0.4); doorXL.rotation.y = -op * 1.2; doorXR.rotation.y = op * 1.2;
   camLerp(lt / 1.3, V(EX + 1.8, 1.3, 13.5), V(EX + 1.4, 1.4, 12.0), V(EX, 5.4, -1), V(EX, 5.2, -1), 54, 54);
   focusOn(V(EX + 0.3, 1.4, z), 0.0008);
