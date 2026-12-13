@@ -7,6 +7,7 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { BokehPass } from 'three/addons/postprocessing/BokehPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { Pass, FullScreenQuad } from 'three/addons/postprocessing/Pass.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 const W = 1080, H = 1920, FPS = 30;
@@ -34,7 +35,7 @@ const M = (...ps) => Object.assign({}, ...ps);
 // ---------- renderer / post ----------
 const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
 renderer.setPixelRatio(1); renderer.setSize(W, H);
-renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.shadowMap.autoUpdate = false;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.92;
 const scene = new THREE.Scene();
@@ -46,6 +47,51 @@ scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture; scene.
 const composer = new EffectComposer(renderer);
 composer.setPixelRatio(1); composer.setSize(W, H);
 composer.addPass(new RenderPass(scene, camera));
+// Ink pass: cartoon outlines on every solid 3D object (Sobel on view normals + linear depth).
+// Solid meshes are tagged with layer 1; cut-out characters / sprites / FX keep their own drawn ink.
+const INK_LAYER = 1;
+class InkPass extends Pass {
+  constructor() {
+    super();
+    this.rt = new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType });
+    this.rt.depthTexture = new THREE.DepthTexture(W, H); this.rt.depthTexture.type = THREE.FloatType;
+    // writes view-normal.xy, an object-id hash and alpha-tested cut-outs (so characters occlude lines behind them)
+    this.idm = new THREE.ShaderMaterial({ side: THREE.DoubleSide,
+      uniforms: { map: { value: null }, useMap: { value: 0 }, oid: { value: 0 } },
+      vertexShader: 'varying vec3 vN; varying vec2 vUv; void main(){ vUv = uv; vN = normalize(normalMatrix * normal); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
+      fragmentShader: 'uniform sampler2D map; uniform float useMap, oid; varying vec3 vN; varying vec2 vUv; void main(){ if (useMap > 0.5 && texture2D(map, vUv).a < 0.5) discard; vec3 n = normalize(vN); if (!gl_FrontFacing) n = -n; gl_FragColor = vec4(n.xy*0.5+0.5, oid, 1.0); }' });
+    this.strength = 1;
+    this.q = new FullScreenQuad(new THREE.ShaderMaterial({
+      uniforms: { tDiffuse: { value: null }, tN: { value: this.rt.texture }, tD: { value: this.rt.depthTexture }, near: { value: 0.05 }, far: { value: 900 }, px: { value: new THREE.Vector2(1 / W, 1 / H) }, strength: { value: 1 }, dbg: { value: 0 } },
+      vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
+      fragmentShader: `uniform sampler2D tDiffuse, tN, tD; uniform float near, far, strength, dbg; uniform vec2 px; varying vec2 vUv;
+        float lin(vec2 uv){ float z = texture2D(tD, uv).x; return (2.0*near*far)/(far+near-(z*2.0-1.0)*(far-near)); }
+        void main(){
+          vec4 col = texture2D(tDiffuse, vUv);
+          vec4 c0 = texture2D(tN, vUv); float d0 = lin(vUv); float e = 0.0; float dmin = d0;
+          for (int i = 0; i < 8; i++) {
+            float a = float(i) * 0.7853982; vec2 o = vec2(cos(a), sin(a)) * 2.8 * px;
+            vec4 c = texture2D(tN, vUv + o); float d = lin(vUv + o); dmin = min(dmin, d);
+            e = max(e, step(0.004, abs(c.b - c0.b)));
+            e = max(e, smoothstep(0.012, 0.03, abs(d - d0) / max(d0, 0.1)));
+            e = max(e, smoothstep(0.25, 0.45, length(c.xy - c0.xy)));
+          }
+          e *= (1.0 - smoothstep(22.0, 60.0, dmin)) * strength;
+          col.rgb = mix(col.rgb, vec3(0.07, 0.055, 0.05), e * 0.92);
+          gl_FragColor = dbg > 1.5 ? vec4(texture2D(tN, vUv).rgb, 1.0) : dbg > 0.5 ? vec4(vec3(1.0 - e), 1.0) : col;
+        }`
+    }));
+  }
+  render(renderer, writeBuffer, readBuffer) {
+    const bg = scene.background, ov = scene.overrideMaterial, cl = renderer.getClearColor(new THREE.Color()), ca = renderer.getClearAlpha();
+    camera.layers.set(INK_LAYER); scene.overrideMaterial = this.idm; scene.background = null;
+    renderer.setRenderTarget(this.rt); renderer.setClearColor(0x808000, 1); renderer.clear(); renderer.render(scene, camera);
+    camera.layers.set(0); scene.overrideMaterial = ov; scene.background = bg; renderer.setClearColor(cl, ca);
+    const u = this.q.material.uniforms; u.tDiffuse.value = readBuffer.texture; u.near.value = camera.near; u.far.value = camera.far; u.strength.value = this.strength; u.dbg.value = window.INKDBG || 0;
+    renderer.setRenderTarget(this.renderToScreen ? null : writeBuffer); this.q.render(renderer);
+  }
+}
+const ink = new InkPass(); composer.addPass(ink);
 const bokeh = new BokehPass(scene, camera, { focus: 5, aperture: 0.0016, maxblur: 0.009 });
 composer.addPass(bokeh);
 const bloom = new UnrealBloomPass(new THREE.Vector2(W / 2, H / 2), 0.16, 0.4, 0.97);
@@ -119,21 +165,25 @@ const clouds = new THREE.Group(); scene.add(clouds);
 
 // ---------- 2D cut-out characters ----------
 const INK = '#1c1a1a', SKIN = '#f6e5c3';
+function inkLine(g, path, lw) { g.save(); g.strokeStyle = INK; g.lineJoin = 'round'; g.lineCap = 'round'; g.lineWidth = lw; path(); g.stroke(); g.globalAlpha = 0.45; g.lineWidth = lw * 0.32; g.translate(lw * 0.22, -lw * 0.12); path(); g.stroke(); g.restore(); }
+function grime(g, x0, y0, w, h, seed, n = 26, col = 'rgba(120,85,50,0.16)') { const r = rng(seed); g.fillStyle = col; for (let i = 0; i < n; i++) { g.beginPath(); g.ellipse(x0 + r() * w, y0 + r() * h, 3 + r() * 10, 2 + r() * 6, r() * 3, 0, 7); g.fill(); } }
 const headCache = new Map();
 function drawHead(g, w, h, o) {
   const cx = w / 2, top = 190, bot = 590, hw = 150;
   const look = o.look ?? 0, fx = cx + look * 34;
-  const shape = () => { g.beginPath(); g.moveTo(cx - hw + 10, bot - 60); g.bezierCurveTo(cx - hw - 6, bot - 220, cx - hw + 4, top + 10, cx, top); g.bezierCurveTo(cx + hw - 4, top + 10, cx + hw + 6, bot - 220, cx + hw - 10, bot - 60); g.bezierCurveTo(cx + hw - 30, bot + 6, cx - hw + 30, bot + 6, cx - hw + 10, bot - 60); g.closePath(); };
+  const shape = () => { g.beginPath(); g.moveTo(cx - hw + 34, bot - 40); g.bezierCurveTo(cx - hw - 4, bot - 150, cx - hw - 26, top + 90, cx - hw + 30, top + 18); g.bezierCurveTo(cx - 60, top - 22, cx + 60, top - 22, cx + hw - 30, top + 18); g.bezierCurveTo(cx + hw + 26, top + 90, cx + hw + 4, bot - 150, cx + hw - 34, bot - 40); g.bezierCurveTo(cx + hw - 70, bot + 22, cx - hw + 70, bot + 22, cx - hw + 34, bot - 40); g.closePath(); };
   g.lineJoin = 'round'; g.lineCap = 'round';
   if ((o.beard ?? 0) > 0.02) { const L = o.beard * 170; g.fillStyle = '#5b4632'; g.strokeStyle = INK; g.lineWidth = 9; g.beginPath(); g.moveTo(cx - 120, bot - 90); g.quadraticCurveTo(cx - 90, bot + L, cx, bot + L + 20); g.quadraticCurveTo(cx + 90, bot + L, cx + 120, bot - 90); g.closePath(); g.fill(); g.stroke(); }
   shape(); g.fillStyle = SKIN; g.fill();
   g.save(); shape(); g.clip();
-  const sh = g.createLinearGradient(cx - hw, 0, cx + hw, 0); sh.addColorStop(0, 'rgba(0,0,0,0)'); sh.addColorStop(0.65, 'rgba(0,0,0,0)'); sh.addColorStop(1, 'rgba(150,110,60,0.35)'); g.fillStyle = sh; g.fillRect(0, 0, w, h);
+  g.fillStyle = 'rgba(170,120,70,0.30)'; g.beginPath(); g.moveTo(cx + hw * 0.62, top - 30); g.bezierCurveTo(cx + hw * 0.95, top + 150, cx + hw * 0.92, bot - 140, cx + hw * 0.45, bot + 40); g.lineTo(w, bot + 60); g.lineTo(w, 0); g.closePath(); g.fill();
+  g.fillStyle = 'rgba(255,255,255,0.35)'; g.beginPath(); g.ellipse(cx - hw * 0.45, top + 70, 34, 16, -0.5, 0, 7); g.fill();
+  g.fillStyle = 'rgba(180,130,80,0.22)'; g.beginPath(); g.ellipse(cx - 92, 440, 30, 16, 0, 0, 7); g.ellipse(cx + 92, 440, 30, 16, 0, 0, 7); g.fill();
   if (o.red) { g.fillStyle = `rgba(225,55,35,${o.red * 0.5})`; g.fillRect(0, 0, w, h); }
   g.fillStyle = 'rgba(160,120,70,0.10)'; const r = rng(5); for (let i = 0; i < 40; i++) g.fillRect(cx - hw + r() * hw * 2, top + r() * 400, 4, 4);
   if ((o.beard ?? 0) > 0.02) { g.fillStyle = 'rgba(91,70,50,0.55)'; g.beginPath(); g.ellipse(cx, bot - 40, 140, 30 + o.beard * 70, 0, 0, Math.PI * 2); g.fill(); }
   g.restore();
-  shape(); g.strokeStyle = INK; g.lineWidth = 13; g.stroke();
+  inkLine(g, shape, 13);
   const ey = 360, ex = 62;
   const eye = (x, kind, side) => {
     if (kind === 'closed') { g.strokeStyle = INK; g.lineWidth = 11; g.beginPath(); g.arc(x, ey + 12, 30, Math.PI * 1.15, Math.PI * 1.85); g.stroke(); return; }
@@ -211,24 +261,27 @@ const partTex = (w, h, draw) => canvasTex(w, h, (g) => { g.lineJoin = 'round'; g
 function shade(g, w, h) { const gr = g.createLinearGradient(0, 0, w, 0); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(0.6, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(0,0,0,0.25)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); }
 function torsoTex(c) {
   return partTex(320, 400, (g, w, h) => {
-    const path = () => { g.beginPath(); g.moveTo(70, 30); g.quadraticCurveTo(160, 8, 250, 30); g.quadraticCurveTo(288, 40, 290, 120); g.lineTo(292, 372); g.quadraticCurveTo(160, 392, 28, 372); g.lineTo(30, 120); g.quadraticCurveTo(32, 40, 70, 30); g.closePath(); };
-    path(); g.fillStyle = c.shirt; g.fill(); g.save(); path(); g.clip(); shade(g, w, h);
+    const path = () => { g.beginPath(); g.moveTo(110, 22); g.quadraticCurveTo(160, 10, 210, 22); g.quadraticCurveTo(244, 34, 248, 110); g.quadraticCurveTo(254, 250, 250, 378); g.quadraticCurveTo(160, 394, 70, 378); g.quadraticCurveTo(66, 250, 72, 110); g.quadraticCurveTo(76, 34, 110, 22); g.closePath(); };
+    path(); g.fillStyle = c.shirt; g.fill(); g.save(); path(); g.clip();
     g.fillStyle = c.pants; g.fillRect(0, 300, w, 100); g.fillStyle = 'rgba(0,0,0,0.3)'; g.fillRect(0, 296, w, 10);
-    if (c.style === 'hoodie') { g.strokeStyle = 'rgba(0,0,0,0.3)'; g.lineWidth = 6; g.beginPath(); g.roundRect(90, 190, 140, 80, 16); g.stroke(); g.strokeStyle = '#eee'; g.lineWidth = 6; g.beginPath(); g.moveTo(135, 40); g.lineTo(130, 120); g.moveTo(185, 40); g.lineTo(190, 120); g.stroke(); }
+    if (c.style === 'hoodie') { g.strokeStyle = 'rgba(0,0,0,0.3)'; g.lineWidth = 6; g.beginPath(); g.roundRect(108, 200, 104, 70, 14); g.stroke(); g.strokeStyle = '#eee'; g.lineWidth = 5; g.beginPath(); g.moveTo(142, 34); g.lineTo(138, 110); g.moveTo(178, 34); g.lineTo(182, 110); g.stroke(); }
     if (c.style === 'jacket') { g.strokeStyle = 'rgba(0,0,0,0.45)'; g.lineWidth = 6; g.beginPath(); g.moveTo(160, 30); g.lineTo(160, 300); g.stroke(); g.fillStyle = '#f2f2f2'; g.beginPath(); g.moveTo(120, 28); g.lineTo(160, 110); g.lineTo(200, 28); g.fill(); g.fillStyle = 'rgba(0,0,0,0.25)'; g.fillRect(60, 220, 60, 8); g.fillRect(200, 220, 60, 8); }
     if (c.style === 'suit') { g.fillStyle = '#fff'; g.beginPath(); g.moveTo(125, 28); g.lineTo(160, 160); g.lineTo(195, 28); g.fill(); g.fillStyle = c.tie || '#c0392b'; g.beginPath(); g.moveTo(160, 40); g.lineTo(148, 60); g.lineTo(160, 150); g.lineTo(172, 60); g.fill(); g.strokeStyle = 'rgba(0,0,0,0.5)'; g.lineWidth = 6; g.beginPath(); g.moveTo(110, 30); g.lineTo(160, 200); g.lineTo(210, 30); g.stroke(); }
     if (c.style === 'vest') { g.fillStyle = c.vest; g.fillRect(0, 0, w, 300); g.fillStyle = c.shirt; g.beginPath(); g.moveTo(108, 20); g.lineTo(160, 190); g.lineTo(212, 20); g.fill(); g.strokeStyle = 'rgba(0,0,0,0.5)'; g.lineWidth = 6; g.beginPath(); g.moveTo(108, 24); g.lineTo(160, 190); g.lineTo(212, 24); g.moveTo(160, 190); g.lineTo(160, 300); g.stroke(); g.fillStyle = '#e8d8a0'; for (const y of [220, 255]) { g.beginPath(); g.arc(150, y, 8, 0, 7); g.fill(); } g.fillStyle = c.tie || '#c0392b'; g.strokeStyle = INK; g.lineWidth = 5; g.beginPath(); g.moveTo(160, 52); g.lineTo(118, 30); g.lineTo(118, 76); g.closePath(); g.moveTo(160, 52); g.lineTo(202, 30); g.lineTo(202, 76); g.closePath(); g.fill(); g.stroke(); g.beginPath(); g.arc(160, 52, 11, 0, 7); g.fill(); g.stroke(); }
     if (c.style === 'coat') { g.fillStyle = c.shirt; g.fillRect(0, 290, w, 110); g.fillStyle = c.inner || '#8fb8e0'; g.beginPath(); g.moveTo(118, 22); g.lineTo(160, 170); g.lineTo(202, 22); g.fill(); g.fillStyle = '#5a3a6a'; g.beginPath(); g.moveTo(160, 36); g.lineTo(150, 56); g.lineTo(160, 150); g.lineTo(170, 56); g.fill(); g.strokeStyle = 'rgba(0,0,0,0.4)'; g.lineWidth = 6; g.beginPath(); g.moveTo(104, 26); g.lineTo(160, 190); g.lineTo(216, 26); g.moveTo(160, 190); g.lineTo(160, 400); g.stroke(); g.strokeRect(190, 140, 60, 50); g.lineWidth = 7; for (const [x, col] of [[204, '#c0392b'], [220, '#1446d8'], [236, '#222']]) { g.strokeStyle = col; g.beginPath(); g.moveTo(x, 118); g.lineTo(x, 150); g.stroke(); } }
     if (c.style === 'tee') { g.strokeStyle = 'rgba(0,0,0,0.35)'; g.lineWidth = 6; g.beginPath(); g.arc(160, 20, 46, 0.2, Math.PI - 0.2); g.stroke(); }
-    const r = rng(c.shirt.length * 7); g.fillStyle = 'rgba(0,0,0,0.07)'; for (let i = 0; i < 30; i++) g.fillRect(r() * w, r() * 300, 6, 6);
-    g.restore(); path(); g.strokeStyle = INK; g.lineWidth = 12; g.stroke();
-    g.beginPath(); g.moveTo(30, 300); g.quadraticCurveTo(160, 312, 290, 300); g.lineWidth = 8; g.stroke();
+    grime(g, 70, 20, 180, 360, c.shirt.length * 7 + 3, 22, 'rgba(60,40,20,0.13)');
+    g.fillStyle = 'rgba(0,0,0,0.22)'; g.beginPath(); g.moveTo(206, 0); g.quadraticCurveTo(236, 180, 214, 400); g.lineTo(w, 400); g.lineTo(w, 0); g.closePath(); g.fill();
+    g.fillStyle = 'rgba(0,0,0,0.25)'; g.beginPath(); g.ellipse(160, 14, 70, 22, 0, 0, 7); g.fill();
+    g.restore(); inkLine(g, path, 11);
+    g.save(); g.strokeStyle = INK; g.lineWidth = 7; g.beginPath(); g.moveTo(72, 300); g.quadraticCurveTo(160, 312, 250, 300); g.stroke(); g.restore();
   });
 }
 const sleeveTex = (c, hand) => partTex(96, 260, (g, w, h) => {
   const len = hand ? 190 : 250;
-  g.fillStyle = c.sleeve || c.shirt; g.beginPath(); g.roundRect(14, 6, 68, len - 6, 30); g.fill(); shade(g, w, h); g.strokeStyle = INK; g.lineWidth = 10; g.beginPath(); g.roundRect(14, 6, 68, len - 6, 30); g.stroke();
-  if (hand) { g.fillStyle = '#f7f3ea'; g.beginPath(); g.roundRect(18, 168, 60, 22, 8); g.fill(); g.stroke(); g.fillStyle = SKIN; g.beginPath(); g.arc(48, 218, 34, 0, 7); g.fill(); g.stroke(); g.beginPath(); g.moveTo(22, 205); g.quadraticCurveTo(6, 222, 22, 238); g.stroke(); }
+  const arm = () => { g.beginPath(); g.roundRect(30, 6, 36, len - 6, 18); };
+  g.fillStyle = c.sleeve || c.shirt; arm(); g.fill(); g.fillStyle = 'rgba(0,0,0,0.22)'; g.fillRect(52, 6, 14, len - 6); inkLine(g, arm, 8);
+  if (hand) { const hp = () => { g.beginPath(); g.ellipse(48, 214, 24, 28, 0, 0, 7); }; g.fillStyle = '#f4f1ea'; hp(); g.fill(); g.fillStyle = 'rgba(0,0,0,0.15)'; g.beginPath(); g.ellipse(56, 220, 14, 22, 0, 0, 7); g.fill(); inkLine(g, hp, 8); g.save(); g.strokeStyle = INK; g.lineWidth = 6; g.lineCap = 'round'; g.beginPath(); g.moveTo(26, 200); g.quadraticCurveTo(16, 214, 28, 226); g.stroke(); g.restore(); }
 });
 const LEG_W = 380, LEG_PW = 0.27 * LEG_W / 140, SIT_K = 0.44;
 const legCache = new Map();
@@ -237,9 +290,9 @@ function legTex(c, sh, sit) {
   const key = c.pants + '|' + JSON.stringify(sh) + '|' + !!sit; if (legCache.has(key)) return legCache.get(key);
   const t = partTex(LEG_W, 420, (g, w, h) => {
     const cx = LEG_W / 2, s = sh.s ?? 1, k = sh.k || 'sneaker', col = sh.col || c.shoe;
-    g.fillStyle = c.pants; g.beginPath(); g.roundRect(cx - 36, 4, 72, 340, 26); g.fill();
-    { const gr = g.createLinearGradient(cx - 36, 0, cx + 36, 0); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(0.6, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(0,0,0,0.25)'); g.fillStyle = gr; g.fillRect(cx - 36, 4, 72, 340); }
-    g.strokeStyle = INK; g.lineWidth = 10; g.beginPath(); g.roundRect(cx - 36, 4, 72, 340, 26); g.stroke();
+    const lp = () => { g.beginPath(); g.roundRect(cx - 25, 4, 50, 340, 20); };
+    g.fillStyle = c.pants; lp(); g.fill(); g.fillStyle = 'rgba(0,0,0,0.22)'; g.fillRect(cx + 6, 4, 19, 336);
+    inkLine(g, lp, 9);
     g.save(); if (sit) { g.translate(0, 412); g.scale(1, 1 / SIT_K); g.translate(0, -412); }
     const rx = 50 * s, ry = 28 * Math.min(1.35, 0.8 + 0.25 * s), fx = cx + rx * 0.55 - 12, fy = 410 - ry;
     const ank = Math.min(56, rx * 1.4), ankTop = sit ? 412 - (412 - 330) * SIT_K : 330;
@@ -321,8 +374,8 @@ function makeToon(c) {
     return { a, b, end };
   };
   const up = sleeveTex(c, false), fo = sleeveTex(c, true);
-  const armF = limb(torso, 0.24, 0.62, 0.03, up, fo, 0.3, 0.36, 0.13), armB = limb(torso, -0.24, 0.62, -0.03, up, fo, 0.3, 0.36, 0.13);
-  const legF = limb(hips, 0.13, 0.05, 0.005, legTex(c, c.feet?.[0]), null, 0.84, 0, LEG_PW), legB = limb(hips, -0.13, 0.05, -0.005, legTex(c, c.feet?.[1]), null, 0.84, 0, LEG_PW);
+  const armF = limb(torso, 0.15, 0.6, 0.03, up, fo, 0.3, 0.36, 0.13), armB = limb(torso, -0.15, 0.6, -0.03, up, fo, 0.3, 0.36, 0.13);
+  const legF = limb(hips, 0.075, 0.05, 0.005, legTex(c, c.feet?.[0]), null, 0.84, 0, LEG_PW), legB = limb(hips, -0.075, 0.05, -0.005, legTex(c, c.feet?.[1]), null, 0.84, 0, LEG_PW);
   const held = {};
   for (const [side, arm] of [['F', armF], ['B', armB]]) {
     const ph = makePhone(); ph.position.set(0, 0.02, 0.04); ph.visible = false; arm.end.add(ph);
@@ -402,6 +455,17 @@ function strum(ch, p, lt, { up = false, flip = null, speed = 9, amp = 0.25 } = {
   return M(p, { aF: [-0.9 + s * 0.5, 1.1 - s * 0.3], aB: up ? [0.4, 0.05] : [-1.4, 0.05] });
 }
 
+// ---------- light shafts & dust (the example's warm god-rays) ----------
+const shaftTex = canvasTex(128, 512, (g, w, h) => { const gx = g.createLinearGradient(0, 0, w, 0); gx.addColorStop(0, 'rgba(255,255,255,0)'); gx.addColorStop(0.5, 'rgba(255,255,255,1)'); gx.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gx; g.fillRect(0, 0, w, h); g.globalCompositeOperation = 'destination-in'; const gy = g.createLinearGradient(0, 0, 0, h); gy.addColorStop(0, 'rgba(0,0,0,0.9)'); gy.addColorStop(0.7, 'rgba(0,0,0,0.35)'); gy.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gy; g.fillRect(0, 0, w, h); });
+function shaft(parent, from, to, width, color = 0xffe2a8, op = 0.16) {
+  const len = from.distanceTo(to), grp = new THREE.Group();
+  for (let k = 0; k < 3; k++) { const m = new THREE.Mesh(new THREE.PlaneGeometry(width, len), new THREE.MeshBasicMaterial({ map: shaftTex, color, transparent: true, opacity: op, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, toneMapped: false })); m.geometry.translate(0, -len / 2, 0); m.rotation.y = k * Math.PI / 3; m.userData.noInk = true; grp.add(m); }
+  grp.position.copy(from); grp.quaternion.setFromUnitVectors(V(0, -1, 0), to.clone().sub(from).normalize()); parent.add(grp); return grp;
+}
+const dustTex = canvasTex(32, 32, (g) => { const gr = g.createRadialGradient(16, 16, 0, 16, 16, 16); gr.addColorStop(0, 'rgba(255,240,210,1)'); gr.addColorStop(1, 'rgba(255,240,210,0)'); g.fillStyle = gr; g.fillRect(0, 0, 32, 32); });
+const dust = new THREE.Points(new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(new Array(260 * 3).fill(0), 3)), new THREE.PointsMaterial({ size: 0.035, map: dustTex, transparent: true, opacity: 0.7, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false })); dust.frustumCulled = false; scene.add(dust);
+function dustAt(t, cx, cy, cz, sx, sy, sz) { const r = rng(41), a = dust.geometry.attributes.position; for (let i = 0; i < 260; i++) { const x = cx + (r() - 0.5) * sx, y = cy + (r() - 0.5) * sy, z = cz + (r() - 0.5) * sz, ph = r() * 6.28; a.setXYZ(i, x + Math.sin(t * 0.3 + ph) * 0.25, y + Math.sin(t * 0.21 + ph * 2) * 0.2, z + Math.cos(t * 0.25 + ph) * 0.2); } a.needsUpdate = true; dust.visible = true; }
+
 // ---------- worlds ----------
 const worlds = {};
 function world(name, x) { const g = new THREE.Group(); g.position.x = x; scene.add(g); worlds[name] = g; return g; }
@@ -455,7 +519,7 @@ const classWins = [], classShardSrc = [];
 const classDoor = new THREE.Group();
 let calMesh, catMesh;
 { const fl = mesh(new THREE.PlaneGeometry(60, 60), std(0xffffff, { map: T.planks, rough: 0.55 }), { cast: false }); fl.rotation.x = -Math.PI / 2; classR.add(fl);
-  const foam = canvasTex(256, 256, (g, w, h) => { for (let y = 0; y < 4; y++) for (let x = 0; x < 4; x++) { const gr = g.createLinearGradient(x * 64, y * 64, x * 64 + 64, y * 64 + 64); const a = (x + y) % 2; gr.addColorStop(0, a ? '#3a3d52' : '#2c2f42'); gr.addColorStop(1, a ? '#24273a' : '#383b50'); g.fillStyle = gr; g.fillRect(x * 64, y * 64, 64, 64); g.strokeStyle = '#1c1e2c'; g.lineWidth = 3; g.strokeRect(x * 64, y * 64, 64, 64); } }, [10, 3]);
+  const foam = canvasTex(256, 256, (g, w, h) => { for (let y = 0; y < 4; y++) for (let x = 0; x < 4; x++) { const gr = g.createLinearGradient(x * 64, y * 64, x * 64 + 64, y * 64 + 64); const a = (x + y) % 2; gr.addColorStop(0, a ? '#55606e' : '#46505e'); gr.addColorStop(1, a ? '#3c4552' : '#525c6a'); g.fillStyle = gr; g.fillRect(x * 64, y * 64, 64, 64); g.strokeStyle = '#2a303a'; g.lineWidth = 3; g.strokeRect(x * 64, y * 64, 64, 64); } }, [10, 3]);
   const wall = std(0xffffff, { map: T.plaster, rough: 0.95 });
   const back = box(30, 8, 0.4, std(0xffffff, { map: foam, rough: 1 })); back.position.set(0, 4, -6); classR.add(back);
   const side = box(0.4, 8, 30, wall); side.position.set(-7, 4, 3); classR.add(side);
@@ -483,6 +547,8 @@ let calMesh, catMesh;
   calMesh = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 1.05), new THREE.MeshStandardMaterial({ map: calLive, roughness: 0.9 })); calMesh.position.set(-2.2, 3.7, -5.74); classR.add(calMesh);
   const rug = mesh(new THREE.CircleGeometry(2.6, 40), std(0x8a2f3a, { rough: 1 }), { cast: false }); rug.rotation.x = -Math.PI / 2; rug.position.set(0, 0.01, -1.4); classR.add(rug);
   for (const [lx, lz] of [[-2.5, -2.5], [2.5, -2.5], [0, 1.5]]) pendant(classR, lx, 5.8, lz, 0x2f5d50);
+  for (const x of [-4.2, 4.2]) shaft(classR, V(x, 3.6, -5.5), V(x * 0.55, 0, 1.5), 1.9, 0xffdca0, 0.13);
+  { const k = new THREE.PointLight(0xffd6a0, 14, 14, 1.4); k.position.set(0, 4.2, -4.6); classR.add(k); }
 }
 const catTex = canvasTex(320, 240, (g, w, h) => { g.lineJoin = 'round'; g.lineCap = 'round'; g.strokeStyle = INK; g.lineWidth = 7; g.fillStyle = '#f08a24';
   g.beginPath(); g.moveTo(70, 120); g.quadraticCurveTo(10, 90, 30, 30); g.lineWidth = 16; g.strokeStyle = INK; g.stroke(); g.lineWidth = 10; g.strokeStyle = '#f08a24'; g.stroke(); g.strokeStyle = INK; g.lineWidth = 7;
@@ -515,6 +581,7 @@ let policeR, policeB, winGlow;
   const lmpB = mesh(new THREE.CylinderGeometry(0.06, 0.1, 0.4, 12), std(0x2a2a2a)); lmpB.position.set(0.5, 0.8, -3.3); bedroom.add(lmpB);
   const lmpS = mesh(new THREE.ConeGeometry(0.22, 0.25, 20, 1, true), new THREE.MeshStandardMaterial({ color: 0xffd27a, emissive: 0xffb050, emissiveIntensity: 1.2, side: THREE.DoubleSide })); lmpS.position.set(0.5, 1.1, -3.3); bedroom.add(lmpS);
   const pl = new THREE.PointLight(0xffb060, 6, 7, 1.6); pl.position.set(0.5, 1.3, -3.0); bedroom.add(pl);
+  shaft(bedroom, V(1.8, 3.4, -3.7), V(0.6, 0, -0.2), 1.6, 0x9fb6ff, 0.10);
   policeR = new THREE.PointLight(0xff2020, 0, 14, 1.2); policeR.position.set(1.8, 3.2, -2.6); bedroom.add(policeR);
   policeB = new THREE.PointLight(0x2050ff, 0, 14, 1.2); policeB.position.set(1.8, 3.2, -2.6); bedroom.add(policeB);
 }
@@ -562,7 +629,7 @@ function puff(o, u, seed = 3, size = 0.5) { const r = rng(seed); puffs.forEach((
 
 function showWorld(name) {
   for (const k in worlds) worlds[k].visible = k === name;
-  for (const o of [catMesh, ringM, confetti, spotS, ...notes, ...curls, ...stars, ...puffs, ...shards]) o.visible = false;
+  for (const o of [dust, catMesh, ringM, confetti, spotS, ...notes, ...curls, ...stars, ...puffs, ...shards]) o.visible = false;
   for (const c of chars) c.root.visible = false;
   guitar.visible = false;
   winPanes.forEach(p => p.visible = true); classWins.forEach(p => p.visible = true);
@@ -571,11 +638,15 @@ function showWorld(name) {
   policeR.intensity = policeB.intensity = 0; winGlow.material.color.set(0xffffff); lasers.forEach(l => l.rotation.set(0.3, 0, 0)); crowd.forEach(c => c.position.y = c.userData.y); classDoor.rotation.y = 0; doorXL.rotation.y = doorXR.rotation.y = 0;
 }
 function daylight() { setSky(0x4a90e2, 0xd9eefa); hemi.intensity = 0.9; hemi.color.set(0xdcefff); sun.intensity = 3.2; sun.color.set(0xffe9c8); scene.fog.near = 45; scene.fog.far = 300; scene.environmentIntensity = 0.45; }
-function indoor() { setSky(0x2a1a10, 0x3a2a1c); hemi.intensity = 0.55; hemi.color.set(0xffe2c0); sun.intensity = 1.2; sun.color.set(0xffd9a8); scene.fog.near = 60; scene.fog.far = 300; scene.environmentIntensity = 0.32; }
+function indoor() { setSky(0x2a1a10, 0x3a2a1c); hemi.intensity = 0.8; hemi.color.set(0xffe2c0); sun.intensity = 1.2; sun.color.set(0xffd9a8); scene.fog.near = 60; scene.fog.far = 300; scene.environmentIntensity = 0.42; }
 function night() { setSky(0x0a1030, 0x0a1030); hemi.intensity = 0.25; hemi.color.set(0x8090ff); sun.intensity = 0.5; sun.color.set(0x9fb0ff); scene.fog.near = 60; scene.fog.far = 300; scene.environmentIntensity = 0.2; }
-function concert() { setSky(0x05030a, 0x05030a); hemi.intensity = 0.3; hemi.color.set(0xff90d0); sun.intensity = 0.6; sun.color.set(0xb0a0ff); scene.fog.near = 30; scene.fog.far = 120; scene.fog.color.set(0x05030a); scene.environmentIntensity = 0.2; spotS.visible = true; }
+function concert() { spotS.intensity = 260; setSky(0x05030a, 0x05030a); hemi.intensity = 0.3; hemi.color.set(0xff90d0); sun.intensity = 0.6; sun.color.set(0xb0a0ff); scene.fog.near = 30; scene.fog.far = 120; scene.fog.color.set(0x05030a); scene.environmentIntensity = 0.2; spotS.visible = true; }
 const cal = (top, num, col) => { const k = top + num + col; if (calMesh.userData.k !== k) { redraw(calLive, top, num, col); calMesh.userData.k = k; } };
 
+// ---------- ink tagging ----------
+function inkOBR(r, sc, cam, geo, mat) { if (mat !== ink.idm) return; const m = this.material; const u = mat.uniforms; u.oid.value = ((this.id * 0.6180339) % 1) * 0.9 + 0.05; u.useMap.value = m.alphaTest > 0 && m.map ? 1 : 0; u.map.value = m.map; mat.uniformsNeedUpdate = true; }
+function tagInk(root) { root.traverse(o => { if (!o.isMesh || o === sky) return; const m = o.material; if (!m || Array.isArray(m) || m.blending === THREE.AdditiveBlending || o.userData.noInk) return; if (m.transparent && !(m.alphaTest > 0)) return; o.layers.enable(INK_LAYER); o.onBeforeRender = inkOBR; }); }
+tagInk(scene);
 // ---------- camera ----------
 let shake = V(0, 0, 0);
 function cam(p, l, fov = 45, r = 0) { camera.position.copy(p).add(shake); camera.fov = fov; camera.up.set(0, 1, 0); camera.lookAt(l.clone().add(shake)); if (r) camera.rotateZ(r); camera.updateProjectionMatrix(); camera.userData.look = l.clone(); }
@@ -589,14 +660,14 @@ function shot(t0, fn, sfx = 'whoosh') { shots.push({ t0, fn }); if (sfx) cue(t0,
 const HC = 1.84, SIT_HC = HC - 0.42;
 const TCX = CX - 0.6, TCZ = -1.2; // Tom's practice spot in class
 let curT = 0;
-function classScene() { showWorld('classR'); indoor(); aimSun(CX, 0, -2); if (curT >= st(8)) cal('MONTH', '12', '#2f6fd0'); else cal('MONTH', '3', '#d0402f'); }
+function classScene() { showWorld('classR'); indoor(); aimSun(CX, 0, -2); dustAt(curT, CX, 2.4, -2.2, 9, 4, 6); if (curT >= st(8)) cal('MONTH', '12', '#2f6fd0'); else cal('MONTH', '3', '#d0402f'); }
 
 // 0a — the dream: Tom stares at the legend poster
 shot(0, (lt) => {
   showWorld('bedroom'); indoor(); aimSun(RX, 0, -2); hemi.intensity = 0.5;
   pose(tom, M(IDLE(lt), { x: RX - 0.6, z: -2.2, face: -1, ht: -0.08, aF: [0.4, 1.8], ...ex({ mouth: 'open', eyes: 'wide', browUp: 1, look: -0.9 }) }));
   twinkle(V(RX - 0.6, HC + 0.1, -2.2), lt, 0.45, 0.16);
-  camLerp(lt / 1.2, V(RX + 0.3, HC + 0.25, 0.2), V(RX + 0.15, HC + 0.15, -0.3), V(RX - 0.75, HC + 0.3, -3), V(RX - 0.8, HC + 0.25, -3), 46, 42);
+  camLerp(lt / 1.2, V(RX + 0.6, HC + 0.2, 1.5), V(RX + 0.4, HC + 0.1, 0.9), V(RX - 0.7, HC + 0.1, -3), V(RX - 0.75, HC + 0.05, -3), 46, 44);
   focusOn(V(RX - 0.6, HC, -2.2), 0.0018);
 }, null);
 cue(0.3, 'sparkle', 0.5);
@@ -633,7 +704,7 @@ shot(wt(2, 5) - 0.1, (lt) => {
   classScene(); cal('MONTH', '3', '#d0402f');
   pose(tom, M(strum(tom, IDLE(lt), lt, { up: true, speed: 14 }), { x: TCX, z: TCZ, face: 1, ht: noise1(lt, 2) * 0.06, ...ex({ mouth: 'grin', eyes: 'squint', red: 0.7, sweat: true, brow: 0.8, look: 0.3 }) }));
   noteFx(V(TCX + 0.2, 1.5, TCZ), lt, false, 0.9, 0.26);
-  camLerp(lt / 1.0, V(TCX + 0.6, 1.6, TCZ + 2.6), V(TCX + 0.5, 1.6, TCZ + 2.2), V(TCX + 0.1, 1.5, TCZ), V(TCX + 0.1, 1.5, TCZ), 42, 40);
+  camLerp(lt / 1.0, V(TCX + 0.9, 1.7, TCZ + 3.8), V(TCX + 0.7, 1.65, TCZ + 3.3), V(TCX + 0.3, 1.35, TCZ), V(TCX + 0.3, 1.35, TCZ), 44, 42);
   focusOn(V(TCX, 1.5, TCZ));
 }, 'scratch');
 // 3 — forty strings in one week
@@ -641,7 +712,7 @@ shot(st(3), (lt) => {
   classScene(); cal('MONTH', '3', '#d0402f');
   pose(tom, M(strum(tom, IDLE(lt), lt, { up: true, speed: 16, amp: 0.3 }), { x: TCX, z: TCZ, face: 1, ...ex({ mouth: 'open', eyes: lt % 0.48 < 0.24 ? 'wide' : 'squint', red: 0.4, look: 0.3 }) }));
   snapFx(V(TCX + 0.0, 1.05, TCZ), lt, 0.24);
-  camLerp(lt / 1.7, V(TCX + 0.2, 1.5, TCZ + 2.5), V(TCX + 0.15, 1.45, TCZ + 2.1), V(TCX, 1.35, TCZ), V(TCX, 1.35, TCZ), 40, 38);
+  camLerp(lt / 1.7, V(TCX + 0.3, 1.5, TCZ + 3.0), V(TCX + 0.25, 1.45, TCZ + 2.6), V(TCX + 0.05, 1.3, TCZ), V(TCX + 0.05, 1.3, TCZ), 42, 40);
   focusOn(V(TCX, 1.15, TCZ), 0.0025);
 });
 for (let t = st(3) + 0.1; t < st(4) - 0.1; t += 0.24) cue(t, 'snap', 0.5);
@@ -653,7 +724,7 @@ shot(st(4), (lt, t) => {
   pose(tom, M(strum(tom, IDLE(lt), lt, { up: true, speed: 14 }), { x: TCX, z: TCZ, face: 1, ...ex({ mouth: 'grin', eyes: 'squint', red: 0.4, look: 0.3 }) }));
   noteFx(V(TCX + 0.3, 1.6, TCZ), lt, false, 1.2, 0.22, 5);
   if (!on) camLerp(lt / 1.3, V(CX + 2.9, 1.8, 2.3), V(CX + 3.0, 1.8, 1.8), V(CX + 3.4, 1.55, -1.3), V(CX + 3.5, 1.6, -1.3), 44, 42);
-  else cam(V(CX + 3.35, HC + 0.05, 0.4), V(CX + 3.6, HC - 0.05, -1.3), 34);
+  else cam(V(CX + 3.1, HC - 0.1, 1.6), V(CX + 3.55, HC - 0.35, -1.3), 40);
   focusOn(on ? V(CX + 3.6, HC, -1.3) : V(CX + 2.5, 1.5, -1.3), 0.0018);
 });
 cue(wt(4, 4), 'pop', 0.8); cue(wt(4, 4) + 0.15, 'ding', 0.4);
@@ -703,7 +774,7 @@ shot(wt(8, 4) - 0.05, (lt) => {
   classScene();
   pose(teach, M(IDLE(lt), { x: CX + 0.9, z: TCZ + 0.2, face: -1, lean: 0.12, ht: 0.12, ...ex({ mouth: 'flat', eyes: lt > 0.8 ? 'wide' : 'squint', brow: 0.6, look: 0.8, muffs: true }) }));
   pose(tom, M(strum(tom, IDLE(lt), lt, { up: true, speed: 12 }), { x: TCX, z: TCZ, face: 1, ...ex({ mouth: 'grin', eyes: 'squint', beard: 0.6, look: 0.3 }) }));
-  camLerp(lt / 1.4, V(CX + 0.5, HC + 0.2, 2.2), V(CX + 0.9, HC + 0.05, 0.6), V(CX + 0.4, 1.5, TCZ), V(CX + 0.9, HC - 0.05, TCZ + 0.2), 44, 34);
+  camLerp(lt / 1.4, V(CX + 0.5, HC + 0.2, 2.6), V(CX + 0.8, HC, 1.5), V(CX + 0.4, 1.5, TCZ), V(CX + 0.8, HC - 0.3, TCZ + 0.2), 44, 40);
   focusOn(V(CX + 0.9, HC, TCZ + 0.2), 0.0015);
 }, null);
 cue(wt(8, 6), 'riser', 0.4);
@@ -788,7 +859,7 @@ shot(st(14), (lt, t) => {
   pose(teach, M(IDLE(lt), { x: SX + 0.3, z: 1.4, face: -1, aF: ty ? [1.8, 1.6] : [1.2, 2.0], aB: [1.2, 2.0], ...ex({ mouth: ty ? 'smile' : 'flat', eyes: ty ? 'closed' : 'half', look: -0.3, muffs: true, brow: ty ? -0.3 : 0.4 }) }));
   fans.forEach((f, i) => { pose(f, M(IDLE(t, i), { x: SX - 1.6 + (i % 5) * 0.8 + (i > 4 ? 0.4 : 0), z: 1.6 + (i > 4 ? 0.8 : 0), face: -1, lift: Math.abs(Math.sin(t * 7 + i)) * 0.18, aF: [2.7, 0.3], aB: [2.7, 0.3], ...ex({ mouth: 'grin', eyes: 'closed' }) })); });
   fans.forEach((f, i) => { if (Math.abs(f.root.position.x - (SX + 0.3)) < 0.5 && f.root.position.z < 2) f.root.visible = false; });
-  camLerp(lt / 2.2, V(SX + 0.5, HC + 0.25, -0.2), V(SX + 0.4, HC + 0.12, 0.2), V(SX + 0.3, HC - 0.05, 1.4), V(SX + 0.3, HC - 0.05, 1.4), 40, 36);
+  camLerp(lt / 2.2, V(SX + 0.7, HC + 0.5, -1.6), V(SX + 0.5, HC + 0.35, -1.2), V(SX + 0.3, HC - 0.35, 1.4), V(SX + 0.3, HC - 0.3, 1.4), 44, 42);
   focusOn(V(SX + 0.3, HC, 1.4), 0.0018);
 }, 'swish');
 cue(wt(14, 2), 'pop', 0.5);
@@ -801,7 +872,7 @@ shot(st(15), (lt, t) => {
   const w = t > wt(15, 2), flipU = ease((t - wt(15, 7)) / 0.35) * Math.PI;
   pose(tom, M(strum(tom, IDLE(lt), w ? 0 : lt, { speed: 14, amp: w ? 0 : 0.25 }), { x: SX, z: -3.5, gy: 1.2, face: -1, ...ex({ mouth: w ? 'smirk' : 'grin', eyes: w ? 'wink' : 'closed', brow: w ? 0.3 : -0.3, look: -0.1 }) }));
   if (w) twinkle(V(SX - 0.15, 1.2 + HC + 0.02, -3.4), t - wt(15, 2), 0.06, 0.1, 31);
-  cam(V(SX - 0.25, 1.2 + HC + 0.05, -1.2 - ease(lt / 2.5) * 0.4), V(SX, 1.2 + HC - 0.05, -3.5), 34, t > wt(15, 7) ? flipU : 0);
+  spotS.intensity = 130; cam(V(SX - 0.35, 1.2 + HC - 0.05, -0.4 - ease(lt / 2.5) * 0.5), V(SX, 1.2 + HC - 0.3, -3.5), 36, t > wt(15, 7) ? flipU : 0);
   focusOn(V(SX, 1.2 + HC, -3.5), 0.003);
 }, 'whoosh');
 cue(wt(15, 2) + 0.05, 'ding', 0.7); cue(wt(15, 7), 'whoosh', 0.6); cue(wt(15, 7) + 0.4, 'chord', 0.6);
@@ -813,10 +884,10 @@ chunks.forEach((c, i) => { c.t0 = c.words[0].t0 - 0.04; const nx = chunks[i + 1]
 function drawCaption(g, t) {
   const c = chunks.find(c => t >= c.t0 && t < c.t1); if (!c) return;
   const txt = c.words.map(w => w.w.replace(/["“”]/g, '')).join(' ');
-  g.save(); g.font = '800 62px MX'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
+  g.save(); g.font = '800 76px MX'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
   g.shadowColor = 'rgba(0,0,0,0.85)'; g.shadowBlur = 14; g.shadowOffsetY = 3;
-  g.lineWidth = 7; g.strokeStyle = 'rgba(0,0,0,0.55)'; g.strokeText(txt, W / 2, 1330);
-  g.shadowBlur = 0; g.shadowOffsetY = 0; g.fillStyle = '#fff'; g.fillText(txt, W / 2, 1330);
+  g.lineWidth = 8; g.strokeStyle = 'rgba(0,0,0,0.6)'; g.strokeText(txt, W / 2, 1325);
+  g.shadowBlur = 0; g.shadowOffsetY = 0; g.fillStyle = '#fff'; g.fillText(txt, W / 2, 1325);
   g.restore();
 }
 const grains = Array.from({ length: 6 }, (_, k) => { const c = document.createElement('canvas'); c.width = 540; c.height = 960; const g = c.getContext('2d'); const d = g.createImageData(540, 960); const r = rng(k + 1); for (let i = 0; i < d.data.length; i += 4) { const v = 128 + (r() - 0.5) * 120; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; } g.putImageData(d, 0, 0); return c; });
@@ -831,8 +902,8 @@ function renderAt(t, f) {
   const s = shots[i]; s.fn(t - s.t0, t);
   for (const c of chars) if (c.root.visible) c.root.rotation.y = Math.atan2(camera.position.x - c.root.position.x, camera.position.z - c.root.position.z);
   const fp = focusPoint || camera.userData.look || V(0, 0, 0);
-  bokeh.uniforms.focus.value = camera.position.distanceTo(fp); bokeh.uniforms.aperture.value = apert; bokeh.uniforms.maxblur.value = 0.01;
-  composer.render();
+  bokeh.uniforms.focus.value = camera.position.distanceTo(fp); bokeh.uniforms.aperture.value = apert; bokeh.uniforms.maxblur.value = 0.0045;
+  renderer.shadowMap.needsUpdate = true; composer.render();
   octx.drawImage(renderer.domElement, 0, 0);
   finish(octx, f); drawCaption(octx, t);
   if (t < 0.15) { octx.fillStyle = `rgba(0,0,0,${1 - t / 0.15})`; octx.fillRect(0, 0, W, H); }
