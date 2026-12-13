@@ -7,7 +7,7 @@ for s in flood lens projector desk search stage; do
   ffmpeg -v error -y -framerate 24 -i render/$s/%04d.png \
     -vf "scale=3840:1608:flags=lanczos,unsharp=5:5:0.5:5:5:0.0" -c:v libx264 -crf 12 -preset medium -pix_fmt yuv420p plates/$s.mp4
 done
-printf "file '%s'\n" plates/flood.mp4 plates/lens.mp4 plates/projector.mp4 plates/desk.mp4 plates/search.mp4 plates/stage.mp4 > plates/list.txt
+printf "file '%s'\n" flood.mp4 lens.mp4 projector.mp4 desk.mp4 search.mp4 stage.mp4 > plates/list.txt
 ffmpeg -v error -y -f concat -safe 0 -i plates/list.txt -c copy ../hd-studio-intro/public/plate.mp4
 cp audio/mix.wav ../hd-studio-intro/public/mix.wav
 cd ../hd-studio-intro
