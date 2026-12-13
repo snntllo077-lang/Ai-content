@@ -27,8 +27,8 @@ export const Cinema: React.FC = () => {
         <Credit f={f} inAt={s(2.2)} outAt={s(4.75)} label={TEXT.presents} name={TEXT.studio} x={0.73} y={0.5} />
         <Credit f={f} inAt={s(5.6)} outAt={s(9.2)} label={TEXT.operatorLabel} name={TEXT.operatorName} x={0.07} y={0.7} align="left" scale={1.25} />
         <HiddenCredit f={f} inAt={s(10.6)} outAt={s(13.6)} label="op." name={TEXT.operator2Name} x={0.955} y={0.17} />
-        <Credit f={f} inAt={s(14.6)} outAt={s(18.2)} label="kamera · svet · ovoz · montaj" name={TEXT.craftName} x={0.5} y={0.84} />
-        <Credit f={f} inAt={s(18.8)} outAt={s(21.2)} label={TEXT.tagline} x={0.5} y={0.86} italic />
+        <Credit f={f} inAt={s(14.6)} outAt={s(18.2)} label="kamera · svet · ovoz · montaj" name={TEXT.craftName} x={0.5} y={0.78} />
+        <Credit f={f} inAt={s(18.8)} outAt={s(21.2)} label={TEXT.tagline} x={0.5} y={0.8} italic />
       </div>
       <Audio src={staticFile('mix.wav')} />
     </AbsoluteFill>
