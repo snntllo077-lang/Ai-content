@@ -14,7 +14,10 @@
     "typecheck": "tsc --noEmit",
     "nox:cut": "python3 scripts/cut_nox_regions.py",
     "timeline:elevenlabs": "node scripts/elevenlabs-to-timeline.mjs",
-    "sound": "node scripts/prepare.mjs && tsx scripts/events.ts && python3 scripts/make_score.py && node scripts/prepare.mjs"
+    "sound": "node scripts/prepare.mjs && tsx scripts/events.ts && python3 scripts/make_score.py && node scripts/prepare.mjs",
+    "maxleo:sound": "tsx scripts/maxleo-events.ts && python3 scripts/maxleo_sound.py",
+    "maxleo:sheet": "tsx scripts/maxleo-sheet.mjs",
+    "maxleo:render": "npm run maxleo:sound && for id in MaxLeo1 MaxLeo2 MaxLeo3; do remotion render src/index.ts $id out/$id.mp4 --props=\"{\\\"id\\\":\\\"$id\\\"}\" --codec=h264 --crf=18 --pixel-format=yuv420p --audio-codec=aac --concurrency=4 || exit 1; done"
   },
   "dependencies": {
     "@remotion/bundler": "4.0.545",
