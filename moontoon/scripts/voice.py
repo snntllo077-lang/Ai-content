@@ -16,9 +16,10 @@ LINES = [
     "He flew past the clouds, into the silent stars.",
     "He landed softly, and planted his little flag.",
     "Then he looked back at the tiny blue Earth, and smiled.",
+    "And then — he woke up.",
 ]
 GAP = {',': 0.10, '.': 0.22, 'line': 0.30}
-EXTRA = {6: 0.55, 7: 1.0}  # room for ignition and the roar
+EXTRA = {6: 0.55, 7: 1.0, 10: 0.5}  # room for ignition and the roar
 k = Kokoro(sys.argv[1], sys.argv[2]); voice = sys.argv[3] if len(sys.argv) > 3 else 'am_michael'
 SR = 24000
 out, words, lines = [np.zeros(int(0.25 * SR))], [], []
@@ -41,7 +42,7 @@ for li, line in enumerate(LINES):
         a, sr = k.create(ph, voice=voice, speed=1.04, lang="en-us"); assert sr == SR
         a = trim(a)
         dur = len(a) / SR
-        ws = ph.split()
+        ws = [w for w in ph.split() if re.search('[A-Za-z0-9]', w)]
         wt = [weight(w) for w in ws]; tot = sum(wt); acc = 0
         for w, x in zip(ws, wt):
             words.append({"w": w, "t0": round(t + dur * acc / tot, 3), "t1": round(t + dur * (acc + x) / tot, 3), "line": li})

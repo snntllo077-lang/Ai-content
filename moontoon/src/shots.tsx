@@ -11,7 +11,7 @@ import { Box, Cam, Cyl, Sph, T, V3 } from './toon';
 const clean = (w: string) => w.toLowerCase().replace(/[^a-z']/g, '');
 export const W = (word: string, nth = 0) => tl.words.filter((x) => clean(x.w) === clean(word))[nth].t0;
 export const LN = (i: number) => tl.lines[i].t0;
-export const END = tl.total + 1.6;
+export const END = tl.total + 2.6;
 
 /* ---------- cast ---------- */
 const N1: CharProps = { body: '#8a6fd6', hat: 'bowler' };
@@ -371,6 +371,74 @@ const S_smile: React.FC<{ t: number; k: number }> = ({ t, k }) => {
   );
 };
 
+
+/* ---------- the twist: it was a dream ---------- */
+const Bedroom: React.FC = () => (
+  <>
+    <color attach="background" args={['#1b1f3d']} />
+    <hemisphereLight args={['#aab6ff', '#3a2c40', 1.0]} />
+    <directionalLight position={[-4, 4, -1]} intensity={1.6} color="#cdd8ff" castShadow shadow-bias={-0.0006} shadow-normalBias={0.04} shadow-mapSize={[1024, 1024]} />
+    <directionalLight position={[3, 4, 6]} intensity={0.7} color="#fff0dc" />
+    <pointLight position={[1.0, 1.2, -0.9]} color="#ffc070" intensity={4} distance={4} decay={1.6} />
+    <Ground c="#8a6a9a" />
+    <T g={Box(12, 6, 0.2)} c="#5f6fb0" p={[0, 3, -2.2]} ol={0} />
+    <T g={Box(0.2, 6, 12)} c="#5466a6" p={[-2.2, 3, 0]} ol={0} />
+    {/* window with the moon */}
+    <T g={Box(0.06, 1.3, 1.5)} c="#101638" p={[-2.08, 1.9, -0.6]} />
+    <T g={Sph(0.2)} c="#fff2c4" em="#fff0b8" emI={1} p={[-2.04, 2.15, -0.35]} s={[0.2, 1, 1]} ol={0.01} shadow={false} />
+    <T g={Box(0.05, 0.06, 1.55)} c="#e8e0ff" p={[-2.03, 1.9, -0.6]} ol={0} />
+    <T g={Box(0.05, 1.35, 0.06)} c="#e8e0ff" p={[-2.03, 1.9, -0.6]} ol={0} />
+    {/* moon & rocket posters */}
+    <T g={Box(0.7, 0.9, 0.03)} c="#ffd34d" p={[-0.4, 2.0, -2.08]} r={[0, 0, 0.05]} />
+    <T g={Sph(0.2)} c="#fff2c4" p={[-0.4, 2.05, -2.05]} s={[1, 1, 0.15]} ol={0.01} />
+    {/* bed */}
+    <T g={Box(1.25, 0.32, 2.4)} c="#a0682e" p={[0, 0.16, 0.1]} />
+    <T g={Box(1.3, 0.9, 0.1)} c="#a0682e" p={[0, 0.45, -1.1]} />
+    <T g={Box(1.15, 0.18, 2.25)} c="#f4f0ff" p={[0, 0.41, 0.12]} ol={0.01} />
+    <T g={Box(0.75, 0.14, 0.42)} c="#ffffff" p={[0, 0.57, -0.82]} r={[0.15, 0, 0]} ol={0.012} />
+    <T g={Box(1.22, 0.24, 1.5)} c="#e8413a" p={[0, 0.62, 0.47]} ol={0.014} />
+    {[0.0, 0.4, 0.8].map((z) => <T key={z} g={Box(1.24, 0.25, 0.1)} c="#ffffff" p={[0, 0.62, z]} ol={0} />)}
+    {/* nightstand + the toy rocket that started it all */}
+    <T g={Box(0.55, 0.6, 0.5)} c="#c99858" p={[1.05, 0.3, -0.75]} />
+    <T g={Cyl(0.08, 0.12, 0.25, 16)} c="#ffd34d" em="#ffb347" emI={0.6} p={[1.2, 0.72, -0.85]} ol={0.01} />
+    <Rocket position={[0.92, 0.6, -0.62]} rotation={[0, 0.6, 0]} scale={0.22} t={0} />
+  </>
+);
+
+const sitUp = (t: number) => ease(t, [W('woke') - 0.02, W('woke') + 0.22], [0, 1], Easing.out(Easing.back(1.8)));
+const InBed: React.FC<{ t: number; face: Partial<CharProps> }> = ({ t, face }) => {
+  const u = sitUp(t);
+  return (
+    <group position={[0, 0.5, 0.15]} rotation={[-Math.PI / 2 + u * (Math.PI / 2 - 0.12), 0, 0]}>
+      <Char {...HERO} hat="none" position={[0, -0.6, 0]} legL={-u * (Math.PI / 2 - 0.12)} legR={-u * (Math.PI / 2 - 0.12)} armL={[-0.2, 0.25]} armR={[-0.2, -0.25]} {...face} />
+    </group>
+  );
+};
+
+const S_wake: React.FC<{ t: number; k: number }> = ({ t, k }) => {
+  const up = t >= W('woke');
+  const sh = t > W('woke') && t < W('woke') + 0.25 ? 0.03 : 0;
+  return (
+    <>
+      <Bedroom />
+      <Cam pos={[0.95 + Math.sin(t * 70) * sh, 1.85, 2.3]} look={[0, 0.9, -0.4]} fov={46} />
+      <InBed t={t} face={up ? { mouth: 'o', brow: 'up', blink: 0 } : { mouth: 'smile', brow: 'flat', blink: 1 }} />
+    </>
+  );
+};
+
+const S_toy: React.FC<{ t: number; k: number }> = ({ t, k }) => {
+  const turn = ease(t, [W('up') + 0.9, W('up') + 1.25], [0, 1]);
+  const grin = t > W('up') + 1.45;
+  return (
+    <>
+      <Bedroom />
+      <Cam pos={mix3([0.5, 1.4, 2.75], [0.45, 1.36, 2.4], k)} look={[0.4, 1.05, -0.4]} fov={46} />
+      <InBed t={t} face={{ mouth: grin ? 'grin' : 'o', brow: grin ? 'angry' : 'up', headY: turn * 0.75, lookX: turn, blink: blink(t * 24, [(W('up') + 0.6) * 24]) }} />
+    </>
+  );
+};
+
 export const SHOTS: Shot[] = [
   { at: 0, C: S_street },
   { at: W('moon') - 0.15, C: S_laughClose },
@@ -390,6 +458,8 @@ export const SHOTS: Shot[] = [
   { at: W('planted') - 0.25, C: S_flag },
   { at: LN(10), C: S_earthOTS },
   { at: W('earth') + 0.05, C: S_smile },
+  { at: LN(11) + 0.05, C: S_wake },
+  { at: W('up') + 0.55, C: S_toy },
 ];
 
 export const shotAt = (t: number) => {

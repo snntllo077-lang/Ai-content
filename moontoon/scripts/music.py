@@ -59,7 +59,7 @@ def chord_bar(t0, idx, bars_len, gain, kind='pad'):
 
 import json
 TL = json.load(open('src/timeline.json'))
-DUR = TL['total'] + 1.6; N = int(SR * DUR); L = np.zeros(N); R = np.zeros(N)
+DUR = TL['total'] + 2.6; N = int(SR * DUR); L = np.zeros(N); R = np.zeros(N)
 LN = [l['t0'] for l in TL['lines']]
 def W(word, nth=0):
     c = lambda w: ''.join(ch for ch in w.lower() if ch.isalpha() or ch == "'")
@@ -103,8 +103,13 @@ for k in range(int((LN[9] - LN[8]) / (beat / 2))): add(tone(midi(arp[k % 6]), 0.
 plucks(LN[9], LN[10], 0.10, 1)
 th = noise(0.6, 20, 200); add(th * np.exp(-np.arange(len(th))/SR*8), LN[9] + 0.75, 0.6)
 tk = noise(0.25, 80, 1500); add(tk * np.exp(-np.arange(len(tk))/SR*25), W('flag'), 0.35)
-for m in [48, 55, 60, 64, 67, 72]: add(tone(midi(m), DUR - LN[10], 'pad', a=1.0, r=2.0), LN[10], 0.06)
-for k, m in enumerate([72, 76, 79, 84, 88]): add(tone(midi(m), 2.5, 'bell', decay=1.4), W('smiled') + k * 0.09, 0.10, pan=(k - 2) * 0.25)
+for m in [48, 55, 60, 64, 67, 72]: add(tone(midi(m), LN[11] - LN[10] + 0.3, 'pad', a=1.0, r=0.4), LN[10], 0.06)
+# dream pops: falling 'pew' + soft thump, then a cheeky music-box tag
+n = int(0.5 * SR); tt = np.arange(n) / SR
+add(np.sin(2*np.pi*np.cumsum(1400 * np.exp(-tt*5) + 120)/SR) * np.exp(-tt*4), W('woke') - 0.05, 0.12)
+th = noise(0.4, 20, 300); add(th * np.exp(-np.arange(len(th))/SR*12), W('woke'), 0.35)
+for k, m in enumerate([79, 76, 72, 76, 79, 84]): add(tone(midi(m), 1.0, 'bell', decay=3), W('up') + 0.7 + k * 0.28, 0.09, pan=0.2)
+for k, m in enumerate([72, 76, 79, 84, 88]): add(tone(midi(m), 1.6, 'bell', decay=2.2), W('smiled') + k * 0.09, 0.09, pan=(k - 2) * 0.25)
 
 mix = np.stack([L, R], 1)
 mix[-int(0.5*SR):] *= np.linspace(1, 0, int(0.5*SR))[:, None]
