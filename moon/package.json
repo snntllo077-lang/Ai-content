@@ -1,0 +1,27 @@
+{
+  "name": "he-flew-to-the-moon",
+  "version": "1.0.0",
+  "private": true,
+  "description": "3D animated short 'He flew to the moon' — Remotion + Three.js, 1080x1920, 30 fps",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "music": "python3 scripts/music.py public/music.wav",
+    "render": "npm run music && remotion render src/index.ts Moon out/he-flew-to-the-moon.mp4 --codec=h264 --crf=18 --pixel-format=yuv420p --gl=swangle --concurrency=4",
+    "still": "remotion still src/index.ts Moon"
+  },
+  "dependencies": {
+    "@fontsource/baloo-2": "5.1.0",
+    "@react-three/fiber": "8.17.10",
+    "@remotion/cli": "4.0.545",
+    "@remotion/three": "4.0.545",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.545",
+    "three": "0.169.0"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.12",
+    "@types/three": "0.169.0",
+    "typescript": "5.6.3"
+  }
+}
