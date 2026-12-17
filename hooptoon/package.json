@@ -1,0 +1,11 @@
+{
+  "name": "too-small-toon",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Toon-shaded 3D short 'Too small' — cold-open hook, keyword captions, 30 fps, -14 LUFS",
+  "scripts": {
+    "voice": "python3 scripts/voice.py $KOKORO_MODEL $KOKORO_VOICES am_michael",
+    "music": "python3 scripts/music.py public/music.wav",
+    "render": "npm run music && remotion render src/index.ts Hoop out/raw.mp4 --codec=h264 --crf=17 --pixel-format=yuv420p --concurrency=4 && ffmpeg -y -loglevel error -i out/raw.mp4 -c:v copy -af loudnorm=I=-14:TP=-1.5:LRA=11 -ar 48000 -c:a aac -b:a 192k -movflags +faststart out/too-small.mp4"
+  }
+}
