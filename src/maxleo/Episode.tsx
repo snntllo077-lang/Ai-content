@@ -5,10 +5,14 @@ import { EP1 } from './ep1';
 import { EP2 } from './ep2';
 import { EP3 } from './ep3';
 import { makeCtx } from './kit';
-import { Banner, Captions, Tag } from './Overlay';
+import { Banner, BigTitle, Captions, CaptionsDoc, Tag } from './Overlay';
+import { EP1_3D } from './three/ep1_3d';
+import { EP2_3D } from './three/ep2_3d';
+import { EP3_3D } from './three/ep3_3d';
 import { epById, FPS } from './timing';
 
 const SCENES: Record<string, (c: ReturnType<typeof makeCtx>) => React.ReactNode> = { ...EP1, ...EP2, ...EP3 };
+const SCENES3D: Record<string, (c: ReturnType<typeof makeCtx>) => React.ReactNode> = { ...EP1_3D, ...EP2_3D, ...EP3_3D };
 export const TAGS: Record<string, { text: string; color?: string }> = {
   e2s3: { text: 'YEAR 1' },
   e2s4: { text: 'YEAR 2' },
@@ -18,7 +22,7 @@ export const TAGS: Record<string, { text: string; color?: string }> = {
 };
 const SEPIA = new Set(['e3s2', 'e3s3']);
 
-export const Episode: React.FC<{ id: string }> = ({ id }) => {
+export const Episode: React.FC<{ id: string; mode?: '3d' | '2d' }> = ({ id, mode = '3d' }) => {
   const ep = epById(id);
   const frame = useCurrentFrame();
   const t = frame / FPS;
@@ -35,14 +39,18 @@ export const Episode: React.FC<{ id: string }> = ({ id }) => {
   return (
     <AbsoluteFill style={{ background: '#1C1A2E' }}>
       <AbsoluteFill style={{ transform: `scale(${punch})`, filter: SEPIA.has(shot.id) ? 'sepia(0.75) saturate(1.1)' : undefined }}>
-        <svg viewBox="0 0 1080 1920" width={1080} height={1920} style={{ overflow: 'hidden' }}>
-          <Defs />
-          {SCENES[shot.id]?.(ctx)}
-        </svg>
+        {mode === '3d' && SCENES3D[shot.id] ? (
+          SCENES3D[shot.id](ctx)
+        ) : (
+          <svg viewBox="0 0 1080 1920" width={1080} height={1920} style={{ overflow: 'hidden' }}>
+            <Defs />
+            {SCENES[shot.id]?.(ctx)}
+          </svg>
+        )}
       </AbsoluteFill>
       {tag && <Tag text={tag.text} t={lt} color={tag.color} />}
-      <Banner shot={shot} t={lt} isLast={shot.index === ep.shots.length - 1} />
-      <Captions shot={shot} t={lt} />
+      {mode === '3d' ? <BigTitle shot={shot} t={lt} isLast={shot.index === ep.shots.length - 1} /> : <Banner shot={shot} t={lt} isLast={shot.index === ep.shots.length - 1} />}
+      {mode === '3d' ? <CaptionsDoc shot={shot} t={lt} /> : <Captions shot={shot} t={lt} />}
       {a.music && <Audio src={staticFile(a.music)} />}
       {a.sfx && <Audio src={staticFile(a.sfx)} />}
       {a.voice && <Audio src={staticFile(a.voice)} />}

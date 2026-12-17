@@ -265,12 +265,78 @@ def fx_tick():
     return (np.sin(2 * np.pi * 2400 * tt(d)) * env(int(d * SR), 0.0005, 0.008)).astype(np.float32) * 0.6
 
 
+SAMPLE_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'assets', 'maxleo-sfx')
+_cache = {}
+
+
+def smp(name, gain=1.0, rate=1.0):
+    """Kenney CC0 sample, decoded to mono float32 at SR (rate<1 = lower/slower)."""
+    key = (name, rate)
+    if key not in _cache:
+        import subprocess
+        raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', os.path.join(SAMPLE_DIR, name + '.ogg'), '-ac', '1',
+                              '-ar', str(int(SR / rate)), '-f', 'f32le', '-'], capture_output=True, check=True).stdout
+        x = np.frombuffer(raw, np.float32).copy()
+        _cache[key] = x / (np.abs(x).max() + 1e-9)
+    return _cache[key] * gain
+
+
+def mix(*parts):
+    """parts: (signal, offset_seconds)."""
+    n = max(int(o * SR) + len(x) for x, o in parts)
+    out = np.zeros(n, np.float32)
+    for x, o in parts:
+        s = int(o * SR)
+        out[s : s + len(x)] += x
+    return out
+
+
+def k_crash():
+    return mix((smp('impactWood_heavy_000', 0.9), 0), (smp('impactPlank_medium_001', 0.6), 0.06),
+               (smp('impactMetal_heavy_002', 0.45), 0.12), (fx_crash() * 0.35, 0))
+
+
+def k_thud():
+    return mix((smp('impactSoft_heavy_000', 0.8), 0), (smp('impactPunch_heavy_000', 0.5, 0.85), 0))
+
+
+def k_clank():
+    return smp('impactMetal_medium_001', 0.75)
+
+
+def k_knock():
+    g = smp('impactGlass_light_001', 0.7)
+    return mix((g, 0), (g * 0.85, 0.16))
+
+
+def k_gavel():
+    return mix((smp('impactWood_heavy_003', 0.95), 0), (fx_thud() * 0.3, 0))
+
+
+def k_page():
+    return smp('bookFlip1', 0.6)
+
+
+def k_creak():
+    return smp('creak1', 0.6)
+
+
+def k_rip():
+    return mix((smp('cloth1', 0.7, 0.8), 0), (fx_rip() * 0.5, 0))
+
+
+def k_tick():
+    return smp('tick_001', 0.55)
+
+
 ONE_SHOT = {
     'pop': fx_pop, 'bass': fx_bass, 'whoosh': fx_whoosh, 'thud': fx_thud, 'thump': fx_thud, 'boing': fx_boing, 'gulp': fx_gulp,
     'ding': fx_ding, 'crash': fx_crash, 'cluck': fx_cluck, 'cluckPanic': fx_cluckPanic, 'engineStart': fx_engineStart,
     'splash': fx_splash, 'page': fx_page, 'clank': fx_clank, 'sob': fx_sob, 'creak': fx_creak, 'knock': fx_knock,
     'rip': fx_rip, 'rumble': fx_rumble, 'yawn': fx_yawn, 'tape': fx_tape, 'stretch': fx_stretch, 'gavel': fx_gavel, 'chalk': fx_chalk,
 }
+ONE_SHOT.update({'crash': k_crash, 'thud': k_thud, 'thump': k_thud, 'clank': k_clank, 'knock': k_knock, 'gavel': k_gavel,
+                 'page': k_page, 'creak': k_creak, 'rip': k_rip})
 
 
 # ---------------------------------------------------------------- music
@@ -399,6 +465,34 @@ def write(path, x, total):
         w.writeframes(pcm.tobytes())
 
 
+def assemble_voice(ep, total):
+    """Place each shot's line at its start → public/maxleo/voice/<id>.wav. Returns True if any."""
+    import soundfile as sf
+
+    d = os.path.join(ROOT, 'public/maxleo/voice/shots')
+    if not os.path.isdir(d):
+        return False
+    n = int((total + 3) * SR)
+    out = np.zeros(n, np.float32)
+    got = False
+    for v in ep.get('voice', []):
+        f = os.path.join(d, f"{v['shot']}.wav")
+        if not os.path.exists(f):
+            continue
+        x, sr = sf.read(f, dtype='float32')
+        if sr != SR:
+            x = np.interp(np.arange(int(len(x) * SR / sr)) * sr / SR, np.arange(len(x)), x).astype(np.float32)
+        s = int(v['t'] * SR)
+        out[s : s + len(x)] += x[: n - s]
+        got = True
+    if got:
+        # gentle compression + level to about -16 dBFS RMS while speaking
+        rms = np.sqrt(np.mean(out[np.abs(out) > 0.01] ** 2)) + 1e-9
+        out = np.tanh(out * (0.16 / rms) * 1.2) / 1.2
+        write(os.path.join(ROOT, f"public/maxleo/voice/{ep['id']}.wav"), np.stack([out, out]), total)
+    return got
+
+
 def main():
     eps = json.load(open(os.path.join(ROOT, 'out/ml/events.json')))
     os.makedirs(os.path.join(ROOT, 'public/maxleo'), exist_ok=True)
@@ -421,7 +515,7 @@ def main():
             elif k == 'tick':
                 x = np.zeros(int((until - t0) * SR), np.float32)
                 for j in range(int((until - t0) / 0.5)):
-                    tk = fx_tick() * (1.0 if j % 2 == 0 else 0.6)
+                    tk = k_tick() * (1.0 if j % 2 == 0 else 0.6)
                     s = int(j * 0.5 * SR)
                     x[s : s + len(tk)] += tk[: len(x) - s]
             else:
@@ -432,7 +526,7 @@ def main():
             sfx[0, s : s + len(x)] += x * (1 - pan)
             sfx[1, s : s + len(x)] += x * (1 + pan)
         music = make_music(ep['music'], total, stop_at, soft_at)
-        voiced = os.path.exists(os.path.join(ROOT, f"public/maxleo/voice/{ep['id']}.wav"))
+        voiced = assemble_voice(ep, total)
         mgain = 0.32 if voiced else 0.55
         write(os.path.join(ROOT, f"public/maxleo/{ep['id']}-sfx.wav"), sfx * 0.8, total)
         write(os.path.join(ROOT, f"public/maxleo/{ep['id']}-music.wav"), music[:, : n] * mgain, total)

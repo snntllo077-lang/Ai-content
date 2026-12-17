@@ -1,15 +1,30 @@
 # Max & Leo — 3 qismli Shorts (Remotion, 1080×1920, 30 fps)
 
-Ssenariy: `episodes.ts` (har bir kadr: hikoyachi matni, SFX va ularning vaqti). Rasm ham, ovoz ham shu fayldagi vaqtlardan olinadi.
+Uslub: 3D muhit (three.js / `@remotion/three`) ichida konturli yassi 2D qahramonlar, haqiqiy soyalar, kamera harakatlari, hikoyachi ovozi, 1–2 so'zli subtitrlar.
+
+Ssenariy: `episodes.ts` (har bir kadr: matn, kim gapiradi, SFX va ularning vaqti). Rasm ham, ovoz ham shu fayldagi vaqtlardan olinadi.
+
+## Birinchi marta (toza klon)
+
+```bash
+npm install
+pip install kokoro-onnx soundfile numpy
+# Kokoro modeli (~350 MB) birinchi ishga tushirishda ~/.cache/kokoro/ ga avtomatik yuklanadi
+npm run maxleo:voice    # ovozlar + so'z vaqtlari (generated/voice.json)
+npm run maxleo:render   # musiqa + SFX + 3 ta MP4 -> out/
+```
 
 | Buyruq | Natija |
 |---|---|
-| `npm run maxleo:render` | ovozni sintez qiladi → `out/MaxLeo1.mp4`, `MaxLeo2.mp4`, `MaxLeo3.mp4` |
-| `npm run maxleo:sheet` | har bir kadrdan bittadan still → `out/ml/<id>-sheet.png` |
-| `npm run maxleo:sound` | faqat musiqa + SFX → `public/maxleo/` |
-| `npm run studio` | Remotion Studio (MaxLeo1/2/3) |
+| `npm run maxleo:voice` | Kokoro TTS: hikoyachi `am_michael`, Max `am_puck`, Leo `am_fenrir` → `public/maxleo/voice/shots/*.wav`, `generated/voice.json` |
+| `npm run maxleo:sound` | musiqa + SFX + ovoz treki → `public/maxleo/` |
+| `npm run maxleo:render` | `out/MaxLeo1.mp4`, `MaxLeo2.mp4`, `MaxLeo3.mp4` |
+| `npm run maxleo:sheet` | har bir kadrdan still → `out/ml/<id>-sheet.png` (kadrlashni tekshirish) |
 
-- `chars.tsx`: Max (ko'zoynak, tik soch; 2–3-qismda soqol), Leo (ko'k kepka, sendvich; 2–3-qismda tuk), Tovuq (pilot ko'zoynagi bilan ham).
-- `ep1.tsx`, `ep2.tsx`, `ep3.tsx`: har bir kadr. `props.tsx`: samolyot, effektlar. `world.tsx`: garaj, hovli, osmon.
-- Subtitrlar: 1–2 so'z, ekranning pastki uchdan birida (Shorts UI ostida qolmaydi), qahramon gapi sariq rangda.
-- Hikoyachi ovozi hozircha yo'q: so'z vaqtlari bo'g'inlardan hisoblanadi. `public/maxleo/voice/<id>.wav` va `generated/voice.json` (kadr bo'yicha so'z vaqtlari) qo'yilsa, kadr uzunligi va barcha effektlar ovozga moslashadi, musiqa esa pasayadi.
+## Tuzilishi
+
+- `three/` — 3D: `stage.tsx` (kamera, yorug'lik, soyalar), `Sprite.tsx` (SVG qahramon → tekstura → soya tashlaydigan tekislik), `sets.tsx` (garaj, hovli), `sky.tsx` (bulutlar ustida), `props3d.tsx` (samolyot, kir mashinasi, tovuqxona…), `fx3d.tsx` (tutun, chang, pat), `tex.ts` (protsedural teksturalar), `ep1_3d.tsx`…`ep3_3d.tsx` (har bir kadr).
+- `chars.tsx` — Max, Leo, Tovuq (SVG). `Overlay.tsx` — subtitr, sarlavha, teglar.
+- `Episode.tsx` — `mode: '3d'` (standart) yoki `'2d'` (eski yassi versiya).
+- SFX: `scripts/maxleo_sound.py` — Kenney CC0 namunalari (`assets/maxleo-sfx/`) + sintez qilingan effektlar va musiqa.
+- Render: Chrome `--gl=angle` (WebGL uchun shart; `remotion.config.ts` da ham yoqilgan).

@@ -9,6 +9,7 @@ const out = EPS.map((ep) => ({
   music: ep.music,
   total: ep.total,
   cuts: ep.shots.map((s) => s.start),
+  voice: ep.shots.map((s) => ({ shot: s.id, t: +(s.start + (s.lead ?? 0.12)).toFixed(3) })),
   events: ep.shots.flatMap((s) => s.sfxAt.map((e) => ({ k: e.k, t: +(s.start + e.t).toFixed(3), vol: e.vol, until: +(s.start + s.dur).toFixed(3), shot: s.id }))),
 }));
 fs.mkdirSync(path.join(ROOT, 'out/ml'), { recursive: true });

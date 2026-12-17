@@ -13,14 +13,14 @@ const { EPS } = await import(path.join(ROOT, 'src/maxleo/timing.ts'));
 const at = parseFloat(process.env.AT ?? '0.6');
 for (const id of ids) {
   const ep = EPS.find((e) => e.id === id);
-  const comp = await selectComposition({ serveUrl, id, inputProps: { id }, browserExecutable });
+  const comp = await selectComposition({ serveUrl, id, inputProps: { id }, browserExecutable, chromiumOptions: { gl: 'angle' } });
   const dir = path.join(ROOT, 'out/ml', id);
   fs.mkdirSync(dir, { recursive: true });
   const files = [];
   for (const s of ep.shots) {
     const frame = Math.min(ep.frames - 1, Math.round((s.start + s.dur * at) * 30));
     const out = path.join(dir, `${s.id}.png`);
-    await renderStill({ composition: comp, serveUrl, output: out, frame, inputProps: { id }, scale: 0.25, browserExecutable });
+    await renderStill({ composition: comp, serveUrl, output: out, frame, inputProps: { id }, scale: 0.25, browserExecutable, chromiumOptions: { gl: 'angle' } });
     files.push(out);
   }
   const idx = path.join(dir, 'index.json');
