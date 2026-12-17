@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { Char, CharProps } from './chars';
 import { rng } from './lib';
 import { Box, Cyl, Sph, T, V3, flatMat } from './toon';
+export { Sky } from './toon';
 
 export const HERO: CharProps = { body: '#f08a3c', hat: 'aviator' };
 
@@ -160,3 +161,80 @@ export const Fence: React.FC<{ z: number; x0: number; x1: number }> = ({ z, x0, 
 export const Ground: React.FC<{ c: string; size?: number }> = ({ c, size = 300 }) => (
   <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow><planeGeometry args={[size, size]} /><meshToonMaterial color={c} /></mesh>
 );
+
+export const Tree: React.FC<{ position: V3; s?: number; c?: string }> = ({ position, s = 1, c = '#4caf6a' }) => (
+  <group position={position} scale={s}>
+    <T g={Cyl(0.1, 0.14, 1.4, 10)} c="#8a5a32" p={[0, 0.7, 0]} />
+    <T g={Sph(0.75, 20, 16)} c={c} p={[0, 1.8, 0]} />
+    <T g={Sph(0.5, 20, 16)} c={c} p={[0.45, 1.5, 0.15]} />
+    <T g={Sph(0.45, 20, 16)} c={c} p={[-0.4, 1.55, -0.1]} />
+  </group>
+);
+
+export const Awning: React.FC<{ position: V3; w?: number; a?: string; b?: string }> = ({ position, w = 2.2, a = '#e8413a', b = '#ffffff' }) => {
+  const n = 8;
+  return (
+    <group position={position} rotation={[0.35, 0, 0]}>
+      {Array.from({ length: n }, (_, i) => <T key={i} g={Box(w / n, 0.05, 0.9)} c={i % 2 ? b : a} p={[-w / 2 + (i + 0.5) * (w / n), 0, 0.45]} ol={0} />)}
+      <T g={Box(w, 0.06, 0.9)} c={a} p={[0, -0.01, 0.45]} ol={0.015} shadow={false} />
+      {Array.from({ length: n }, (_, i) => <T key={'f' + i} g={Cyl(w / n / 2, w / n / 2, 0.04, 12)} c={i % 2 ? b : a} p={[-w / 2 + (i + 0.5) * (w / n), -0.04, 0.9]} r={[Math.PI / 2, 0, 0]} s={[1, 1, 1]} ol={0.008} />)}
+    </group>
+  );
+};
+
+export const Bench: React.FC<{ position: V3; rotY?: number }> = ({ position, rotY = 0 }) => (
+  <group position={position} rotation={[0, rotY, 0]}>
+    {[0, 0.16, 0.32].map((z) => <T key={z} g={Box(1.5, 0.05, 0.13)} c="#c97a3c" p={[0, 0.45, z - 0.16]} ol={0.01} />)}
+    {[0.55, 0.72].map((y) => <T key={y} g={Box(1.5, 0.12, 0.04)} c="#c97a3c" p={[0, y, -0.25]} ol={0.01} />)}
+    {[-0.65, 0.65].map((x) => <T key={x} g={Box(0.06, 0.45, 0.4)} c="#2d2a3a" p={[x, 0.22, 0]} ol={0.01} />)}
+  </group>
+);
+
+export const Hydrant: React.FC<{ position: V3 }> = ({ position }) => (
+  <group position={position}>
+    <T g={Cyl(0.13, 0.15, 0.5, 14)} c="#e8413a" p={[0, 0.25, 0]} />
+    <T g={Sph(0.13)} c="#e8413a" p={[0, 0.5, 0]} />
+    <T g={Cyl(0.05, 0.05, 0.34, 10)} c="#e8413a" p={[0, 0.33, 0]} r={[0, 0, Math.PI / 2]} />
+  </group>
+);
+
+/** smoke trail: puffs dropped along a path, each one grows, drifts and fades */
+export const Trail: React.FC<{ t: number; from: number; path: (t: number) => V3; every?: number; life?: number; size?: number; color?: string; max?: number }> = ({ t, from, path, every = 0.05, life = 1.6, size = 0.35, color = '#f2eee8', max = 40 }) => {
+  const out: React.ReactNode[] = [];
+  const n0 = Math.max(0, Math.floor((t - life - from) / every));
+  for (let i = n0; i * every + from <= t && out.length < max; i++) {
+    const ts = from + i * every, age = (t - ts) / life;
+    if (age < 0 || age > 1) continue;
+    const p = path(ts); const r = rng(i * 7 + 3);
+    const s = size * (0.5 + age * 1.6) * (age > 0.7 ? 1 - (age - 0.7) / 0.3 : 1);
+    out.push(<T key={i} g={Sph(1, 14, 10)} c={color} p={[p[0] + (r() - 0.5) * 0.4 * age, p[1] + (r() - 0.5) * 0.3, p[2] + (r() - 0.5) * 0.4 * age]} s={Math.max(0.001, s)} ol={0.03} shadow={false} />);
+  }
+  return <>{out}</>;
+};
+
+/** blueprint poster drawn on a canvas */
+export const Blueprint: React.FC<{ position: V3; w?: number; h?: number }> = ({ position, w = 1.0, h = 1.3 }) => {
+  const tex = useMemo(() => {
+    const cv = document.createElement('canvas'); cv.width = 400; cv.height = 520;
+    const g = cv.getContext('2d')!;
+    g.fillStyle = '#2f6fd6'; g.fillRect(0, 0, 400, 520);
+    g.strokeStyle = 'rgba(255,255,255,0.18)'; g.lineWidth = 1;
+    for (let i = 0; i < 400; i += 25) { g.beginPath(); g.moveTo(i, 0); g.lineTo(i, 520); g.stroke(); }
+    for (let i = 0; i < 520; i += 25) { g.beginPath(); g.moveTo(0, i); g.lineTo(400, i); g.stroke(); }
+    g.strokeStyle = '#ffffff'; g.lineWidth = 5; g.lineJoin = 'round';
+    g.strokeRect(150, 150, 100, 230);
+    g.beginPath(); g.arc(200, 150, 50, Math.PI, 0); g.stroke();
+    g.beginPath(); g.moveTo(150, 330); g.lineTo(100, 410); g.lineTo(150, 380); g.moveTo(250, 330); g.lineTo(300, 410); g.lineTo(250, 380); g.stroke();
+    g.beginPath(); g.moveTo(120, 90); g.quadraticCurveTo(200, 40, 280, 90); g.stroke();
+    g.beginPath(); g.arc(200, 250, 22, 0, Math.PI * 2); g.stroke();
+    g.font = 'bold 34px sans-serif'; g.fillStyle = '#fff'; g.fillText('MOON ROCKET v9', 60, 480);
+    g.font = '22px sans-serif'; g.fillText('fan', 300, 220); g.fillText('soda', 40, 300); g.fillText("grandpa's umbrella", 140, 30);
+    const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; return t;
+  }, []);
+  return (
+    <group position={position} rotation={[0, 0, -0.04]}>
+      <mesh><planeGeometry args={[w, h]} /><meshToonMaterial map={tex} /></mesh>
+      <T g={Sph(0.03)} c="#e8413a" p={[0, h / 2 - 0.06, 0.02]} ol={0.005} />
+    </group>
+  );
+};

@@ -4,6 +4,7 @@ import { ThreeCanvas } from '@remotion/three';
 import fontUrl from '@fontsource/baloo-2/files/baloo-2-latin-800-normal.woff2';
 import tl from './timeline.json';
 import { END, shotAt } from './shots';
+import { NOW } from './toon';
 
 /* one word at a time, centred — the reference style */
 const Word: React.FC<{ t: number }> = ({ t }) => {
@@ -29,6 +30,7 @@ export const Toon: React.FC = () => {
   const frame = useCurrentFrame();
   const { width, height, fps } = useVideoConfig();
   const t = frame / fps;
+  NOW.t = t;
   const [h] = useState(() => delayRender('font'));
   useEffect(() => {
     const ff = new FontFace('Baloo', `url(${fontUrl})`, { weight: '800' });
@@ -38,9 +40,12 @@ export const Toon: React.FC = () => {
   const fade = Math.max(interpolate(t, [0, 0.25], [1, 0], { extrapolateRight: 'clamp' }), interpolate(t, [END - 0.5, END], [0, 1], { extrapolateLeft: 'clamp' }));
   return (
     <AbsoluteFill style={{ backgroundColor: '#000' }}>
+      <AbsoluteFill style={{ filter: 'saturate(1.12) contrast(1.05)' }}>
       <ThreeCanvas width={width} height={height} shadows gl={{ antialias: true, preserveDrawingBuffer: true }} camera={{ fov: 45, position: [0, 2, 6] }}>
         <C t={t} k={k} />
       </ThreeCanvas>
+      </AbsoluteFill>
+      <AbsoluteFill style={{ background: 'radial-gradient(ellipse 75% 60% at 50% 48%, rgba(0,0,0,0) 62%, rgba(10,6,30,0.38) 100%)' }} />
       <Word t={t} />
       <AbsoluteFill style={{ backgroundColor: '#000', opacity: fade }} />
       <Audio src={staticFile('narration.wav')} />

@@ -1,6 +1,6 @@
 import React, { useMemo } from 'react';
 import * as THREE from 'three';
-import { Box, Cap, Cyl, Sph, T, V3, flatMat, outlineMat } from './toon';
+import { Box, Cap, Cyl, NOW, Sph, T, V3, flatMat, outlineMat } from './toon';
 
 const INK = '#141018';
 const HEAD = '#f7f2e8';
@@ -149,7 +149,26 @@ const Limb: React.FC<{ len: number; hand: 'ball' | 'foot' }> = ({ len, hand }) =
   </>
 );
 
-export const Char: React.FC<CharProps> = ({ position, rotY = 0, body = '#f08a3c', hat = 'none', hatColor, mouth, brow, blink, lookX, lookY, armL = [0, 0.25], armR = [0, -0.25], legL = 0, legR = 0, headX = 0, headY = 0, headZ = 0, goggles, soot = 0, hammer, flag, umbrella, bob = 0, scale = 1, sit }) => (
+export const Char: React.FC<CharProps> = (props) => {
+  /* idle life: breathing, sway, auto-blinks, drifting arms — every character, every shot */
+  const t = NOW.t;
+  const sd = ((props.position?.[0] ?? 0) * 13.7 + (props.position?.[2] ?? 0) * 7.3 + (props.body?.length ?? 0)) % 6.28;
+  const br = Math.sin(t * 2.3 + sd) * 0.012;
+  const ph = ((t + sd * 0.53) % 3.3 + 3.3) % 3.3;
+  const autoBlink = Math.max(0, 1 - Math.abs(ph - 0.08) / 0.07);
+  const p: CharProps = {
+    ...props,
+    blink: Math.max(props.blink ?? 0, autoBlink),
+    headX: (props.headX ?? 0) + Math.sin(t * 1.1 + sd) * 0.025,
+    headY: (props.headY ?? 0) + Math.sin(t * 0.7 + sd * 2) * 0.05,
+    headZ: (props.headZ ?? 0) + Math.sin(t * 0.9 + sd) * 0.035,
+    armL: [(props.armL ?? [0, 0.25])[0] + Math.sin(t * 1.6 + sd) * 0.04, (props.armL ?? [0, 0.25])[1] + Math.sin(t * 1.9 + sd) * 0.03],
+    armR: [(props.armR ?? [0, -0.25])[0] + Math.sin(t * 1.5 + sd + 1) * 0.04, (props.armR ?? [0, -0.25])[1] - Math.sin(t * 1.8 + sd) * 0.03],
+  };
+  return <CharBody {...p} breath={br} />;
+};
+
+const CharBody: React.FC<CharProps & { breath: number }> = ({ position, rotY = 0, body = '#f08a3c', hat = 'none', hatColor, mouth, brow, blink, lookX, lookY, armL = [0, 0.25], armR = [0, -0.25], legL = 0, legR = 0, headX = 0, headY = 0, headZ = 0, goggles, soot = 0, hammer, flag, umbrella, bob = 0, scale = 1, sit, breath }) => (
   <group position={position} rotation={[0, rotY, 0]} scale={scale}>
     <group position={[0, bob, 0]}>
       {/* legs */}
@@ -160,7 +179,7 @@ export const Char: React.FC<CharProps> = ({ position, rotY = 0, body = '#f08a3c'
         </group>
       ))}
       {/* bean body */}
-      <T recv={false} g={Cap(0.21, 0.36)} c={body} p={[0, 0.86, 0]} s={[1, 1, 0.82]} ol={0.014} />
+      <T recv={false} g={Cap(0.21, 0.36)} c={body} p={[0, 0.86, 0]} s={[1 - breath * 0.5, 1 + breath, 0.82 - breath * 0.4]} ol={0.014} />
       <T recv={false} g={Box(0.11, 0.08, 0.02)} c="#ffffff" p={[0, 1.15, 0.155]} r={[-0.45, 0, 0]} ol={0.006} />
       <T recv={false} g={Box(0.035, 0.11, 0.02)} c="#e8413a" p={[0, 1.07, 0.172]} r={[-0.2, 0, 0]} ol={0.005} />
       {[0.96, 0.84, 0.72].map((y) => <T key={y} g={Sph(0.018, 12, 10)} c="#ffd34d" p={[0.06, y, 0.17]} ol={0.004} />)}
@@ -184,7 +203,7 @@ export const Char: React.FC<CharProps> = ({ position, rotY = 0, body = '#f08a3c'
         </group>
       ))}
       {/* head */}
-      <group position={[0, 1.5, 0]} rotation={[headX, headY, headZ]}>
+      <group position={[0, 1.5 + breath * 0.6, 0]} rotation={[headX, headY, headZ]}>
         <T recv={false} g={Sph(0.3)} c={HEAD} ol={0.016} />
         <Face mouth={mouth} brow={brow} blink={blink} lookX={lookX} lookY={lookY} soot={soot} />
         <HatM hat={hat} c={hatColor} goggles={goggles} />

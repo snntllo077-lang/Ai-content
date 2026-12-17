@@ -4,7 +4,7 @@ import * as THREE from 'three';
 import tl from './timeline.json';
 import { Char, CharProps, FlagM } from './chars';
 import { blink, ease, lin, mix3, rng } from './lib';
-import { Cloud, EarthBall, Fence, Ground, HERO, House, Lamp, MoonBall, Puffs, Rocket, Stars } from './props';
+import { Awning, Bench, Blueprint, Cloud, EarthBall, Fence, Ground, HERO, House, Hydrant, Lamp, MoonBall, Puffs, Rocket, Sky, Stars, Trail, Tree } from './props';
 import { Box, Cam, Cyl, Sph, T, V3 } from './toon';
 
 /* ---------- timing helpers ---------- */
@@ -30,6 +30,7 @@ const NightSky: React.FC<{ bg?: string }> = ({ bg = '#25336e' }) => (
   <>
     <color attach="background" args={[bg]} />
     <fog attach="fog" args={[bg, 30, 120]} />
+    <Sky top="#0f1640" bottom="#6a5aa8" />
     <Stars n={600} r={220} />
   </>
 );
@@ -50,6 +51,15 @@ const Street: React.FC = () => (
     {[['#9ec8ff', 2.6, 4.4], ['#e88aa0', 2.4, 5.2], ['#ffd27a', 2.8, 4], ['#7fd1c0', 2.4, 5.6], ['#b49ae8', 2.6, 4.6]].map(([c, w, h], i) => (
       <House key={i} position={[-6 + i * 3.1, 0, 7.5]} rotY={Math.PI} c={c as string} w={w as number} h={h as number} seed={i + 11} />
     ))}
+    <Awning position={[-4.9, 2.4, -5.75]} w={2.4} />
+    <Awning position={[1.3, 2.4, -5.75]} w={2.6} a="#2f6fd6" />
+    <Awning position={[4.4, 2.4, -5.75]} w={2.4} a="#3fae6a" />
+    <Tree position={[-1.5, 0, -4.6]} s={0.9} />
+    <Tree position={[5.6, 0, -4.4]} s={1.0} c="#5bbf6a" />
+    <Tree position={[-5.8, 0, 4.8]} s={1.1} />
+    <Tree position={[3.0, 0, 5.0]} s={0.9} c="#5bbf6a" />
+    <Bench position={[2.2, 0.12, -4.9]} />
+    <Hydrant position={[-2.6, 0.12, -2.4]} />
     <Lamp position={[-3.2, 0, -4.8]} />
     <Lamp position={[3.6, 0, -4.8]} />
     <Lamp position={[0.5, 0, 5.2]} />
@@ -72,6 +82,9 @@ const Garage: React.FC = () => (
     <T g={Sph(0.18)} c="#fff2c4" em="#fff0b8" emI={1} p={[2.25, 2.5, -2.93]} s={[1, 1, 0.2]} ol={0.01} shadow={false} />
     <T g={Box(1.55, 0.06, 0.05)} c="#7a4a2a" p={[2.0, 2.3, -2.94]} ol={0} />
     <T g={Box(0.06, 1.25, 0.05)} c="#7a4a2a" p={[2.0, 2.3, -2.94]} ol={0} />
+    <Blueprint position={[-0.6, 2.2, -2.98]} />
+    <T g={Box(1.6, 1.0, 0.04)} c="#d8b083" p={[-2.6, 1.9, -2.97]} ol={0.01} />
+    {[-3.2, -2.85, -2.5, -2.15].map((x, i) => <T key={'tool' + i} g={Box(0.07, 0.45 - i * 0.05, 0.03)} c={i % 2 ? '#a9b2bc' : '#e8413a'} p={[x, 1.95, -2.93]} r={[0, 0, (i - 1.5) * 0.15]} ol={0.008} />)}
     <T g={Box(2.2, 0.9, 0.9)} c="#a0682e" p={[-2.6, 0.45, -2.4]} />
     {[-3.3, -3.0, -2.6, -2.2].map((x, i) => <T key={i} g={Cyl(0.08, 0.1, 0.32 + (i % 2) * 0.1, 14)} c={i % 2 ? '#8be07f' : '#5ec7e8'} p={[x, 1.07, -2.4]} />)}
     <T g={<torusGeometry args={[0.32, 0.14, 12, 24]} />} c="#2d2a3a" p={[-3.0, 0.16, 0.6]} r={[Math.PI / 2, 0, 0]} />
@@ -111,6 +124,7 @@ const MoonSurface: React.FC<{ earth: [number, number, number, number]; t: number
   return (
     <>
       <color attach="background" args={['#0a0b1e']} />
+      <Sky top="#04050e" bottom="#1d2150" />
       <Stars n={1300} r={200} seed={42} size={2.6} />
       <hemisphereLight args={['#aab4ff', '#555', 0.9]} />
       <directionalLight position={[-3, 5, -8]} intensity={1.2} color="#e8f0ff" />
@@ -275,6 +289,7 @@ const S_launch: React.FC<{ t: number; k: number }> = ({ t, k }) => {
     <>
       <Backyard />
       <Cam pos={[2.2 + Math.sin(t * 61) * sh, 0.9 + y * 0.78 + Math.cos(t * 53) * sh, 6.2]} look={[0, 1.6 + y * 0.95, 0]} fov={52} />
+      <Trail t={t} from={LN(7) + 0.3} path={(ts) => [0, 0.1 + lift(ts) - 0.5, 0]} every={0.045} life={1.8} size={0.4} />
       <Rocket position={[0, 0.1 + y, 0]} t={t} flame={1.4} pilot={{ goggles: 'down', brow: 'up', mouth: 'grin' }} />
       <Puffs t={t} start={LN(7)} dur={2} n={20} origin={[0, 0.2, 0]} spread={4} size={0.55} seed={22} rise={0.15} />
       <Puffs t={t} start={LN(7) + 0.35} dur={2} n={18} origin={[0, 0.2, 0]} spread={5.5} size={0.65} color="#f6f1ea" seed={23} rise={0.2} />
@@ -312,6 +327,7 @@ const S_space: React.FC<{ t: number; k: number }> = ({ t, k }) => {
         return <Cloud key={i} position={[dir[0] * a + dir[1] * c.side, dir[1] * a - dir[0] * c.side, c.z]} scale={c.s} seed={i + 3} />;
       })}
       <Cam pos={[0.3, 0.6, 6.8]} look={[0.2, 1.3, 0]} fov={48} />
+      <Trail t={t} from={LN(8) - 0.5} every={0.06} life={1.4} size={0.32} max={30} path={(ts) => { const b = 0.4 + (t - ts) * 4.5; return [-dir[0] * b, -dir[1] * b, -0.1]; }} />
       <Rocket position={[0, Math.sin(tt * 4) * 0.06, 0]} rotation={[0.1, 0.3 + tt * 0.25, -0.5]} t={t} flame={1.5} pilot={{ goggles: 'down', brow: 'up', mouth: 'grin', lookY: 0.5 }} />
     </>
   );
