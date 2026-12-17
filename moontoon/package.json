@@ -1,0 +1,11 @@
+{
+  "name": "he-flew-to-the-moon-toon",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Toon-shaded 3D short 'He flew to the moon' — Remotion + Three.js, 1080x1920, 24 fps, narrated",
+  "scripts": {
+    "voice": "python3 scripts/voice.py $KOKORO_MODEL $KOKORO_VOICES am_michael",
+    "music": "python3 scripts/music.py public/music.wav",
+    "render": "npm run music && remotion render src/index.ts Toon out/he-flew-to-the-moon-toon.mp4 --codec=h264 --crf=18 --pixel-format=yuv420p --concurrency=4"
+  }
+}
